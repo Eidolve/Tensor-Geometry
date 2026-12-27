@@ -2,7 +2,7 @@
 
 A research guide to the tensor geometry papers in [OpenAI Math](https://github.com/openai/math). Follow a proof, locate its hypotheses in the original TeX, or compute what the result says for another network.
 
-[Download the offline reader](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/web/Tensor-Geometry-Reader.html) · [Read from the beginning](notes/one-bit.md) · [Browse 33 papers](PAPERS.md) · [Look up a theorem](data/README.md) · [Trace a Lean declaration](formal/README.md)
+[Download the offline reader](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/web/Tensor-Geometry-Reader.html) · [Read from the beginning](notes/one-bit.md) · [Trace five proof routes](PROOFS.md) · [Browse 33 papers](PAPERS.md) · [Look up a theorem](data/README.md) · [Trace a Lean declaration](formal/README.md)
 
 ## Same distances, different comparisons
 
