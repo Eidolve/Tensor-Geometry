@@ -52,7 +52,7 @@ This is where the coefficient $W(S)$ appears. It is the price of a bit of branch
 
 ## The step that uses arithmetic
 
-Suppose the claimed inequality fails by a fixed positive amount. Then $bw(Y)-\mathcal P_k(Z)$ grows at least linearly in $b$. Write $L=Y^{\otimes b}-Z$. The ordinary sum bound gives $\mathcal P_k(L)\le bw(Y)+W(S)$ for large $b$. In the [two-error estimate](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2030-L2064), take the branch with no divisible error, valid for arbitrary real or complex entries. Put $\alpha=\log_2(1+3\epsilon)<1$. Monotonicity of binary entropy alone is unnecessary here. With the actual error in the interval $[0,\epsilon]$ the loss is bounded by
+Suppose the claimed inequality fails by a fixed positive amount. Then $bw(Y)-\mathcal P_k(Z)$ grows at least linearly in $b$. Write $L=Y^{\otimes b}-Z$. The ordinary sum bound gives $\mathcal P_k(L)\le bw(Y)+W(S)$ for large $b$. In the [two-error estimate](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2030-L2064), take the branch with no divisible error, valid for arbitrary real or complex entries. Put $\alpha=\log_2(1+3\epsilon)<1$. With the actual error in the interval $[0,\epsilon]$ the loss is bounded by
 
 $$
 bw(Y)-\mathcal P_k(Z)\le
@@ -135,3 +135,7 @@ $$
 This can be much smaller than the uniform bound. The latter constrains **every** allowed three-branch architecture. The exact value concerns one choice of coefficients. Neither calculation establishes optimality of the exponent for this class.
 
 [Evaluate the inequalities without constructing the tensor](../examples/overlap.py) · [Two-error estimate](arithmetic.md) · [Common-label geometry](rigidity.md)
+
+---
+
+[All chapters](../README.md#reading-order)  ·  [← 18 · Zeros, ranks and cycles](arithmetic-applications.md)  ·  [20 · Two-stream learning and fidelity →](learning.md)

@@ -332,3 +332,6 @@ This is $\delta(Y)\le\delta(Z)$, forcing $Y=Z$. The equations now bound the degr
 
 The most direct geometric intervention in these eight texts is the off-segment station. Removing its extra price eliminates the deficit separating two matrix products of the same ambient dimension. The other recurrent intervention is a dimension count on jets. Losing one independent local variable saves an entire power in the number of Taylor constraints. That power becomes decisive only if translated evaluations still separate the space with uniform weight. These arguments identify distinct prerequisites for using the mathematics elsewhere. A proposed computational application would need explicit local maps and compulsory shared labels for the first argument, or a finite jet model with independently accessible translates for the second.
 
+---
+
+[All chapters](../README.md#reading-order)  ·  [← 14 · Transfer across places](transfer.md)  ·  [16 · An elliptic period matrix →](period-example.md)

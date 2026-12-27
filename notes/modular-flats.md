@@ -138,3 +138,6 @@ $$
 
 The absence of the next dimension has been excluded. Starting with the line gives every finite dimension. Only the resulting existence and stability statements survive as unconditional conclusions. The acceleration used the missing-cube hypothesis.
 
+---
+
+[All chapters](../README.md#reading-order)  ·  [← 10 · Two kinds of error](arithmetic.md)  ·  [12 · A twelve-terminal example →](two-error-example.md)

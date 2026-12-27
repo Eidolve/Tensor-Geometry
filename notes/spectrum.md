@@ -159,3 +159,7 @@ d([a,b]_t,[c,e]_t)\le(1-t)d(a,c)+td(b,e).
 $$
 
 In particular the interval point between given endpoints is unique. Repeated midpoint extensions, followed by completion using the movement bound, give a [complete geodesic extension](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L584-L607). This is where the algebra starts constraining the possible geometry of a space containing the laboratories. The squared-distance law requires a different construction.
+
+---
+
+[All chapters](../README.md#reading-order)  ·  [← 01 · One common bit](one-bit.md)  ·  [03 · Euclidean rigidity →](rigidity.md)

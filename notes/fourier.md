@@ -161,3 +161,7 @@ $$
 $$
 
 The [last reduction](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/build/intro.tex#L212-L220) uses a constant number of products at the specified operand length $m$ for a transpose of side $\lfloor\sqrt m\rfloor$. The additional $O(m(1+\log\log(2m)))$ steps are lower order. This explains the quantifier over every sufficiently large length without assuming that running time is monotone.
+
+---
+
+[All chapters](../README.md#reading-order)  ·  [← 08 · Circuits and set systems](circuits.md)  ·  [10 · Two kinds of error →](arithmetic.md)

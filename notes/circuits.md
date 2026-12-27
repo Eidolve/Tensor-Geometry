@@ -169,3 +169,7 @@ The [mask recursion](https://github.com/openai/math/blob/main/preprints/An-expon
 The [geometric layout](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/geometry.tex#L19-L64) splits active voters into two substantial groups, which therefore agree on a strict majority in near-unanimous cases. Its two destinations are farther apart than the sum of the longest incoming lines by at least $4\rho$. The [cost recurrence](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/recurrence.tex#L1-L84) first obtains a small linear slope with inner surplus $2\rho$, then logarithmic cost by removing a constant fraction of remaining bits. A final enlargement by $\alpha=\rho/(10r)$ per group retains surplus $9\rho/10$ and gives correction terms weighted by $2^{-\alpha t/2}$ for $t$ remaining bits. The geometric series removes the alphabet length.
 
 Finally [the quantitative bound](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/recurrence.tex#L219-L280) multiplies $\rho^{-1}=O(H\sqrt L)$ by cost $O(H^3L^2)$ for $r\ge4$. A separate planar construction covers $r=3$. Choosing one element in each of $k$ disjoint blocks of size $r-1$ already gives $(r-1)^k$ examples. The gap in the dependence of the base on $r$ remains.
+
+---
+
+[All chapters](../README.md#reading-order)  ·  [← 07 · Rectangular shapes](rectangles.md)  ·  [09 · Fourier transforms and tapes →](fourier.md)

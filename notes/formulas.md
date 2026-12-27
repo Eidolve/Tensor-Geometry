@@ -161,3 +161,6 @@ Scan descending weights, retaining a column exactly when the span increases. Abo
 
 For the [shear example](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L7482-L7521), the four columns $e_1,e_2,e_1,e_1+e_2$ have only one dependent pair, the first and third. For each shared draw discard the lower of those two weights, then sum the largest two that remain. The optimized limit gives sector-wise upper bounds for the corresponding minors. It does not make every prescribed degree sector asymptotically maximizing.
 
+---
+
+[All chapters](../README.md#reading-order)  ·  [← 12 · A twelve-terminal example](two-error-example.md)  ·  [14 · Transfer across places →](transfer.md)

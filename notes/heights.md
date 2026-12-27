@@ -424,3 +424,7 @@ The extra factor is a scalar. This leads to a pair of lattice vectors, permittin
 A local multiplicity loss can have very different representations. In the Witt substitution the positive slots cannot absorb all the increased directional degree. In a logarithmic determinant polar parts share a line. In a two-layer jet the diagonal and cross entry differ by one order. Each construction extracts information that an ordinary valuation alone would count repeatedly.
 
 The next choice is global. A negative leading margin at order three forces a different cover in the Beal argument. A positive margin with a small extra term makes a lattice computation feasible for powerful progressions. An average over many possible targets gives no control on the last target in the direct $abc$ proof. There the additional construction has to replace the other targets themselves. These distinctions determine which step of a proof can be reused when the arithmetic question changes.
+
+---
+
+[All chapters](../README.md#reading-order)  ·  [← 16 · An elliptic period matrix](period-example.md)  ·  [18 · Zeros, ranks and cycles →](arithmetic-applications.md)

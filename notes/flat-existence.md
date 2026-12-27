@@ -202,3 +202,6 @@ Finally [program the controller](https://github.com/openai/math/blob/main/prepri
 
 Entrywise this yields $Z(a)=\widehat Z(a)+I$. The very same difference now costs $H(I)=2RE$, a contradiction. The field transfer at the beginning gives all finite dimensions. Only now can the Hilbert-space construction and the [mean-width law](rigidity.md) be used without a flat-existence hypothesis.
 
+---
+
+[All chapters](../README.md#reading-order)  ·  [← 03 · Euclidean rigidity](rigidity.md)  ·  [05 · Six earlier algorithms →](precursors.md)

@@ -57,3 +57,7 @@ The distinction is between **extending to every site of a Euclidean flat** and *
 | Can arithmetic information change a real approximation bound? | Control of denominators and simultaneous errors | A way to recover a common label at the boundary |
 
 These are the reasons for keeping the spectra, the geometry of their extensions and the arithmetic theory in one reference.
+
+---
+
+[All chapters](../README.md#reading-order)  ·  [02 · Strassen comparison →](spectrum.md)

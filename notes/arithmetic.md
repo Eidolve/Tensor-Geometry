@@ -180,3 +180,6 @@ $$
 
 If the claimed theorem failed strictly, the fractions $l,u$ could be chosen close enough to the two thresholds to retain a fixed saving even at the worst proportions. After scaling, the saving is $\Omega(N)$. Snapping boundary terminals to a sufficiently fine fixed grid preserves a positive fraction of it. Summing over the count tables adds only $O(R^r\log(t+1))=o(N)$. This contradicts the flux bound. The use of a common spectral price for a sum is exactly where integrated cut ranks would have failed.
 
+---
+
+[All chapters](../README.md#reading-order)  ·  [← 09 · Fourier transforms and tapes](fourier.md)  ·  [11 · Modular flats →](modular-flats.md)

@@ -231,3 +231,7 @@ $$
 Over $O(s^5)$ strips this is $O(s^{-306})$, far below the geometric gain. Bounding each sum by its largest term plus $\Delta$ would lose the proof.
 
 [The final certificate](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6968-L6986) shares variables across repeated read blocks, factors each correction through its rank and allows arbitrary endpoint matrices. All assignments preserve the restrictions. The degree is at most $2r+2$ for $r$ outputs and log coefficient mass is $O((r+1)(N+1))$. Neither degeneration parameter enters the certificate. The circuit supplies the spectral hypothesis of transfer. An arithmetic application must still supply the size, accuracy, and place weights.
+
+---
+
+[All chapters](../README.md#reading-order)  ·  [← 13 · Code and basis formulas](formulas.md)  ·  [15 · Periods and monodromy →](periods.md)
