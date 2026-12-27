@@ -81,4 +81,4 @@ A simple control exposes the dependence on the graph. One branch with the three 
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 19 · Approximation by a sum of networks](correlation.md)
+[All chapters](../README.md#reading-order)  ·  [← 19 · Approximation by a sum of networks](correlation.md)  ·  [21 · Cuts and mixtures →](cuts.md)

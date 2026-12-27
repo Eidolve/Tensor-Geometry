@@ -9,9 +9,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
-ENV = ('theorem|mainthm|maintheorem|lemma|proposition|corollary|claim|example|'
+ENV = ('theorem|mainthm|maintheorem|schwarz|headline|lemma|proposition|corollary|claim|example|'
        'remark|definition|assumption|construction|concept|rankconjecture|proof|'
-       'equation|align|multline|figure|table|notation|convention')
+       'equation|align|alignat|subequations|gather|multline|figure|table|notation|convention')
 TOKEN = re.compile(
     r'\\input\{(?P<input>[^}]+)\}|'
     r'\\(?P<head>(?:sub)*section|part|chapter)\*?\{(?P<title>(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}|'
@@ -81,12 +81,28 @@ def citations(s, source, keys):
             yield m.start(), '382.2', m[2]
 
 
+def environment_ends(text):
+    """Match each opening to its own end, even inside another proof."""
+    levels = defaultdict(list)
+    ends = {}
+    for m in re.finditer(r'\\(begin|end)\{(' + ENV + r')\}', text):
+        cmd, name = m.groups()
+        if cmd == 'begin':
+            levels[name].append(m.start())
+        elif levels[name]:
+            ends[levels[name].pop()] = m.start()
+    return ends
+
+
 def extract(base, paper, ids):
     files = {p.relative_to(base).as_posix(): re.sub(r'(?<!\\)%[^\n]*', '', p.read_text())
              for p in sorted(base.rglob('*')) if p.suffix in ('.tex', '.bib')}
     keys = library_keys(files, ids)
     entries, cites, visits = [], [], set()
     payload = {'entries': entries, 'citations': cites}
+
+    entry = next(f for f, s in files.items() if r'\begin{document}' in s)
+    base_dir = Path(entry).parent
 
     def visit(name):
         if name in visits:
@@ -102,10 +118,11 @@ def extract(base, paper, ids):
             s = ' ' * pos + s[pos:]
         for pos, target, locator in citations(s, paper['key'], keys):
             cites.append([target, name, line(pos), locator])
+        ends = environment_ends(s)
         for t in TOKEN.finditer(s):
             if t['input']:
                 sub = t['input']
-                visit(sub if sub.endswith('.tex') else sub + '.tex')
+                visit((base_dir / (sub if sub.endswith('.tex') else sub+'.tex')).as_posix())
                 continue
             kind = t['env'] or t['head']
             start = t.start()
@@ -115,20 +132,23 @@ def extract(base, paper, ids):
                 entries.append([kind, title, name, line(start), line(t.end()),
                                 [label[1]] if label else [], []])
                 continue
-            end = s.index(r'\end{' + kind + '}', t.end())
+            end = ends[start]
             body = s[t.end():end]
             title = re.match(r'\s*\[((?:[^\[\]]|\[[^\]]*\]){1,260})\]', body)
             scope = body
             if kind not in ('equation','align','multline','figure','table'):
-                scope = re.sub(r'\\begin\{(equation|align|multline|figure|table)\}.*?\\end\{\1\}', '', body, flags=re.S)
+                scope = re.sub(r'\\begin\{(equation|align|alignat|subequations|gather|multline|figure|table)\}.*?\\end\{\1\}', '', body, flags=re.S)
             labels = list(dict.fromkeys(LABEL.findall(scope)))
             refs = [v.strip() for names in REF.findall(body) for v in names.split(',')]
             entries.append([kind, compact(title[1]) if title else '', name, line(start),
                             line(end), labels, refs])
 
-    visit('main.tex' if 'main.tex' in files else 'paper.tex')
+    visit(entry)
     label_map = {label: j for j, row in enumerate(entries) for label in row[5]}
+    # Outer proofs can contain labelled results. The last opening enclosing a
+    # given label is its most specific owner. Lookup and references must agree.
     for j, row in enumerate(entries):
+        row[5] = [label for label in row[5] if label_map[label] == j]
         row[6] = list(dict.fromkeys(label_map[t] for t in row[6] if t in label_map and label_map[t] != j))
     cites.sort(key=lambda x: (x[1], x[2]))
     return payload

@@ -2,6 +2,16 @@
 
 The complete [official catalogue](https://github.com/openai/math/blob/main/CONTENTS.md) has a different purpose from the focused source maps. The catalogue records each title, family, PDF, build directory and line in the original list. Family numbers are assigned by OpenAI. The suffix in `379.1` is the paper's ordinal within the family in that list. The short keys in [focus.tsv](focus.tsv) are local reading aids.
 
+## Which way does an arrow point?
+
+| Relation | Direction | What a reader can infer |
+|---|---|---|
+| `mention` | Enclosing block → referenced block | A TeX command names a label in the same paper. The label resolves to the innermost indexed owner. |
+| `citation` | Citing paper → cited paper | A particular passage cites another paper. The 3,043 hits involve 162 ordered pairs. Every resolved target has a source map. |
+| `proof_use` | Input → result using it | A specific step uses the input under a stated condition. Both endpoints and the actual passage are available. |
+
+The proof graph covers selected arguments in all 53 papers. Each row gives an application and its local condition. A path can require other inputs at every step. The three source tables cover [geometry and computation](euclidean.tsv), [arithmetic](arithmetic.tsv) and [companion arguments](companions.tsv). Query them together through the [SQLite and TypeScript interfaces](../clients/README.md). The sources use TeX labels where possible. Numerical locations follow the order of the current map.
+
 ## Trace an argument
 
 Run from the root of this repository with Python 3.10 or later. All metadata queries work offline with the standard library.
@@ -32,7 +42,7 @@ The first two commands display source. The last regenerates the catalogue and pe
 
 ## Find an unlabelled argument
 
-The source index is useful when you know a theorem name. If you remember a phrase from the middle of a proof, search the TeX itself. The default covers the 33 source maps. Use a catalogue ID to search any one manuscript. With `--all` the command visits all available build directories and reports both the number found and the total selected. It works with a partial checkout.
+The source index is useful when you know a theorem name. If you remember a phrase from the middle of a proof, search the TeX itself. The default covers the 53 source maps. Use a catalogue ID to search any one manuscript. With `--all` the command visits all available build directories and reports both the number found and the total selected. It works with a partial checkout.
 
 ```sh
 python3 atlas.py text "modular approximation of shared labels" --in arithmetic --root /path/to/math

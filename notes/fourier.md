@@ -78,7 +78,7 @@ The square root in the construction has a different origin. Consider $k$ simulta
 The [integer-coefficient predictor](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/repair.tex#L48-L115) uses
 
 $$
-L_t=[T^t](1+T)^{-u}\prod_j(1+T)^{b_j},\qquad
+L_t=[T^t]\,(1+T)^{-u}\prod_j(1+T)^{b_j},\qquad
 p_\beta=\zeta^{u-\sum_j\beta_j}\sum_{t=0}^D(\zeta-1)^t L_t .
 $$
 

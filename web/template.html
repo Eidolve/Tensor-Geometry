@@ -15,27 +15,32 @@ h1,h2,h3,h4,p,ul,ol{margin:0 0 16px}h1,h2,h3{font-family:Georgia,serif;letter-sp
 .tag,aside h4{font:650 11px/1.65 system-ui,sans-serif;letter-spacing:1.15px;text-transform:uppercase;color:var(--warm)}aside h4{padding-left:9px;margin:18px 0 6px;letter-spacing:.7px}
 #content{max-width:1010px;min-width:0;width:100%;margin:0 auto;padding:44px clamp(22px,5vw,74px) 85px;overflow-wrap:anywhere}
 article{font:19.5px/1.66 Georgia,serif}article a{border-bottom:1px solid #a3c9bd}article a:hover{border-color:#00796c;text-decoration:none}article p{margin-bottom:18px}li{margin-bottom:8px}
-math{font-family:"Cambria Math","STIX Two Math",math;font-size:1em}math[display=block],.grid,div.graph{max-width:100%;overflow-x:auto;padding:8px 0 14px}.graph svg{display:block;max-width:100%;height:auto;margin:auto;min-width:540px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1em}span.math.inline{display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}math[display=block],.grid,div.graph{max-width:100%;overflow-x:auto;padding:8px 0 14px}.graph svg{display:block;max-width:100%;height:auto;margin:auto;min-width:540px}
 table{border-collapse:collapse;width:100%;font:14px/1.55 system-ui,sans-serif;min-width:545px}th,td{vertical-align:top;text-align:left;padding:10px 13px;border-bottom:1px solid var(--rule)}th{background:var(--pale);font-weight:600}td:first-child{font-weight:500}tr:hover{background:#f3f7f5}
 input,select,button,.pill{font:14px/1.5 system-ui,sans-serif;color:var(--ink);background:white;border:1px solid #bdccc8;padding:9px 13px;border-radius:5px;min-width:0;max-width:100%}input[type=search]{flex:1;min-width:155px}input[type=range]{padding:0;width:100%;accent-color:var(--teal)}
 button,.pill{cursor:pointer;color:var(--teal);display:inline-block}button:hover,.pill:hover{border-color:var(--teal);text-decoration:none;background:var(--pale)}:focus-visible{outline:3px solid #cf8a53;outline-offset:2px}
 .bar,.pager{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0}.pager{justify-content:space-between;margin-top:38px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px}.pager a{max-width:47%}
 .notice{border-left:3px solid #43847c;padding:12px 17px;margin:20px 0;background:var(--pale);font-size:15px}
 .lead{font:22px/1.48 Georgia,serif;max-width:720px}.list{margin:16px 0 22px}.row{display:block;padding:13px 0;border-top:1px solid var(--rule)}.row b{font-weight:560}.row small{display:block;margin-top:2px;font-size:13px}.row:hover{background:#f2f7f3;text-decoration:none}
-code,.num{font: .9em ui-monospace,SFMono-Regular,monospace;letter-spacing:-.2px}code{background:#edf1ee;padding:2px 4px;border-radius:3px}
+pre{max-width:100%;overflow:auto;background:#edf1ee;padding:14px}pre code{padding:0}code,.num{font: .9em ui-monospace,SFMono-Regular,monospace;letter-spacing:-.2px}code{background:#edf1ee;padding:2px 4px;border-radius:3px}
 details{font:15px/1.5 system-ui,sans-serif;border-top:1px solid var(--rule);padding:9px 0}details a{display:block;padding:4px 0}summary{cursor:pointer;font-weight:520;color:var(--teal)}summary:hover{text-decoration:underline}details p{margin:8px 0}
 #results{margin-top:20px}.experiment{background:var(--pale);padding:22px 24px;border-radius:8px;margin:26px 0;display:grid;grid-template-columns:1fr 1.2fr;gap:26px;align-items:center}.experiment svg{display:block;width:100%;max-height:205px}.answer{font:32px/1.2 Georgia,serif;color:var(--teal);margin:8px 0}
 footer{margin-top:55px;font-size:13px;border-top:1px solid var(--rule);padding-top:12px}#menu{display:none}mark{background:#ffebbf}
 @media(max-width:960px){header{padding:0 16px;gap:18px}main{grid-template-columns:220px minmax(0,1fr)}aside{padding:10px}#content{padding:30px 24px 70px}.experiment{grid-template-columns:1fr}}
 @media(max-width:780px){header{gap:14px;overflow:auto;min-height:54px;scrollbar-width:thin}header a{font-size:13px;padding:15px 0 12px}header .brand{display:none}#menu{display:block;padding:2px 8px;font-size:19px;border:0;background:transparent;color:white}main{display:block}aside{display:none;position:fixed;width:min(320px,90vw);top:54px;z-index:3;height:calc(100dvh - 54px);box-shadow:8px 12px 24px #112d3620}aside.visible{display:block}#content{padding:27px 18px 60px}article{font-size:18px}.lead{font-size:20px}ul,ol{padding-left:23px}h2{font-size:26px}.experiment{gap:10px}.experiment svg{max-height:154px}}
+.routeForm{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:20px 0 6px}
+.routeForm label{flex:1 1 210px;font-size:14px}.routeForm input{display:block;width:100%;margin-top:4px}
+.routeForm button{background:var(--teal);color:white}.step{padding:19px 0;border-top:1px solid var(--rule)}
+.step h3{margin:9px 0 15px;font-size:22px;line-height:1.34}.step h3 a{display:inline}.step p{margin:7px 0}
+.step>a{font-size:14px}.step .quiet{font-size:15px}.experiment>div{min-width:0}
 @media print{header,aside,footer,.bar,.pager,details{display:none}main{display:block}#content{padding:0;max-width:none}article{font-size:12pt}a{color:inherit}}
 </style>
 <header><button id="menu" aria-label="Contents">☰</button><a class="brand" href="#home">Tensor Geometry</a>
-<a href="#home">Guide</a><a href="#papers">Papers</a><a href="#find">Search</a><a href="#catalog">Catalogue</a><a href="#c/formal">Lean</a></header>
+<a href="#home">Guide</a><a href="#proof">Proof paths</a><a href="#papers">Papers</a><a href="#find">Search</a><a href="#catalog">Catalogue</a><a href="#c/formal">Lean</a></header>
 <main><aside id="chapters" aria-label="Chapters"></aside><div id="content"></div></main>
 <script id="book" type="application/json">/*LIBRARY*/</script>
 <script>
-const {chapters:C,papers:P,source:S}=JSON.parse(document.getElementById('book').textContent)
+const {chapters:C,papers:P,source:S,edges:E}=JSON.parse(document.getElementById('book').textContent)
 const byId=Object.fromEntries(P.map(p=>[p.id,p])), K=Object.fromEntries(P.filter(p=>p.key).map(p=>[p.key,p]))
 const git='https://github.com/openai/math/blob/main/', project='https://github.com/Eidolve/Tensor-Geometry'
 const el=id=>document.getElementById(id), box=el('content'), side=el('chapters')
@@ -64,6 +69,89 @@ side.innerHTML=C.map(c=>{let heading=c.section===group?'':'<h4>'+esc(c.section)+
 el('menu').onclick=()=>side.classList.toggle('visible')
 side.onclick=()=>side.classList.remove('visible')
 box.addEventListener('click',()=>side.classList.remove('visible'))
+function blockName(id){
+ const [k,n]=id.split('@'),r=S[k].entries[n-1]
+ return !r[1]&&r[5].includes('thm:main') ? K[k].title : name(r)
+}
+const jump=id=>'<a href="#p/'+id.replace('@','/')+'">'+esc(blockName(id))+'</a>'
+function stepCard([a,b,use,condition,key,file,line],i){
+ return '<section class="step"><div class="tag">'+(i+1)+' · '+esc(a)+' → '+esc(b)+'</div>'+
+ '<h3>'+jump(a)+' → '+jump(b)+'</h3><p>'+esc(use)+'</p><p class="quiet">'+esc(condition)+'</p>'+
+ link(tex(K[key],file,line),key+' · '+file+' L'+line)+'</section>'
+}
+const inputs=new Map(),uses=new Map(),labels=new Map()
+for(const e of E){
+ for(const [map,x] of [[uses,e[0]],[inputs,e[1]]]){
+  if(!map.has(x))map.set(x,[])
+  map.get(x).push(e)
+  const [k,n]=x.split('@')
+  labels.set(x,x)
+  for (const s of S[k].entries[n-1][5]) labels.set(k+'@'+s,x)
+ }
+}
+for (const edges of uses.values())edges.sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:0)
+function walk(from,to){
+ const queue=[from],prev=new Map([[from,null]])
+ for(const v of queue){
+  if(v===to){
+   const path=[]
+   for(let at=to;at!==from;at=prev.get(at)[0])path.push(prev.get(at))
+   return path.reverse()
+  }
+  for(const e of uses.get(v)||[])if(!prev.has(e[1])){
+   prev.set(e[1],e);queue.push(e[1])
+  }
+ }
+ return null
+}
+function proof(a='arithmetic@196',b='monodromy@76'){
+ document.title='Proof paths · Tensor Geometry'
+ const options=[...new Set(labels.values())].sort().map(x=>'<option value="'+esc(x)+'">'+esc(blockName(x))+'</option>').join('')
+ box.innerHTML='<div class="tag">Proof paths · '+E.length+' documented uses</div><h1>Where does a theorem enter?</h1>'+
+ '<p>Follow one ingredient through successive arguments. Each step identifies the passage where it enters and a condition needed there. A proof can have several other inputs.</p>'+
+ '<div class="bar">'+pill('proof/arithmetic@196/monodromy@76','Codes → periods')+pill('proof/euclidean@42/sunflowers@20','Geometry → sunflowers')+pill('proof/area@4/peps@3','Area law → PEPS')+pill('proof/vojta@lem:det-charge/vojta@thm:lang','Local charge → finiteness')+'</div>'+
+ '<form id="routeForm" class="routeForm"><datalist id="places">'+options+'</datalist>'+
+ '<label>Input<input list="places" id="start" required autocomplete="off"></label>'+
+ '<label>Conclusion<input list="places" id="end" required autocomplete="off"></label>'+
+ '<button>Trace path</button></form><small>Use a number or a TeX label, such as arithmetic@thm:code-cut.</small><div id="steps"></div>'
+ el('start').value=a;el('end').value=b
+ el('routeForm').onsubmit=ev=>{
+  ev.preventDefault()
+  location.hash='proof/'+encodeURIComponent(el('start').value.trim())+'/'+encodeURIComponent(el('end').value.trim())
+ }
+ const from=labels.get(a),to=labels.get(b),out=el('steps')
+ if(!from||!to){
+  const missing=from?b:a
+  out.innerHTML='<p class="notice">No proof step indexed for '+esc(missing)+'. '+pill('find/'+encodeURIComponent(missing),'Search all locations')+'</p>'
+  return
+ }
+ const path=walk(from,to)
+ if(!path?.length){
+  out.innerHTML='<p class="notice">'+(path?'Both names point to the same location.':'No directed path in this selection of proof steps.')+'</p>'+jump(from)+' · '+jump(to)
+  return
+ }
+ out.innerHTML='<h2>'+path.length+(path.length===1?' step':' steps')+'</h2>'+path.map(stepCard).join('')
+}
+function mixture(){
+ const u=el('side'), change=()=>{
+  const x=Number(u.value)/1200,y=1-x/2
+  const terms=[512*2**(-24*(1-x)),2**(-12*x),2**(-12*x)]
+  const cap=Math.min(1,terms.reduce((s,t)=>s+t))
+  el('sideLengths').textContent='AB = '+x.toFixed(4)+' · BC = CA = '+y.toFixed(4)
+  el('cap').textContent=cap.toFixed(5)
+  el('energy').textContent='Relative loss ≥ '+(1-cap).toFixed(5)
+  const w=122*x,h=122*Math.sqrt(Math.max(0,y*y-x*x/4))
+  el('shape').setAttribute('points',(157-w/2)+',150 '+(157+w/2)+',150 157,'+(150-h))
+  el('C').setAttribute('y',140-h)
+  el('A').setAttribute('x',148-w/2);el('B').setAttribute('x',166+w/2)
+  el('parts').textContent=terms.map(t=>t.toPrecision(4)).join(' + ')
+ }
+ u.oninput=change
+ el('optimal').onclick=()=>{u.value=500;change()}
+ el('equal').onclick=()=>{u.value=800;change()}
+ change()
+}
+
 function home(){
  box.innerHTML=`<div class="tag">Tensor geometry · Research guide</div>
  <h1>What does a shared bit cost?</h1>
@@ -81,12 +169,25 @@ function home(){
  <g font-size="12" fill="#3a5c61"><text x="10" y="39">2.25</text><text x="24" y="166">2</text><text x="39" y="184">0</text><text x="161" y="184">0.5</text><text x="295" y="184">1</text><text x="47" y="18">ω</text><text x="309" y="184">t</text></g>
  <circle id="dot" r="6" fill="#ad4a26" stroke="#fff" stroke-width="2"/></svg>
  <a href="#c/rectangles">Derive the transition from a tripod →</a></div></div>
+ <h2 id="shapePanel">One geometry for 514 branches</h2>
+ <p>Each edge in the target carries 15 bits. A branch has 27 bits on one edge and three on each other edge. There are 512 branches favoring AB, one favoring BC and one favoring CA. Change the triangle used in the proof while keeping the network fixed.</p>
+ <div class="experiment"><div>
+ <div class="tag">Squared overlap ceiling</div><div id="cap" class="answer" aria-live="polite"></div>
+ <p id="energy"></p><label for="side" id="sideLengths"></label>
+ <input type="range" id="side" min="0" max="1200" value="800">
+ <div class="bar"><button id="equal">Equilateral</button><button id="optimal">Optimal</button></div>
+ </div><div>
+ <svg viewBox="0 0 314 180" role="img" aria-label="Triangle of half-perimeter one"><polygon id="shape" fill="#c9e8dc" stroke="#00685e" stroke-width="2.5"/><path d="M96 150 H218" stroke="#ad4a26" stroke-dasharray="2 4" opacity=".42"/><g text-anchor="middle" font-size="13" fill="#23434a"><text id="A" x="96" y="168">A</text><text id="B" x="218" y="168">B</text><text id="C" x="157">C</text></g></svg>
+ <small>Group contributions before clipping at one</small>
+ <div class="num" id="parts"></div><a href="#c/cuts">Derive the optimal shape →</a>
+ </div></div>
  <h2>Follow a proof</h2>`+
  row('p/euclidean/20','Does every strict spectral comparison give a restriction?','Go to the comparison lemma, its proof and later uses.')+
  row('p/arithmetic/79','Why can a congruence rule out an accurate approximation?','Trace the projection argument to the two-error estimate.')+
  row('c/period-example','Which relations survive a change of coordinates?','Work through an elliptic period matrix and its exterior coordinate.')+
  row('c/learning','Can richer local feature maps remove an interaction bottleneck?','Project a predictor onto its input features while keeping every wire.')+
  '<p class="notice">The reader includes the chapters, the catalogue and source locations. External links open the original manuscripts or Lean files. Search covers the notes, titles, headings and labels. The paper bodies remain upstream.</p>'
+ mixture()
  const excess=t=>t<=.5?0:(t-.5)**2/t
  el('curve').setAttribute('d',Array.from({length:201},(_,i)=>(i?'L':'M')+(43+255*i/200)+' '+(165-520*excess(i/200))).join(' '))
  const change=()=>{
@@ -106,6 +207,7 @@ function read(key,anchor){
  document.title=c.title+' · Tensor Geometry'
  const headings=[...box.querySelectorAll('article h2,article h3')]
  let toc='<details><summary>In this chapter</summary>'+headings.map(h=>'<a href="#c/'+key+'/'+h.id+'">'+(h.tagName==='H3'?' ':'')+esc(h.textContent)+'</a>').join('')+'</details>'
+ if(key==='cuts')toc+='<p><a href="#shape">Explore the 514-branch example →</a></p>'
  if(papers.length)toc+='<details><summary>Source maps · '+papers.length+'</summary>'+papers.map(p=>row('p/'+p.key,p.title,p.key)).join('')+'</details>'
  box.querySelector('article h1').insertAdjacentHTML('afterend',toc+'<div style="height:1em"></div>')
  const adjacent=(j,prev)=>C[j]?'<a href="#c/'+C[j].id+'">'+(prev?'← ':'')+esc(C[j].title)+(prev?'':' →')+'</a>':'<span></span>'
@@ -115,7 +217,7 @@ function read(key,anchor){
 function papers(){
  let title=''
  const list=Object.values(K).sort((p,q)=>p.route.localeCompare(q.route)||p.id.localeCompare(q.id))
- box.innerHTML='<div class="tag">Source maps</div><h1>33 manuscripts</h1><p>Each paper links to its original PDF, build directory, chapter notes and cross-references. A citation marks a passage. Its logical role depends on the sentence.</p>'+
+ box.innerHTML='<div class="tag">Source maps</div><h1>'+Object.keys(K).length+' manuscripts</h1><p>Each paper links to its original PDF, build directory, chapter notes and cross-references. A citation marks a passage. Its logical role depends on the sentence.</p>'+
  list.map(p=>{let label=title===p.route?'':'<h2>'+esc(p.route)+'</h2>';title=p.route;return label+row('p/'+p.key,p.title,p.id+' · '+p.key+' · '+S[p.key].entries.length+' entries')}).join('')
 }
 function citations(p,receiving){
@@ -142,6 +244,9 @@ function paper(key,num){
  if(num&&rows[num-1]){
   const j=num-1,r=rows[j], label=key+'@'+num
   box.insertAdjacentHTML('beforeend','<div class="bar">'+pill('p/'+key,'All entries')+(j>0?pill('p/'+key+'/'+j,'← Previous'):'')+(num<rows.length?pill('p/'+key+'/'+(num+1),'Next →'):'')+'</div><div class="notice"><div class="tag">'+esc(label+' · '+r[0])+'</div><h2 style="margin:10px 0">'+esc(name(r))+'</h2>'+esc(r[5].join(' '))+'<p>'+link(tex(p,r[2],r[3],r[4]),r[2]+' · lines '+r[3]+'–'+r[4])+'</p><code>python3 atlas.py show '+esc(label)+'</code></div>')
+  for(const [title,steps] of [['Inputs to this argument',inputs.get(label)],['Uses of this result',uses.get(label)]]){
+   if(steps)box.insertAdjacentHTML('beforeend','<details open><summary>'+title+' · '+steps.length+'</summary>'+steps.map(stepCard).join('')+'</details>')
+  }
   const reverse=rows.flatMap((s,i)=>s[6].includes(j)?[i]:[])
   function block(title,js){if(js.length)box.insertAdjacentHTML('beforeend','<h3>'+title+'</h3>'+js.map(i=>entry(key,i)).join(''))}
   if(rows[j+1]?.[0]==='proof'&&rows[j+1][2]===r[2])block('Following proof environment',[j+1])
@@ -157,13 +262,13 @@ function paper(key,num){
  el('q').oninput=el('kind').onchange=refresh;refresh()
 }
 function catalog(){
- box.innerHTML='<div class="tag">OpenAI Math · 381 families</div><h1>756 papers</h1><p>Family numbers follow the original table of contents. The suffix gives the order within that family. A source map is available for the 33 papers in this guide.</p><div class="bar">'+searchBox+'</div><div id="results"></div>'
+ box.innerHTML='<div class="tag">OpenAI Math · 381 families</div><h1>756 papers</h1><p>Family numbers follow the original table of contents. The suffix gives the order within that family. A source map is available for the '+Object.keys(K).length+' papers in this guide.</p><div class="bar">'+searchBox+'</div><div id="results"></div>'
  const refresh=()=>pages(P.filter(p=>match(textPaper(p),el('q').value)),'results',p=>'<div class="row"><small>'+esc(p.id)+' · '+esc(p.topic)+'</small><b>'+esc(p.title)+'</b><div class="bar">'+pdf(p)+' '+orig(p)+(p.key?pill('p/'+p.key,'Map'):'')+'</div></div>',25)
  el('q').oninput=refresh;refresh()
 }
 let prose
 function search(query=''){
- box.innerHTML='<div class="tag">Search within the guide</div><h1>Where is it used?</h1><p>Search chapters, source locations and catalogue titles. All terms must occur in the same passage or record. Enter a locator such as <code>arithmetic@79</code> to find a block.</p><div class="bar">'+searchBox+'<select id="domain" aria-label="Collection"><option value="">Everything</option><option>Chapters</option><option>Sources</option><option>Catalogue</option></select></div><div id="results"></div>'
+ box.innerHTML='<div class="tag">Search within the guide</div><h1>Where is it used?</h1><p>Search chapters, source locations, proof steps and catalogue titles. All terms must occur in the same passage or record. Enter a locator such as <code>arithmetic@79</code> to find a block.</p><div class="bar">'+searchBox+'<select id="domain" aria-label="Collection"><option value="">Everything</option><option>Chapters</option><option>Sources</option><option>Proof steps</option><option>Catalogue</option></select></div><div id="results"></div>'
  if(!prose)prose=C.flatMap(c=>{
   const doc=new DOMParser().parseFromString(c.html,'text/html')
   doc.querySelectorAll('annotation,svg').forEach(x=>x.remove())
@@ -188,6 +293,7 @@ function search(query=''){
   if(!d||d==='Sources')for (const [key,v] of Object.entries(S))v.entries.forEach((r,j)=>{
    if(match([key+'@'+(j+1),r[0],r[1],r[2],...r[5]].join(' '),t))hits.push(()=>entry(key,j))
   })
+  if(!d||d==='Proof steps')for(const e of E)if(match(e.join(' '),t))hits.push(()=>row('proof/'+e[0]+'/'+e[1],e[0]+' → '+e[1],e[2]+' '+e[3]))
   if(!d||d==='Catalogue')for(const p of P)if(match(textPaper(p),t))hits.push(()=>p.key?row('p/'+p.key,p.title,p.id+' · source map'):'<div class="row">'+esc(p.id)+' · '+link(git+p.path+'/'+p.pdf,p.title)+'</div>')
   pages(hits,'results',f=>f(),30)
  }
@@ -205,9 +311,11 @@ function route(){
  document.title='Tensor Geometry'
  if(mode==='c')read(k,n)
  else if(mode==='p')paper(k,Number(n))
+ else if(mode==='proof')proof(k,n)
  else if(mode==='papers')papers()
  else if(mode==='find')search(k)
  else if(mode==='catalog')catalog()
+ else if(mode==='shape'){home();el('optimal').click();el('shapePanel').scrollIntoView()}
  else home()
  box.insertAdjacentHTML('beforeend','<footer>Independent guide · '+link(project,'Repository')+' · '+link('https://github.com/openai/math','OpenAI Math')+' · December 2026 collection</footer>')
 }

@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 import textwrap
+from database import read_graph
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,6 +59,7 @@ def render(item):
             return f'href="#c/{dest.stem}"'
         return f'href="{GIT}{dest.as_posix()}" target="_blank" rel="noopener"'
     body = re.sub(r'href="([^"]+)"', links, body)
+    body = re.sub(r'<math display="inline".*?</math>', lambda m: '<span class="math inline">'+m[0]+'</span>', body, flags=re.S)
     body = body.replace('<table','<div class="grid"><table').replace('</table>','</table></div>')
     return dict(id=key, n=num, title=title, section=section, html=body)
 
@@ -72,13 +74,8 @@ def build(output):
     items.append(('L', 'Lean declarations', 'formal/README.md', 'Reference'))
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         chapters = list(pool.map(render, items))
-    catalogue = json.loads((ROOT/'data/catalog.json').read_text())
-    sources = {}
-    for p in catalogue:
-        if 'key' in p:
-            key = p['key']
-            sources[key] = json.loads((ROOT/'data/source'/f'{key}.json').read_text())
-    payload = dict(chapters=chapters, papers=catalogue, source=sources)
+    catalogue, sources, _, edges = read_graph()
+    payload = dict(chapters=chapters, papers=catalogue, source=sources, edges=edges)
     template = (ROOT/'web/template.html').read_text()
     data = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     output.write_text(template.replace('/*LIBRARY*/', data))

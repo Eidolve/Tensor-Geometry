@@ -1,0 +1,124 @@
+"""Build the portable SQLite edition from the paper maps and the proof notes."""
+import csv
+import json
+import re
+import sqlite3
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'data'
+BASE = 'https://github.com/openai/math/blob/main/'
+SCHEMA = """
+CREATE TABLE paper(
+    id TEXT PRIMARY KEY, family INTEGER, title TEXT, topic TEXT, path TEXT,
+    pdf TEXT, key TEXT UNIQUE, route TEXT, catalogue_line INTEGER
+);
+CREATE TABLE chapter(paper TEXT REFERENCES paper(key), name TEXT, PRIMARY KEY(paper,name));
+CREATE TABLE block(
+    id INTEGER PRIMARY KEY, paper TEXT REFERENCES paper(key), n INTEGER, kind TEXT,
+    title TEXT, file TEXT, lo INTEGER, hi INTEGER, UNIQUE(paper,n)
+);
+CREATE TABLE locator(ref TEXT PRIMARY KEY, block INTEGER REFERENCES block) WITHOUT ROWID;
+CREATE INDEX locator_reverse ON locator(block);
+CREATE TABLE mention(
+    citing INTEGER REFERENCES block, cited INTEGER REFERENCES block,
+    PRIMARY KEY(citing,cited)
+) WITHOUT ROWID;
+CREATE INDEX reverse_mention ON mention(cited,citing);
+CREATE TABLE citation(
+    paper TEXT REFERENCES paper(key), cited TEXT REFERENCES paper(id),
+    file TEXT, line INTEGER, qualifier TEXT
+);
+CREATE INDEX citation_pair ON citation(cited,paper);
+CREATE TABLE proof_use(
+    source INTEGER REFERENCES block, target INTEGER REFERENCES block,
+    application TEXT, condition TEXT, paper TEXT REFERENCES paper(key), file TEXT, line INTEGER,
+    PRIMARY KEY(source,target,paper,file,line)
+) WITHOUT ROWID;
+CREATE INDEX use_by_target ON proof_use(target);
+CREATE TABLE lean(module TEXT, role TEXT, name TEXT, url TEXT, PRIMARY KEY(module,role,url)) WITHOUT ROWID;
+CREATE TABLE lean_family(module TEXT, family INTEGER, PRIMARY KEY(module,family)) WITHOUT ROWID;
+CREATE VIEW location AS
+    SELECT b.*, b.paper||'@'||b.n AS ref,
+           'https://github.com/openai/math/blob/main/'||p.path||'/build/'||
+           b.file||'#L'||b.lo||'-L'||b.hi AS url
+    FROM block b JOIN paper p ON b.paper=p.key;
+CREATE VIEW step AS
+    SELECT s.ref AS source,t.ref AS target,u.application,u.condition,
+           'https://github.com/openai/math/blob/main/'||p.path||'/build/'||
+           u.file||'#L'||u.line AS passage
+    FROM proof_use u JOIN location s ON s.id=u.source JOIN location t ON t.id=u.target
+    JOIN paper p ON p.key=u.paper;
+"""
+
+
+def read_graph():
+    """Resolve human labels once. The reader and SQL use the same one-based locations."""
+    cat = json.loads((DATA / 'catalog.json').read_text())
+    maps, aliases = {}, {}
+    for p in cat:
+        if 'key' not in p:
+            continue
+        key = p['key']
+        maps[key] = json.loads((DATA / 'source' / f'{key}.json').read_text())
+        for n, r in enumerate(maps[key]['entries'], 1):
+            for tag in [str(n), *r[5]]:
+                alias = f'{key}@{tag}'
+                if alias in aliases:
+                    raise ValueError(f'Ambiguous source label {alias}')
+                aliases[alias] = f'{key}@{n}'
+    edges = []
+    for name in ('euclidean', 'arithmetic', 'companions'):
+        with (DATA / f'{name}.tsv').open() as f:
+            for e in csv.DictReader(f, delimiter='\t', quoting=csv.QUOTE_NONE):
+                edges.append([aliases[e['source']], aliases[e['target']], e['use'],
+                              e['condition'], e['paper'], e['file'], int(e['line'])])
+    return cat, maps, aliases, edges
+
+
+def lean(db):
+    for row in (ROOT / 'formal/README.md').read_text().splitlines():
+        if not row.startswith('| ') or 'ComparatorChallenges/' not in row:
+            continue
+        module = row.split('|')[1].strip()
+        for family in re.findall(r'lean/docs/([0-9]+)\.md', row):
+            db.execute('INSERT INTO lean_family VALUES (?,?)', (module, int(family)))
+        for name, url in re.findall(r'\[([^\]]+)\]\((https://[^)]+)\)', row):
+            if '/docs/' in url:
+                continue
+            role = 'statement' if '/ComparatorChallenges/' in url else 'declaration'
+            db.execute('INSERT INTO lean VALUES (?,?,?,?)', (module, role, name.strip('`'), url))
+
+
+def populate(db):
+    cat, maps, aliases, edges = read_graph()
+    db.executescript('PRAGMA foreign_keys=ON;\n' + SCHEMA)
+    db.executemany('INSERT INTO paper VALUES (?,?,?,?,?,?,?,?,?)',
+                   ((p['id'], p['family'], p['title'], p['topic'], p['path'], BASE+p['path']+'/'+p['pdf'],
+                     p.get('key'), p.get('route'), p['line']) for p in cat))
+    db.executemany('INSERT INTO chapter VALUES (?,?)',
+                   ((p['key'], ch) for p in cat for ch in p.get('chapters', [])))
+    numbers = {}
+    for k, data in maps.items():
+        for n, (kind, title, file, lo, hi, tags, refs) in enumerate(data['entries'], 1):
+            i = len(numbers) + 1
+            numbers[f'{k}@{n}'] = i
+            db.execute('INSERT INTO block VALUES (?,?,?,?,?,?,?,?)', (i,k,n,kind,title,file,lo,hi))
+        db.executemany('INSERT INTO citation VALUES (?,?,?,?,?)', ((k,*r) for r in data['citations']))
+        db.executemany('INSERT INTO mention VALUES (?,?)',
+                       ((numbers[f'{k}@{n}'], numbers[f'{k}@{j+1}'])
+                        for n,r in enumerate(data['entries'], 1) for j in r[6]))
+    db.executemany('INSERT INTO locator VALUES (?,?)', ((a, numbers[b]) for a,b in aliases.items()))
+    db.executemany('INSERT INTO proof_use VALUES (?,?,?,?,?,?,?)',
+                   ((numbers[s],numbers[t],*rest) for s,t,*rest in edges))
+    lean(db)
+    db.commit()
+
+
+if __name__ == '__main__':
+    with sqlite3.connect(':memory:') as db:
+        populate(db)
+        with sqlite3.connect(DATA / 'research.sqlite') as out:
+            db.backup(out)
+        for table in ('paper', 'block', 'locator', 'mention', 'citation', 'step', 'lean'):
+            print(table, db.execute('SELECT count(*) FROM '+table).fetchone()[0])

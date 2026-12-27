@@ -357,7 +357,7 @@
 ["concept","Pivot slots of a row","main.tex",11376,11381,["def:pivotslots"],[353,348]],
 ["lemma","Sweep","main.tex",11404,11415,["O:sweepbound"],[342,345,353]],
 ["equation","","main.tex",11410,11414,["O:sw"],[]],
-["proof","","main.tex",11417,11642,["def:continuous"],[321,160,151,171,173,361,360,350,358,359,356,352]],
+["proof","","main.tex",11417,11642,[],[321,160,151,171,173,361,360,350,358,359,356,352]],
 ["equation","","main.tex",11486,11489,["O:dither"],[]],
 ["equation","","main.tex",11510,11512,["O:fresh"],[]],
 ["equation","","main.tex",11535,11539,["O:rowlength"],[]],
