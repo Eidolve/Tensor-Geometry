@@ -1,0 +1,152 @@
+"""Rebuild the OpenAI Math catalogue and reference locators from a local checkout."""
+import argparse
+import bisect
+import csv
+import json
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[1] / 'data'
+ENV = ('theorem|mainthm|maintheorem|lemma|proposition|corollary|claim|example|'
+       'remark|definition|assumption|construction|concept|rankconjecture|proof|'
+       'equation|align|multline|figure|table|notation|convention')
+TOKEN = re.compile(
+    r'\\input\{(?P<input>[^}]+)\}|'
+    r'\\(?P<head>(?:sub)*section|part|chapter)\*?\{(?P<title>(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}|'
+    r'\\begin\{(?P<env>' + ENV + r')\}')
+REF = re.compile(r'\\(?:[Cc]ref|ref|eqref|autoref|pageref|nameref|vref|figref)\*?\{([^{}]+)\}')
+LABEL = re.compile(r'\\label\{([^{}]+)\}')
+BIBITEM = r'\\(?:bibitem|refitem)\s*(?:\[[^\]]*\])?\{([^}]+)\}'
+CITE = re.compile(r'\\[Cc]ite\w*\*?\s*((?:\[[^\]]*\]\s*)*)\{([^{}]+)\}')
+LINK = re.compile(r'github.com/openai/math/blob/main/(preprints/[^/}\s]+)/')
+
+
+def catalogue(contents):
+    lines = contents.splitlines()
+    counts = Counter()
+    papers = {}
+    for line_no, line in enumerate(lines, 1):
+        m = re.search(r'\*\*(\d{3})\. (.*?)\*\*', line)
+        if m:
+            family, topic = int(m[1]), m[2]
+        m = re.match(r'&emsp;\[(.*?)\]\((preprints/.*/[^/]+?\.pdf)\)', line)
+        if m:
+            counts[family] += 1
+            path, pdf = m[2].rsplit('/', 1)
+            key = f'{family:03d}.{counts[family]}'
+            papers[key] = dict(id=key, title=m[1], family=family, topic=topic,
+                               path=path, pdf=pdf, line=line_no)
+    with (DATA/'focus.tsv').open() as f:
+        for p in csv.DictReader(f, delimiter='\t'):
+            code = f"{int(p['family']):03d}.{p['paper']}"
+            papers[code].update(key=p['key'], route=p['route'], chapters=p['chapters'].split())
+    return list(papers.values())
+
+
+def compact(s):
+    s = re.sub(r'\\(?:textbf|emph|textit|text|mathcal|mathrm|protect|texorpdfstring|ensuremath|mathsf|operatorname)\b', '', s)
+    return ' '.join(s.translate(str.maketrans('~', ' ', r'{}$\%')).split())
+
+
+def library_keys(files, ids):
+    keys = {}
+    for path, src in files.items():
+        pat = r'@\w+\s*\{\s*([^\s,]+),' if path.endswith('.bib') else BIBITEM
+        bits = re.split(pat, src)
+        for key, entry in zip(bits[1::2], bits[2::2]):
+            for path in LINK.findall(entry):
+                if path in ids:
+                    keys[key] = ids[path]
+    return keys
+
+
+def citations(s, source, keys):
+    for m in CITE.finditer(s):
+        for key in m[2].split(','):
+            if key.strip() in keys:
+                yield m.start(), keys[key.strip()], ' '.join(m[1].replace('~', ' ').split())
+    for m in re.finditer(r'\\hyperlink\{cite\.([^}]+)\}\{([^{}]+)\}', s):
+        if m[1] in keys:
+            yield m.start(), keys[m[1]], m[2]
+    if source == 'monodromy':
+        for m in re.finditer(r'\\Adelic(?:Ref|Eq)\{([^{}#]+)\}\{([^{}]+)\}', s):
+            yield m.start(), '382.2', m[2]
+
+
+def extract(base, paper, ids):
+    files = {p.relative_to(base).as_posix(): re.sub(r'(?<!\\)%[^\n]*', '', p.read_text())
+             for p in sorted(base.rglob('*')) if p.suffix in ('.tex', '.bib')}
+    keys = library_keys(files, ids)
+    entries, cites, visits = [], [], set()
+    payload = {'entries': entries, 'citations': cites}
+
+    def visit(name):
+        if name in visits:
+            return
+        visits.add(name)
+        s = files[name]
+        lines = [m.start() for m in re.finditer('\n', s)]
+        def line(pos):
+            return 1 + bisect.bisect_left(lines, pos)
+
+        if r'\begin{document}' in s:
+            pos = s.index(r'\begin{document}')
+            s = ' ' * pos + s[pos:]
+        for pos, target, locator in citations(s, paper['key'], keys):
+            cites.append([target, name, line(pos), locator])
+        for t in TOKEN.finditer(s):
+            if t['input']:
+                sub = t['input']
+                visit(sub if sub.endswith('.tex') else sub + '.tex')
+                continue
+            kind = t['env'] or t['head']
+            start = t.start()
+            if t['head']:
+                title = compact(t['title'])
+                label = re.match(r'\s*\\label\{([^}]+)\}', s[t.end():t.end()+240])
+                entries.append([kind, title, name, line(start), line(t.end()),
+                                [label[1]] if label else [], []])
+                continue
+            end = s.index(r'\end{' + kind + '}', t.end())
+            body = s[t.end():end]
+            title = re.match(r'\s*\[((?:[^\[\]]|\[[^\]]*\]){1,260})\]', body)
+            scope = body
+            if kind not in ('equation','align','multline','figure','table'):
+                scope = re.sub(r'\\begin\{(equation|align|multline|figure|table)\}.*?\\end\{\1\}', '', body, flags=re.S)
+            labels = list(dict.fromkeys(LABEL.findall(scope)))
+            refs = [v.strip() for names in REF.findall(body) for v in names.split(',')]
+            entries.append([kind, compact(title[1]) if title else '', name, line(start),
+                            line(end), labels, refs])
+
+    visit('main.tex' if 'main.tex' in files else 'paper.tex')
+    label_map = {label: j for j, row in enumerate(entries) for label in row[5]}
+    for j, row in enumerate(entries):
+        row[6] = list(dict.fromkeys(label_map[t] for t in row[6] if t in label_map and label_map[t] != j))
+    cites.sort(key=lambda x: (x[1], x[2]))
+    return payload
+
+
+def array(rows):
+    return '[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in rows) + '\n]'
+
+
+def build(root):
+    cat = catalogue((root / 'CONTENTS.md').read_text())
+    ids = {p['path']: p['id'] for p in cat}
+    (DATA / 'catalog.json').write_text(array(cat) + '\n')
+    (DATA / 'source').mkdir(exist_ok=True)
+    for p in cat:
+        if 'key' not in p:
+            continue
+        data = extract(root / p['path'] / 'build', p, ids)
+        path = DATA / 'source' / (p['key'] + '.json')
+        path.write_text('{\n"entries":' + array(data['entries']) + ',\n"citations":' + array(data['citations']) + '\n}\n')
+        print(p['id'], p['key'], len(data['entries']), len(data['citations']))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('checkout', type=Path, help='Root directory of openai/math')
+    build(parser.parse_args().checkout)
+

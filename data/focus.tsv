@@ -1,0 +1,34 @@
+key	family	paper	route	chapters
+euclidean	379	1	Euclidean geometry	spectrum rigidity flat-existence
+hierarchy	379	2	Circuits and sets	circuits
+permanent	379	3	Circuits and sets	circuits
+fourier	379	4	Computational cost	fourier
+tapes	379	5	Computational cost	fourier
+matrix	379	6	Computational cost	matrix
+sunflowers	379	7	Circuits and sets	circuits
+arithmetic	382	1	Arithmetic geometry	arithmetic modular-flats correlation transfer formulas
+adelic	382	2	Periods and filtrations	periods
+monodromy	382	3	Periods and filtrations	periods
+schanuel	382	4	Periods and filtrations	periods
+mumford	382	5	Periods and filtrations	periods
+odd-zeta	382	6	Periods and filtrations	periods
+leopoldt	382	7	Periods and filtrations	periods
+padic	382	8	Periods and filtrations	periods
+abc	383	1	Heights and equations	heights
+vojta	383	2	Heights and equations	heights
+zilber	383	3	Periods and filtrations	periods
+erh	384	1	Arithmetic applications	arithmetic-applications
+beal	385	1	Heights and equations	heights
+powers	385	2	Heights and equations	heights
+simultaneous	385	3	Heights and equations	heights
+absolute	385	4	Heights and equations	heights
+bsd	386	1	Arithmetic applications	arithmetic-applications
+sha-group	386	2	Arithmetic applications	arithmetic-applications
+symmetric	386	3	Arithmetic applications	arithmetic-applications
+tate	386	4	Arithmetic applications	arithmetic-applications
+upper	107	1	Precursor techniques	precursors
+rectangular	107	2	Precursor techniques	precursors
+staggered	107	3	Precursor techniques	precursors
+integer	109	1	Precursor techniques	precursors
+dft	130	1	Precursor techniques	precursors
+finite-win	130	2	Precursor techniques	precursors
