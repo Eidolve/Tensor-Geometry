@@ -109,4 +109,4 @@ so $T\le72\kappa\nu$. This controls the relevant ratio down to arbitrarily small
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 24 · Earlier arithmetic bounds](precursor-bounds.md)
+[All chapters](../README.md#reading-order)  ·  [← 24 · Earlier arithmetic bounds](precursor-bounds.md)  ·  [26 · Two pairings and a missing third →](pairings.md)

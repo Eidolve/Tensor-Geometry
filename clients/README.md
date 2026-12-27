@@ -8,6 +8,7 @@ The [SQLite edition](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/m
 | Which paragraph contains this phrase? | [Local text index](passages.mts) | Ranked TeX paragraphs, source links and the enclosing block where known |
 | What is the original statement? | [Python](../atlas.py) | One TeX environment and the local references in both directions |
 | What does a given planar placement cost? | [C11](../compute/geometry.h) and [C++17](../compute/example.cpp) | Normalized width, price and overlap in bits |
+| How well can two competing pairings reproduce a third? | [C++17 with GMP](../compute/pairings.cpp) | Exact least-squares optimum for fixed rational first factors |
 | What is the strongest placement for three terminals? | [Rust](../compute/triangle.rs) | A minimizing triangle, upper bound and numerical optimality gap |
 
 ## A result with several inputs

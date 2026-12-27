@@ -101,6 +101,38 @@ As an independent boundary calculation, a target of $(4,7,5)$ bits and two copie
 printf '4 7 5\n2 2 2 2\n' | /tmp/tg-triangle
 ```
 
+## Exact projection for two pairings
+
+The [four-terminal calculation](../notes/pairings.md) has a closed optimum over all four factors. Often two factors are fixed. The [C++ solver](pairings.cpp) takes any rational matrices $M,C$ and returns the best approximation after optimizing $N,D$. It uses the GMP C++ interface for exact rational arithmetic.
+
+```sh
+c++ -std=c++17 -O2 compute/pairings.cpp -lgmpxx -lgmp -o /tmp/tg-pairings
+printf '3\n0 1 0 -1 0 0 0 0 0\n1 0 0 0 1 0 0 0 0\n' | /tmp/tg-pairings
+```
+
+The first integer gives the dimension $q$, followed by $M$ and $C$ in row-major order. The example embeds the two-dimensional alternating form and identity into three dimensions. The answer is 4 units of captured energy, squared projection $4/9$ relative to the target, and relative squared error $5/9$.
+
+With $M,C$ fixed, each column of the target is projected onto the span of the $2q$ tensors $M_{ij}\delta_{ka}$ and $C_{ik}\delta_{ja}$ for $1\le a\le q$. Their Gram matrix and their inner products with all target columns are
+
+$$
+G=\begin{pmatrix}
+\|M\|_F^2 I&C^\top M\\
+M^\top C&\|C\|_F^2 I
+\end{pmatrix},\qquad
+R=\begin{pmatrix}M^\top\\ C^\top\end{pmatrix}.
+$$
+
+The captured energy is $\operatorname{tr}(R^\top G^\dagger R)$. Eliminate one independent direction at a time by a Schur complement, accumulating the squared norm of the transformed row of $R$ divided by the current pivot. A zero diagonal of the residual Gram matrix means the corresponding residual column is zero. This costs $O(q^3)$ rational operations and $O(q^2)$ stored numbers. Bit lengths can grow during elimination.
+
+Try two nearly coincident spaces.
+
+```sh
+printf '2\n1 0 0 0\n1 0 0 0\n' | /tmp/tg-pairings
+printf '2\n1 0 0 0\n1 0 1/1000000 0\n' | /tmp/tg-pairings
+```
+
+The captured energy jumps from 1 to 2. For $M=e_1e_1^\top$ and $C=(e_1+t e_2)e_1^\top$, subtracting the two columns with $a=1$ and dividing by $t$ recovers the direction $e_2\otimes e_1\otimes e_1$ whenever $t\ne0$. This costs coefficients of size $1/|t|$. At $t=0$ the direction disappears. The optimum in the chapter permits arbitrarily large coefficients. A norm constraint on the free matrices would change this example.
+
 ## Sources
 
 The [Euclidean price theorem](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L25-L58) fixes the segment normalization. For a planar convex polygon the sum of absolute edge projections equals twice the projected width in each direction. Every unit edge has mean absolute projection $2/\pi$. Normalizing by that same factor for a unit segment yields half the perimeter.

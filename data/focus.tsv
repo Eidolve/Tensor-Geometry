@@ -1,12 +1,12 @@
 key	family	paper	route	chapters
-euclidean	379	1	Euclidean geometry	spectrum rigidity flat-existence context compression
+euclidean	379	1	Euclidean geometry	spectrum rigidity flat-existence context compression pairings
 hierarchy	379	2	Circuits and sets	circuits
 permanent	379	3	Circuits and sets	circuits compression
 fourier	379	4	Computational cost	fourier
 tapes	379	5	Computational cost	fourier
 matrix	379	6	Computational cost	matrix rectangles
 sunflowers	379	7	Circuits and sets	circuits
-arithmetic	382	1	Arithmetic geometry	arithmetic modular-flats two-error-example correlation learning transfer formulas cuts
+arithmetic	382	1	Arithmetic geometry	arithmetic modular-flats two-error-example correlation learning transfer formulas cuts pairings
 adelic	382	2	Periods and filtrations	periods
 monodromy	382	3	Periods and filtrations	periods period-example
 schanuel	382	4	Periods and filtrations	periods

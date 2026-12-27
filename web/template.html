@@ -33,6 +33,7 @@ footer{margin-top:55px;font-size:13px;border-top:1px solid var(--rule);padding-t
 .routeForm button{background:var(--teal);color:white}.step{padding:19px 0;border-top:1px solid var(--rule)}
 .step h3{margin:9px 0 15px;font-size:22px;line-height:1.34}.step h3 a{display:inline}.step p{margin:7px 0}
 .step>a{font-size:14px}.step .quiet{font-size:15px}.experiment>div{min-width:0}
+.compare{font:15px/1.5 system-ui,sans-serif}.compare label{display:block;margin:7px 0}.meter{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}.track{height:8px;border-radius:3px;background:#dee7e2;margin:5px 0 12px}.track div{height:100%;border-radius:3px}
 @media print{header,aside,footer,.bar,.pager,details{display:none}main{display:block}#content{padding:0;max-width:none}article{font-size:12pt}a{color:inherit}}
 </style>
 <header><button id="menu" aria-label="Contents">☰</button><a class="brand" href="#home">Tensor Geometry</a>
@@ -132,6 +133,23 @@ function proof(a='arithmetic@196',b='monodromy@76'){
  }
  out.innerHTML='<h2>'+path.length+(path.length===1?' step':' steps')+'</h2>'+path.map(stepCard).join('')
 }
+function pairExperiment(){
+ const host=box.querySelector('article h2')
+ host.insertAdjacentHTML('beforebegin',`<div class="experiment compare">
+  <div><div class="tag">Captured energy</div>
+  <label for="bits">Dimension <b id="order"></b></label>
+  <input id="bits" type="range" min="1" max="12" value="4">
+  <small>Increase the dimension by powers of two. The two branches keep their wiring.</small></div>
+  <div id="bars" aria-live="polite"></div></div>`)
+ const update=()=>{
+  const b=Number(el('bits').value),q=2**b
+  el('order').textContent='q = '+q
+  const vals=[['Single cut',1],['Best Euclidean ceiling',Math.min(1,2*q**(1-Math.SQRT2))],['Exact optimum',4/(q*q)]]
+  el('bars').innerHTML=vals.map(([label,x],i)=>'<div class="meter"><span>'+label+'</span><b>'+(100*x).toLocaleString('en-US',{maximumSignificantDigits:5})+'%</b></div><div class="track"><div style="background:'+['#98afae','#b1693a','#00685e'][i]+';width:'+(100*x)+'%"></div></div>').join('')
+ }
+ el('bits').oninput=update;update()
+}
+
 function mixture(){
  const u=el('side'), change=()=>{
   const x=Number(u.value)/1200,y=1-x/2
@@ -182,6 +200,7 @@ function home(){
  <div class="num" id="parts"></div><a href="#c/cuts">Derive the optimal shape →</a>
  </div></div>
  <h2>Follow a proof</h2>`+
+ row('c/pairings','How close does the best Euclidean estimate come to the true optimum?','Compare the exact energy and two upper bounds as the dimension grows.')+
  row('p/euclidean/20','Does every strict spectral comparison give a restriction?','Go to the comparison lemma, its proof and later uses.')+
  row('p/arithmetic/79','Why can a congruence rule out an accurate approximation?','Trace the projection argument to the two-error estimate.')+
  row('c/period-example','Which relations survive a change of coordinates?','Work through an elliptic period matrix and its exterior coordinate.')+
@@ -207,6 +226,7 @@ function read(key,anchor){
  document.title=c.title+' · Tensor Geometry'
  const headings=[...box.querySelectorAll('article h2,article h3')]
  let toc='<details><summary>In this chapter</summary>'+headings.map(h=>'<a href="#c/'+key+'/'+h.id+'">'+(h.tagName==='H3'?' ':'')+esc(h.textContent)+'</a>').join('')+'</details>'
+ if(key==='pairings')pairExperiment()
  if(key==='cuts')toc+='<p><a href="#shape">Explore the 514-branch example →</a></p>'
  if(papers.length)toc+='<details><summary>Source maps · '+papers.length+'</summary>'+papers.map(p=>row('p/'+p.key,p.title,p.key)).join('')+'</details>'
  box.querySelector('article h1').insertAdjacentHTML('afterend',toc+'<div style="height:1em"></div>')

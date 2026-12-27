@@ -69,7 +69,7 @@ r_i=\ell_i/W,\qquad \pi_i=1-r_i,\qquad
 \pi_i\ge0,\qquad \sum_i\pi_i=1.
 $$
 
-Indeed a side crosses exactly the other two cuts. Conversely the three lengths $1-\pi_i$ sum to two and each is at most one, precisely the triangle constraints. **Every probability vector occurs.** For four or more terminals the corresponding realizability question needs separate treatment.
+Indeed a side crosses exactly the other two cuts. Conversely the three lengths $1-\pi_i$ sum to two and each is at most one, precisely the triangle constraints. **Every probability vector occurs.** With four terminals some mixtures already fail. The [four-terminal calculation](pairings.md) solves the placement problem in every ambient dimension for two competing pairings.
 
 For a group of $m_i$ branches with deficit zero on two cuts and $-b$ on the cut indexed by $i$, minimize $\sum_i m_i2^{-b\pi_i}$. If the unconstrained solution is interior, equalizing the three terms attains the lower bound from arithmetic and geometric means,
 

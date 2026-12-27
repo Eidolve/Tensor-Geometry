@@ -12,6 +12,7 @@ A research guide to the tensor geometry papers in [OpenAI Math](https://github.c
 | Can an accurate approximation violate a congruence bound? | [Two errors](notes/arithmetic.md) → [Common frame](notes/modular-flats.md) → [Twelve terminals](notes/two-error-example.md) |
 | How do local constraints reach a period orbit? | [Transfer](notes/transfer.md) → [Monodromy](notes/periods.md) → [An elliptic example](notes/period-example.md) |
 | When does optimizing a triangle improve on every cut? | [Single network and mixtures](notes/cuts.md) → [C, C++ and Rust calculations](compute/README.md) |
+| How tight is the best geometric bound? | [Four-terminal theorem](notes/pairings.md) → [Exact projection](compute/pairings.cpp) |
 | How does a gap give one set of local tensors on a square grid? | [Area law and PEPS](notes/peps.md) → [Family 265](PAPERS.md#quantum-many-body-systems) |
 
 ## Same distances, different comparisons
@@ -107,11 +108,19 @@ The chapters reconstruct arguments and work examples. The original manuscripts s
 | [24 · Earlier arithmetic bounds](notes/precursor-bounds.md) | Which converse, uniformity or orbit estimate closes the next argument? |
 | [25 · What citations imply](notes/context.md) | When does one result imply another, and when is an extra hypothesis decisive? |
 
+### VII · Exact expressivity
+
+| Chapter | Question |
+|---|---|
+| [26 · Two pairings and a missing third](notes/pairings.md) | What is the exact population loss when two branches must emulate a third wiring? |
+
 ## A calculation at the boundary of learning and geometry
 
 On three terminals take a target with 15 independent bits per edge. Each branch has 27 bits on one edge and three on each of the other two. Add 512 branches of one orientation and one of each remaining orientation. Every bipartition admits enough capacity, yet the **squared overlap with the target is at most $3/32$**. In the [independent two-stream model](notes/learning.md) this forces relative population loss of at least $29/32$.
 
 [Chapter 21](notes/cuts.md) derives the result by decomposing a Gaussian projection into thresholds. For one branch the normalized deficit is an average of cut deficits. For a sum the placement must be shared across branches, and the exponential is applied before summing. The [native implementations](compute/README.md) evaluate the exact choice and find it again by convex optimization.
+
+For **four terminals**, [two pairings and a missing third](notes/pairings.md) compares the strongest geometric estimate with the true optimum. A bilinear layer tries to produce $yx^\top$ using a scalar interaction times a template plus the product of separate maps in the opposite order. With independent whitened inputs of dimension $q\ge 2$, the exact relative loss is $1-4/q^2$. The [C++ solver](compute/README.md#exact-projection-for-two-pairings) works over the rationals even when two branch spaces intersect.
 
 ## Work with an argument
 
