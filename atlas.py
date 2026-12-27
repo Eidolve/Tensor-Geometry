@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Navigate papers, source labels, citations and local TeX without an external service."""
 import argparse
+import bisect
+import re
 import json
 from collections import Counter
 from pathlib import Path
@@ -89,6 +91,36 @@ def show(token, root):
             print(f"{k+1:6d}  {buf[k]}")
 
 
+def passages(root, phrase, scope, all_papers):
+    """Find a phrase across TeX line breaks, without copying manuscripts into the index."""
+    words = phrase.split()
+    if not words:
+        raise SystemExit("Supply a phrase to look up.")
+    needle = re.compile(r'\s+'.join(map(re.escape, words)), re.I)
+    papers = [resolve(scope)] if scope else CATALOG if all_papers else FOCUS.values()
+    count = hits = 0
+    for p in papers:
+        folder = root / p['path'] / 'build'
+        paths = sorted(folder.rglob('*.tex'))
+        if not paths:
+            continue
+        count += 1
+        for path in paths:
+            name = path.relative_to(folder).as_posix()
+            text = path.read_text()
+            offsets = [m.start() for m in re.finditer('\n', text)]
+            for m in needle.finditer(text):
+                first = bisect.bisect_left(offsets, m.start()) + 1
+                last = bisect.bisect_left(offsets, m.end()-1) + 1
+                before = offsets[first-2]+1 if first > 1 else 0
+                after = offsets[last-1] if last <= len(offsets) else len(text)
+                fragment = text[max(before, m.start()-110):min(after, m.end()+110)]
+                print(p.get('key', p['id']), src(p, name, first, last))
+                print(" ", ' '.join(fragment.split()))
+                hits += 1
+    print(f"{hits} occurrences across {count} available build directories out of {len(papers)} selected.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="command", required=True)
@@ -106,9 +138,17 @@ def main():
     citations.add_argument("target", help="Paper key or catalogue ID")
     citations.add_argument("--from", dest="citing", metavar="PAPER")
     citations.add_argument("--lines", action="store_true")
+    seek = sub.add_parser("text", help="Locate a literal phrase in local TeX, including unlabelled arguments")
+    seek.add_argument("phrase")
+    seek.add_argument("--root", type=Path, required=True, help="An openai/math checkout")
+    area = seek.add_mutually_exclusive_group()
+    area.add_argument("--in", dest="scope", metavar="PAPER")
+    area.add_argument("--all", action="store_true", help="Search every available catalogue paper")
     sub.add_parser("stats", help="Count indexed environments and references")
     args = ap.parse_args()
-    if args.command == "papers":
+    if args.command == "text":
+        passages(args.root, args.phrase, args.scope, args.all)
+    elif args.command == "papers":
         for p in CATALOG if args.all else FOCUS.values():
             if matches(identity(p) + " " + p["topic"], args.phrase):
                 print(identity(p), UPSTREAM+p["path"]+"/"+p["pdf"], sep="\n  ")

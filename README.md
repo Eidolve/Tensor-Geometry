@@ -2,7 +2,7 @@
 
 A research guide to the tensor geometry papers in [OpenAI Math](https://github.com/openai/math). Follow a proof, locate its hypotheses in the original TeX, or compute what the result says for another network.
 
-[Read from the beginning](notes/one-bit.md) · [Browse 33 papers](PAPERS.md) · [Look up a theorem](data/README.md) · [Trace a Lean declaration](formal/README.md)
+[Download the offline reader](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/web/Tensor-Geometry-Reader.html) · [Read from the beginning](notes/one-bit.md) · [Browse 33 papers](PAPERS.md) · [Look up a theorem](data/README.md) · [Trace a Lean declaration](formal/README.md)
 
 ## Same distances, different comparisons
 
@@ -98,6 +98,16 @@ python3 atlas.py cite adelic --from abc --lines
 ```
 
 [Search and local source access](data/README.md) use Python 3.10 or later and the standard library. The [two calculations](examples/README.md) reproduce a finite enumeration and evaluate a dimension-free expression for squared overlap.
+
+## Read offline
+
+Download [Tensor-Geometry-Reader.html](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/web/Tensor-Geometry-Reader.html) and open it in a browser with native MathML support. It contains the chapters, diagrams, source maps, paper catalogue and Lean guide. To rebuild it from the Markdown and data files, run the [builder](tools/reader.py) with Python 3.10+, Pandoc and Graphviz installed.
+
+```sh
+python3 tools/reader.py
+```
+
+Search for **arithmetic@79** to walk from the projection proof to the estimate on two errors. Select **Papers** to follow references in both directions. The opening plot computes the exact exponent as the contracted dimension changes. The reader runs locally. Links to the original manuscripts and Lean source require a connection.
 
 ## Scope and attribution
 

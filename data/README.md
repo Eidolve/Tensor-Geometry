@@ -30,6 +30,17 @@ python3 tools/index_sources.py /path/to/math
 
 The first two commands display source. The last regenerates the catalogue and per-paper JSON files. The reader edition follows the December 19 release of the [official collection](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/CONTENTS.md). Main-branch links track the public source. A later edit may move line numbers.
 
+## Find an unlabelled argument
+
+The source index is useful when you know a theorem name. If you remember a phrase from the middle of a proof, search the TeX itself. The default covers the 33 source maps. Use a catalogue ID to search any one manuscript. With `--all` the command visits all available build directories and reports both the number found and the total selected. It works with a partial checkout.
+
+```sh
+python3 atlas.py text "modular approximation of shared labels" --in arithmetic --root /path/to/math
+python3 atlas.py text "spectral flat" --all --root /path/to/math
+```
+
+Search is case insensitive and crosses line breaks. Macros, comments and spaces inside TeX commands are still visible. A missing literal phrase does not exclude an argument written with different notation.
+
 ## Structure
 
 | File | Contents |

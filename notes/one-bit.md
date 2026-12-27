@@ -1,6 +1,6 @@
 # What does it cost to share one bit?
 
-Give three laboratories the same two-dimensional local space. Allow each lab to perform any linear operation on the indices it holds. Nobody can touch an index held by another lab. At issue is a change of joint coefficients. Which initial resources suffice?
+Give three laboratories separate finite-dimensional spaces. Allow each lab to perform any linear operation on the indices it holds. Nobody can touch an index held by another lab. At issue is a change of joint coefficients. Which initial resources suffice?
 
 Start with two different resources. In the first, three sites hold a copy of **one** symbol. In the second, every pair shares its **own** symbol.
 

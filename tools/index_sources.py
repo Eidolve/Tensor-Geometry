@@ -2,6 +2,7 @@
 import argparse
 import bisect
 import csv
+import html
 import json
 import re
 from collections import Counter, defaultdict
@@ -22,6 +23,12 @@ CITE = re.compile(r'\\[Cc]ite\w*\*?\s*((?:\[[^\]]*\]\s*)*)\{([^{}]+)\}')
 LINK = re.compile(r'github.com/openai/math/blob/main/(preprints/[^/}\s]+)/')
 
 
+def plain_title(title):
+    title = re.sub(r'<sup>(.+?)</sup>', r'^(\1)', title)
+    title = re.sub(r'<sub>(.+?)</sub>', r'_(\1)', title)
+    return html.unescape(re.sub('</?i>', '', title)).strip()
+
+
 def catalogue(contents):
     lines = contents.splitlines()
     counts = Counter()
@@ -35,7 +42,7 @@ def catalogue(contents):
             counts[family] += 1
             path, pdf = m[2].rsplit('/', 1)
             key = f'{family:03d}.{counts[family]}'
-            papers[key] = dict(id=key, title=m[1], family=family, topic=topic,
+            papers[key] = dict(id=key, title=plain_title(m[1]), family=family, topic=plain_title(topic),
                                path=path, pdf=pdf, line=line_no)
     with (DATA/'focus.tsv').open() as f:
         for p in csv.DictReader(f, delimiter='\t'):

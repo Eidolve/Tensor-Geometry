@@ -50,7 +50,7 @@ $$
 \theta=1-\alpha-\beta.
 $$
 
-The circumradius is $R=1/(2\sin(\pi/12))$. A center that prepares an arbitrary array and sends out twelve $q$-dimensional legs pays $12R\cdot64$. The excess over $w$ therefore obeys $K_L,K_G\le\chi=(12R-6)64$. No norm bound on $K$ enters this calculation. Using binary entropy $\mathsf h$ of a three-outcome distribution, obtain for $\theta>0$
+The circumradius is $R=1/(2\sin(\pi/12))$. A center that prepares an arbitrary array and sends out twelve $q$-dimensional legs pays $12R\cdot64$. The excess over $w$ therefore obeys $K_L,K_G\le\chi=(12R-6)64$. No norm bound on $K$ enters this calculation. Using the base-two entropy $\mathsf h$ of a three-outcome distribution, obtain for $\theta>0$
 
 $$
 \mathcal P(Z)\ge
