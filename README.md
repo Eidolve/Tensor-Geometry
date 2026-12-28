@@ -1,6 +1,6 @@
 # Tensor Geometry
 
-A research guide to the tensor geometry papers in [OpenAI Math](https://github.com/openai/math). Follow a proof, locate its hypotheses in the original TeX, or compute what the result says for another network.
+An independent guide to tensor geometry in [OpenAI Math](https://github.com/openai/math), maintained by [Shuxing Yang](https://github.com/Eidolve). Trace a proof across papers, open the original TeX where each result is used, or compute a bound for a network of your own.
 
 [Read the book](#reading-order) · [63 manuscripts](PAPERS.md) · [Proof routes](PROOFS.md) · [Lean](formal/README.md) · [Code and queries](clients/README.md)
 
@@ -153,6 +153,10 @@ node clients/atlas.mts arithmetic@thm:code-cut monodromy@thm:period-orbit
 ```
 
 With a local copy of the manuscripts, [full-text retrieval](clients/README.md#full-text-retrieval-from-original-tex) joins paragraph matches to their enclosing theorems. The Node command follows documented proof uses from a code bound to a period orbit. [TypeScript and SQL](clients/README.md) expose the same locations as the reader. [Search and local source access](data/README.md) use Python 3.10 or later and the standard library. The [two calculations](examples/README.md) reproduce a finite enumeration and evaluate a dimension-free expression for squared overlap.
+
+A worked example follows [joint convexity](notes/synthetic.md#where-the-old-tensor-geometry-is-used) into the [Birch and Swinnerton-Dyer formula](notes/leading-term.md). The query below returns 15 steps along one path. Each step records a use, its hypotheses and the passage where it occurs. The two proofs draw on [different inputs](clients/README.md#which-proof-of-bsd-uses-the-elliptic-leading-coefficient).
+
+[![Terminal output showing the first and last uses on the path from joint convexity to the BSD formula](clients/proof-query.png)](clients/README.md#which-proof-of-bsd-uses-the-elliptic-leading-coefficient)
 
 ## Read offline
 
