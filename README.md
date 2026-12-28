@@ -2,7 +2,7 @@
 
 An independent guide to tensor geometry in [OpenAI Math](https://github.com/openai/math), maintained by [Shuxing Yang](https://github.com/Eidolve). Trace a proof across papers, open the original TeX where each result is used, or compute a bound for a network of your own.
 
-[Read the book](#reading-order) · [63 manuscripts](PAPERS.md) · [Proof routes](PROOFS.md) · [Lean](formal/README.md) · [Code and queries](clients/README.md)
+[Read online](https://eidolve.github.io/Tensor-Geometry/) · [Chapters](#reading-order) · [63 manuscripts](PAPERS.md) · [Proof routes](PROOFS.md) · [Lean](formal/README.md) · [Code and queries](clients/README.md)
 
 **Download** · [Offline reader](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/web/Tensor-Geometry-Reader.html) · [SQLite edition](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/data/research.sqlite)
 
@@ -131,7 +131,7 @@ The chapters reconstruct arguments and work examples. The original manuscripts s
 | [28 · Localization and volume](notes/comparison.md) | Why can a discrepancy persist after comparison at every place? |
 | [29 · The leading coefficient](notes/leading-term.md) | How do the two proofs fix the scale and sign that the order of vanishing leaves open? |
 | [30 · Frobenius traces](notes/frobenius.md) | Can every local spectrum contain one while the global fixed space is zero? |
-| [31 · Artin twists](notes/twists.md) | What forces a fourth-order zero to split into four simple ones? |
+| [31 · Artin twists](notes/twists.md) | [What forces a fourth-order zero to split into four simple ones?](https://eidolve.github.io/Tensor-Geometry/#c/twists) |
 
 ## A calculation at the boundary of learning and geometry
 
@@ -154,7 +154,7 @@ node clients/atlas.mts arithmetic@thm:code-cut monodromy@thm:period-orbit
 
 With a local copy of the manuscripts, [full-text retrieval](clients/README.md#full-text-retrieval-from-original-tex) joins paragraph matches to their enclosing theorems. The Node command follows documented proof uses from a code bound to a period orbit. [TypeScript and SQL](clients/README.md) expose the same locations as the reader. [Search and local source access](data/README.md) use Python 3.10 or later and the standard library. The [two calculations](examples/README.md) reproduce a finite enumeration and evaluate a dimension-free expression for squared overlap.
 
-A worked example follows [joint convexity](notes/synthetic.md#where-the-old-tensor-geometry-is-used) into the [Birch and Swinnerton-Dyer formula](notes/leading-term.md). The query below returns 15 steps along one path. Each step records a use, its hypotheses and the passage where it occurs. The two proofs draw on [different inputs](clients/README.md#which-proof-of-bsd-uses-the-elliptic-leading-coefficient).
+A worked example follows [joint convexity](notes/synthetic.md#where-the-old-tensor-geometry-is-used) into the [Birch and Swinnerton-Dyer formula](notes/leading-term.md). [Open the 15 steps in the reader](https://eidolve.github.io/Tensor-Geometry/#proof/euclidean@35/number-bsd@2) or run the query below. Each step records a use, its hypotheses and the passage where it occurs. The two proofs draw on [different inputs](clients/README.md#which-proof-of-bsd-uses-the-elliptic-leading-coefficient).
 
 [![Terminal output showing the first and last uses on the path from joint convexity to the BSD formula](clients/proof-query.png)](clients/README.md#which-proof-of-bsd-uses-the-elliptic-leading-coefficient)
 
@@ -166,7 +166,7 @@ Download [Tensor-Geometry-Reader.html](https://github.com/Eidolve/Tensor-Geometr
 python3 tools/reader.py
 ```
 
-Choose **Proof paths** to follow an argument step by step. Search for **arithmetic@79** to walk from the projection proof to the estimate on two errors. Select **Papers** to follow references in both directions. Chapter 31 lets you vary the four orders while keeping their sum fixed. The opening plot computes the exact exponent as the contracted dimension changes. The reader runs locally. Links to the original manuscripts and Lean source require a connection.
+Choose **Proof paths** to follow an argument step by step. Search for **arithmetic@79** to walk from the projection proof to the estimate on two errors. Select **Papers** to follow references in both directions. Chapter 31 lets you vary the four orders while keeping their sum fixed. The opening plot computes the exact exponent as the contracted dimension changes. The online edition serves the same file as `index.html` on the `gh-pages` branch. The reader runs locally. Links to the original manuscripts and Lean source require a connection.
 
 ## Scope and attribution
 
