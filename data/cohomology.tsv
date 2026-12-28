@@ -1,0 +1,111 @@
+source	target	use	condition	paper	file	line
+erh@2	artin@50	Use the Dedekind zero result as the alternative route to locating a signed divisor.	This locates possible poles as well as zeros. The order still has to be shown nonnegative.	artin	main.tex	1451
+artin@50	artin@2	Place all interior contributions on the critical line before separating a single type.	A signed order on that line could still be negative.	artin	main.tex	1463
+artin@57	artin@2	Pass the interval bound to the cone of translates and test one character with a nonnegative weight.	Almost periodic returns give divergent accumulated amplitude. The added constant is invisible at the trivial central coordinate.	artin	main.tex	1587
+artin@2	artin@76	Collect ordinates of the completed factors and use the largest order at a shared ordinate.	Work at a finite Galois level and include conjugate frequencies.	artin	main.tex	1887
+artin@72	artin@76	Project the possible zero-frequency discrepancy onto invariants.	No nontrivial irreducible has invariants and the trivial factor has no zero at one half.	artin	main.tex	1891
+artin@76	artin@7	Prescribe a half-line for the interpolation.	A compact smooth input meets the initial decay requirement.	artin	main.tex	1905
+artin@76	sac-i@89	Replace a signed test by a positive one with the same spectral values.	Only values are needed here. Subtract a prescribed lower bound before interpolation and restore it afterwards.	sac-i	main.tex	2314
+sac-i@89	sac-i@161	Dominate the absolute value by a null correction before extending to signed seams.	The rectangular system also needs the two rank symmetries.	sac-i	main.tex	4352
+sac-i@89	sac-i@279	Relocate the seam data using disjoint supports in the star calculation.	Truncating an unbounded correction incurs a residual error.	sac-i	main.tex	8721
+sac-i@326	sac-i@689	Apply the forest determinant to a frame built from a sharp wire.	Nonnull edges form a forest and restrictions of the sections must be compatible.	sac-i	main.tex	22956
+sac-i@689	sac-i@22	Build a divisor frame with the full wire on each axis.	The conditional result must now be applied to the joint realization.	sac-i	main.tex	35905
+euclidean@35	sac-i@890	Use joint convexity and transport on a Euclidean page before assuming homogeneity.	The scalar valuation is trivial. Convert logarithms to natural units.	sac-i	main.tex	31465
+arithmetic@216	sac-i@890	Reuse the dilation argument at arithmetic tensor geometry lines 7573–7583 to sandwich the pressure.	The two homogeneous limits must give the same basis integral. The earlier probability law alone does not compute the new pressure.	sac-i	main.tex	31472
+sac-i@890	sac-i@883	Apply the order cost to the family of cells in the spectral extension construction.	The finite equations must admit Laurent realizations.	sac-i	main.tex	31954
+sac-i@883	sac-i@916	Obtain a single operator realization for the pole and pencil data.	Check realizability on each finite subsystem first.	sac-i	main.tex	32562
+sac-i@916	sac-i@949	Use commuting operators and packets for the full grid of copies.	The rigid presentation fixes how each local restriction acts.	sac-i	main.tex	33653
+sac-i@949	sac-i@993	Start the joint construction on grids carrying the entropy inequality.	Conditioning on the other axes must preserve the occupied fraction on every positive piece.	sac-i	main.tex	35478
+sac-i@977	sac-i@993	Replace exchangeable cuts by tensor powers after proving independence in length.	The equality for conditioned cuts supplies the hypothesis missing from exchangeability alone.	sac-i	main.tex	35687
+sac-i@993	sac-i@26	Use the common kernel of disjoint drops to calculate attained image length.	Pass from finite drops to their meet by completeness in the gap metric.	sac-i	main.tex	35821
+sac-i@993	sac-i@22	Choose the joint sections as the wire realizing the forest formula.	Their tensor pair must be sharp at every finite level.	sac-i	main.tex	35905
+sac-i@993	sac-i@1018	Normalize the joint grid inequality on a positive rectangle to realize integral labels.	The length of the chosen rectangle must be nonzero.	sac-i	main.tex	36266
+sac-i@1018	sac-ii@464	Place the finite coefficient functor on the same site as arithmetic sections.	This constructs the coefficients. Exactness, normalization and descent still enter the comparison.	sac-ii	main.tex	263
+sac-i@89	sac-ii@464	Bound the allowances for seam corrections on the lifted diagrams.	Choose the corrections at a fixed finite level.	sac-ii	main.tex	13722
+sac-ii@464	sac-ii@8	Compare compact cohomology with the active axes retained.	Direct comparison is an isomorphism only strictly below the number of active axes.	sac-ii	main.tex	13663
+sac-ii@492	sac-ii@8	Show that the top injection is proper by exhibiting arbitrarily large quotients of its cokernel.	This obstruction requires a nonzero finite module.	sac-ii	main.tex	14826
+sac-ii@937	sac-ii@8	Recover the derived localization diagram including the maps.	Auxiliary coefficient changes are part of the data even with two active axes.	sac-ii	main.tex	30096
+sac-ii@915	sac-ii@12	Separate the adjacent torsion term in the coefficient sequence and let reduction kill it in the tower.	The next group has bounded torsion exponent and the degree lies below the direct comparison limit.	sac-ii	main.tex	523
+sac-ii@464	sac-iii@855	Fix the cohomological degree and use only the tail of simplices with more active vertices.	Include infinity, two, the coefficient prime and the ramified places.	sac-iii	main.tex	32068
+sac-ii@492	sac-iii@855	Avoid top degree when passing to the recurrence.	At equality the cokernel is nonzero, even at degree one on a singleton.	sac-iii	main.tex	32073
+sac-iii@855	sac-iii@986	Compare compact terms of the marked Selmer triangle before rationalizing.	Identification of the local term also requires the Frobenius-fixed lift.	sac-iii	main.tex	36597
+sac-iii@986	sac-iii@988	Use the ordinary mark classes to evaluate the signed lattice exponent.	Fullness at one finite prime is required and the sign is that of the negative Lie line.	sac-iii	main.tex	36721
+sac-iii@28	sac-iii@79	Combine the triangular period determinant with the finite indices.	Use the same ordered marks, the specified torus basis and the full set of omitted bad primes.	sac-iii	main.tex	2271
+sac-iii@65	sac-iii@79	Use the strict Selmer basis to compare the lattice with the marked columns.	The circle and the split extension have different sets of marks.	sac-iii	main.tex	2271
+sac-iii@8	sac-iii@4	Subtract the common split-torus term in the central limit.	Exact equality matters because an additive constant changes the leading term.	sac-iii	main.tex	496
+sac-ii@129	sac-iii@4	Sum shifts around the determinant loop after matching both endpoints.	Equal total ranks and geometric isogeny allow the determinant to be matched by a rational norm.	sac-iii	main.tex	527
+sac-iii@4	strong-bsd@15	Evaluate the difference of potentials by the ratio of arithmetic volumes.	The products must be geometrically isogenous with equal rational rank.	strong-bsd	main.tex	650
+strong-bsd@8	strong-bsd@15	Pass from planar density to harmonic representatives on a punctured disk.	The domain includes the necessary punctured neighborhood.	strong-bsd	main.tex	650
+strong-bsd@12	strong-bsd@15	Identify the potential difference with the logarithm of an Euler quotient.	Geometric isogeny forces equal dimensions so the exponents sum to zero.	strong-bsd	main.tex	669
+symmetric@1	strong-bsd@15	Determine the sign by continuing on the positive real side from absolute convergence.	The zero theorem here applies to elliptic curves over the rationals.	strong-bsd	main.tex	672
+bsd@2	strong-bsd@2	Use rank equality on twists in the reduction to ranks zero and one.	The central coefficient still requires calibration.	strong-bsd	main.tex	685
+sha-group@2	strong-bsd@2	Supply finiteness for the arithmetic expression on every twist.	Impose the local conditions at all places.	strong-bsd	main.tex	206
+strong-bsd@15	strong-bsd@2	Compare the curve times rank-zero twists with a power of the rank-one twist.	The two low-rank coefficients have first been fixed independently.	strong-bsd	main.tex	711
+strong-bsd@8	sac-iv@7	Restrict the singularities of the primary potentials before continuing the Euler germ.	Harmonicity in V covers the arbitrary abelian factors here.	sac-iv	main.tex	1002
+sac-iv@77	sac-iv@131	Opening a prime changes the potential and the Euler logarithm by the same local amount.	Use the common right subchart fixed before varying the omitted primes.	sac-iv	main.tex	3824
+sac-iv@congr:approx	sac-iv@131	Obtain decay faster than every fixed exponential on moving disks.	Combine it with the growth bound for the same harmonic discrepancy at the original omitted set.	sac-iv	main.tex	3843
+sac-iv@131	sac-iv@13	Extend the equality by harmonic uniqueness in absolute convergence and restore finite factors.	Use connectivity of the chart after removing finitely many exceptional points.	sac-iv	main.tex	3853
+sac-iv@369	sac-iv@18	Descend the Lie comparison on the common presentation.	Rational denominators must work jointly for the matrices and their inverses.	sac-iv	main.tex	15888
+sac-iv@369	sac-iv@9	Choose a rational Lie basis and descend the local coordinates to one arithmetic isomorphism.	First work over the rationals on the chosen common system.	sac-iv	main.tex	1794
+sac-ii@129	sac-iv@9	Sum the local translations of that isomorphism to zero.	Independent local choices would not give a rational change of volume.	sac-iv	main.tex	1800
+sac-iv@7	sac-iv@9	Transport the zero discrepancy from restrictions of scalars to each geometric class.	The field degree multiplies a Galois-invariant additive discrepancy.	sac-iv	main.tex	1803
+sac-iv@18	sac-iv@502	Close the path of the marks with the inverse coordinate path.	Both arrows must live on the same Lie quotient, including for the norm-one circle.	sac-iv	main.tex	18198
+sac-iii@988	sac-iv@502	Compute every finite translation from the signed lattice exponent.	The finite changes from the volume coordinates have unit absolute determinant.	sac-iv	main.tex	18238
+sac-ii@129	sac-iv@502	Cancel the intermediate origins around the marked loop.	The loop uses a finite number of rational identifications and exact sequences.	sac-iv	main.tex	18235
+sac-iii@79	sac-iv@502	Match the remaining period determinant and prime indices to the punctured arithmetic volume.	Keep the finite Euler factors and the torus residue until the last division.	sac-iv	main.tex	18146
+strong-bsd@8	sac-iv@502	Use punctured harmonicity in the evaluation at the central point.	Together with the decomposition, this step needs no elliptic leading coefficient.	sac-iv	main.tex	18241
+sac-iii@8	sac-iv@507	Subtract the split torus from the marked potential and restore the omitted Euler factors.	There is one zeta pole for each basis point modulo torsion.	sac-iv	main.tex	18302
+sac-iv@505	sac-iv@507	Isolate each pole by using the holomorphic unit z times the punctured zeta function.	Its value at zero is the product of one minus the reciprocal prime over the finite omitted set.	sac-iv	main.tex	18302
+sac-iv@507	sac-iv@509	Divide out the known factors from the marked central value.	The shorter proof uses the comparison on the abelian variety and the circle.	sac-iv	main.tex	18385
+sac-iv@369	sac-iv@509	Identify the abelian part of the comparison and close the torus paths using the circle.	This proof requires no coordinate theorem on the full extension.	sac-iv	main.tex	18368
+sac-iii@988	sac-iii@1453	Use the finite lattice exponents to control the sum of translations on the Lie determinant.	Include a geometrically isogenous pair of unequal ranks and its comparison maps.	sac-iii	main.tex	52996
+sac-iii@79	sac-iii@1453	Substitute the punctured arithmetic volume before isolating the term proportional to rank.	Keep the torus and the same omitted factors across the comparison.	sac-iii	main.tex	52996
+sac-iii@1453	sac-iv@26	Isolate the degree of the Hodge line and one common term per unit of rank.	The isogenous elliptic calibration pair has ranks differing by one.	sac-iv	main.tex	985
+strong-bsd@12	sac-iv@26	Evaluate the difference for the calibrating pair as the log modulus of an Euler quotient.	Both central coefficients of the pair must be known.	sac-iv	main.tex	995
+sac-iv@26	sac-iv@7	Identify the singular term and the remaining discrepancy by the central germ calculation.	A common chart and an arithmetic system containing the calibration pair are needed.	sac-iv	main.tex	1022
+sac-iv@13	sac-iv@7	Make the restored potential intrinsic by matching it to the Euler germ.	First identify it in absolute convergence, then use continuation.	sac-iv	main.tex	1017
+sac-ii@129	sac-iv@509	Compare the marked loop with copies of the norm-one circle to remove all local shifts.	This proof uses the common arithmetic path on the abelian variety.	sac-iv	main.tex	18376
+sac-iii@1396	sac-iv@509	Convert the marked limit into a volume after summing the shifts.	The input gives a limit in density. Harmonicity supplies the point value.	sac-iv	main.tex	18380
+strong-bsd@8	sac-iv@509	Extend the regular part to zero using punctured harmonicity.	This is the general harmonicity theorem, independent of the elliptic coefficient calculation.	sac-iv	main.tex	18382
+sac-iii@79	sac-iv@509	Substitute the punctured volume before dividing out the residue and omitted polynomials.	Compute both the circle and the marked extension on the common system.	sac-iv	main.tex	18383
+sac-iv@9	number-bsd@6	Eliminate the residual geometric discrepancy in the first deduction.	The positive real continuation is obtained separately.	number-bsd	main.tex	416
+sac-iv@7	number-bsd@6	Pass from the restriction of scalars to the normalized leading germ.	Use the isogeny theorem with the same rank and the right half-plane continuation.	number-bsd	main.tex	398
+sac-iv@509	number-bsd@10	Evaluate the harmonic part at zero by the torus residue in the second deduction.	The comparison of measures under restriction of scalars includes the discriminant.	number-bsd	main.tex	455
+sac-iv@13	number-bsd@10	Identify the restored potential with the log modulus on the connected overlap.	The products agree at every rational prime including the bad and ramified factors.	number-bsd	main.tex	492
+number-bsd@6	number-bsd@2	Close the geometric isogeny proof by additivity over conjugates.	The real branch has positive values.	number-bsd	main.tex	5621
+number-bsd@10	number-bsd@2	Close the residue proof with the open mapping theorem and positivity.	Normalize the harmonic conjugate to vanish at the center.	number-bsd	main.tex	5628
+sha-group@2	number-bsd@2	Use finiteness of the full localization kernel in both computations.	This is the number-field finiteness result, not just its elliptic specialization.	number-bsd	main.tex	5634
+artin@2	number-bsd@17	Use the spectral theory of arithmetic sections for the prime-graph argument.	The intermediate steps are II, Proposition 19.6 and Sections 31–32.	number-bsd	main.tex	512
+number-bsd@134	number-bsd@64	Compare the positive gap on the near graph with vanishing change on the far graph.	Fix clipping height before taking the subsequence limit.	number-bsd	main.tex	5583
+number-bsd@64	number-bsd@17	Allocate all digits to the row of a largest Taylor coefficient in the fixed interval reduction.	Normalize the finite derivative norm of the smooth test on fixed support.	number-bsd	main.tex	5595
+number-bsd@17	number-bsd@6	Smooth the first powers in the Euler logarithm of the restriction of scalars.	In weight one the translate span has no integral cyclotomic power.	number-bsd	main.tex	360
+number-bsd@17	number-bsd@10	Use the same positive real branch in the direct comparison on a disk.	Absolute convergence first identifies the branch at the right.	number-bsd	main.tex	483
+number-bsd@26	number-bsd@13	Apply the number-field bound with trace exponent one half.	Weight one excludes a Tate main term, also after finite extension.	number-bsd	main.tex	1867
+number-bsd@13	number-bsd@12	Sum the first powers against the inverse character, and restore the remaining factors.	Exponentiate a holomorphic logarithm. Positivity on the real axis requires a real character.	number-bsd	main.tex	1869
+number-bsd@41	number-bsd@12	Continue the good Euler logarithm before adding the omitted local factors.	The higher powers already converge absolutely in the required half-plane.	number-bsd	main.tex	1871
+number-bsd@26	number-bsd@186	Remove the Tate contribution from the trace sums.	Use the shifted weight and enlarge the omitted set to include the ramified places.	number-bsd	main.tex	6057
+number-bsd@41	number-bsd@186	Exponentiate the residual logarithm after extracting the zeta power.	Only the matching Tate multiplicity can supply a pole on this domain.	number-bsd	main.tex	6058
+number-bsd@186	number-bsd@190	Read invariant Hom dimensions from the pole of a dual tensor product.	The compatible systems have the same weight and are considered after semisimplification.	number-bsd	main.tex	6108
+number-bsd@190	number-bsd@224	Match multiplicities of rank-one constituents across the realizing primes.	This identifies the abelian parts first. Ambient conjugacy requires the additional irreducibility assumption.	number-bsd	main.tex	7339
+number-bsd@26	number-bsd@196	Apply the trace estimate to the remainder after removing the Tate summand.	Work with fixed polynomial tests and a class function of the finite quotient.	number-bsd	main.tex	6290
+mumford@2	number-bsd@200	Identify a rational commutant in tensor powers.	The descent to the full group also accounts for its component group.	number-bsd	main.tex	6330
+milne@44	milne@2	Transport the specialized Hodge class to a pullback from a CM variety.	Use the rationality of divisor pairings on the CM side and functoriality across the same realizations.	milne	sections/05_reduction.tex	235
+milne@2	number-bsd@200	Pair a specialized Hodge class with the graph of a Frobenius power to recover a common rational trace.	The graph class is a rational polynomial in divisors because it is the pullback of the origin.	number-bsd	main.tex	6426
+number-bsd@186	number-bsd@200	Apply the tensor pole calculation to each projected representation.	Rational projector traces first give compatible characteristic polynomials.	number-bsd	main.tex	6473
+number-bsd@196	number-bsd@200	Place normalized semisimple Frobenius in the compact group and test its individual characters.	Independence of all projected traces is needed to distinguish conjugacy classes.	number-bsd	main.tex	6476
+cm-hodge@133	cm-hodge@21	Use degree-one forms on a common cover in the mixed theta period.	The extraction is simultaneous for the finite family in the switch construction.	cm-hodge	sections/06-assembly.tex	3
+cm-hodge@21	cm-hodge@2	Use the four-factor switches in the reduction to algebraic lines.	Descend the cycle span on the original complex CM variety.	cm-hodge	sections/06-assembly.tex	100
+cm-hodge@2	milne@101	Represent the transported CM class by a cycle before specializing and pulling back.	This is an additional algebraicity result beyond the rationality of pairings.	milne	sections/05_reduction.tex	412
+cm-hodge@2	number-bsd@208	Discharge the Hodge hypothesis for every codimension in the CM case.	In general the corollary assumes rational Hodge in the smaller of the two dual codimensions.	number-bsd	main.tex	6694
+number-bsd@192	number-bsd@208	Use the pole order for invariant cohomology once the numerical intersection pairing has full rank.	The two invariant spaces must be spanned by cycle classes.	number-bsd	main.tex	6693
+number-bsd@2	twists@3	Compute permutation-character factors by ordinary BSD over intermediate fields.	Take the identity endomorphism and a rational-valued virtual character.	twists	main.tex	196
+twists@77	twists@3	Subtract virtual orders and divide the corresponding leading coefficients.	The residual discrepancy is proportional to the virtual dimension and cancels in dimension zero.	twists	main.tex	2267
+twists@138	twists@141	Recover the same omitted Euler factor from the joint algebra of coefficients and Frobenius.	The multiplicities for the two separate algebras would not determine their joint action.	twists	main.tex	3687
+twists@131	twists@97	Compare the log singularity with the multiplicity of the projected torus.	Use the subspace at the original growth bound before passing to germs.	twists	main.tex	3858
+twists@141	twists@97	Continue the projected logarithmic derivative from absolute convergence.	Use the identical summand in the Euler polynomial and in the potential.	twists	main.tex	3829
+number-bsd@186	twists@97	Apply the weight-one pole calculation to obtain a logarithm on the right.	The Tate multiplicity vanishes and finitely many omitted local factors must be restored.	twists	main.tex	3831
+twists@97	twists@2	Return from the reduced component to the endomorphism and representation convention.	Inertia invariants are taken after tensoring.	twists	main.tex	3868
+twists@131	twists@147	Remove the zeta residue and the omitted Euler polynomial from the marked value.	Exponentiation recovers the modulus without the complex phase.	twists	main.tex	3888
+twists@308	twists@311	Choose a conductor with full contact and realize each cyclic primary factor on a trace kernel.	For exponent d the degree is d at odd p and twice d at two. Take products for several factors.	twists	main.tex	8691
+strong-bsd@343	twists@316	Use higher weights to test a unit on each cyclotomic branch.	Denominators involving the coefficient prime can conceal a zero in these samples.	twists	main.tex	8703
+number-bsd@2	twists@316	Use central coefficients to detect zeros missed by the higher-weight test.	The height-one length formula excludes primes containing two.	twists	main.tex	8705

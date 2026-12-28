@@ -69,3 +69,20 @@ Compare two transformations on the **same input format and in the same cost mode
 | A circuit separation | [hierarchy@2](https://github.com/openai/math/blob/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/build/intro.tex#L40-L63) · [permanent@2](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/intro.tex#L22-L32) | Inspect the field, witness variables, the use of limits and which polynomial is being computed. |
 
 [Original papers by question](PAPERS.md) · [Chapter order](README.md#reading-order) · [Source map commands](data/README.md)
+
+## 6. The constant in a leading germ
+
+[Chapter 27](notes/synthetic.md) starts from the tensor calculation. [Chapter 29](notes/leading-term.md) works backwards from the coefficient. In the [reader](README.md#read-offline) select **Geometry → BSD**, **Residue proof** or **Milne → Sato–Tate** to follow individual steps. Start from the two proof blocks in VII to keep the hypotheses of each argument separate.
+
+| Operation | Source | What this permits |
+|---|---|---|
+| Convexity before homogeneity | [sac-i@890](https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L31230-L31273) | Use homogeneous upper and lower pressure bounds on a Euclidean page. |
+| Transport to finite coefficients | [sac-i@1018](https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L36212-L36230) | Normalize the joint grid estimate on one rectangle. |
+| Compact comparison | [sac-ii@464](https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex#L13663-L13671) | Take the cohomological degree strictly below the number of active axes for direct equality. |
+| A marked finite volume | [sac-iii@988](https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex#L36698-L36719) | Keep the integral index in the negative Lie line. |
+| Relative normalization | [number-bsd@6](https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L314-L419) | Eliminate the geometric isogeny discrepancy and continue from the positive ray. |
+| Normalization by zeta residue | [number-bsd@10](https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L434-L507) | Remove one split torus for each free point. This path uses the harmonicity theorem of V without its elliptic calibration. |
+| The sign | [number-bsd@12](https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L527-L534) | Choose the positive branch by summing the Euler logarithm. |
+| An individual character | [twists@97](https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex#L2630-L2640) | Separate each order by following a projector on the point space and in the local polynomials. |
+
+For the two routes, the [source table](data/cohomology.tsv) gives the line of application in addition to the two endpoints. [Chapter 30](notes/frobenius.md) separates the smooth trace input from the stronger Sato–Tate theorem. [Chapter 31](notes/twists.md) gives the limit of a calculation using only intermediate fields.

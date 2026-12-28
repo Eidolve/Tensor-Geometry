@@ -174,4 +174,4 @@ A useful extension is immediate. Allow a separate square-integrable function of 
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 25 · What citations imply](context.md)
+[All chapters](../README.md#reading-order)  ·  [← 25 · What citations imply](context.md) · [27 · Arithmetic sections →](synthetic.md)

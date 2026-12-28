@@ -68,7 +68,7 @@ def read_graph():
                     raise ValueError(f'Ambiguous source label {alias}')
                 aliases[alias] = f'{key}@{n}'
     edges = []
-    for name in ('euclidean', 'arithmetic', 'companions'):
+    for name in ('euclidean', 'arithmetic', 'companions', 'cohomology'):
         with (DATA / f'{name}.tsv').open() as f:
             for e in csv.DictReader(f, delimiter='\t', quoting=csv.QUOTE_NONE):
                 edges.append([aliases[e['source']], aliases[e['target']], e['use'],

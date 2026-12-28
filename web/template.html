@@ -110,7 +110,7 @@ function proof(a='arithmetic@196',b='monodromy@76'){
  const options=[...new Set(labels.values())].sort().map(x=>'<option value="'+esc(x)+'">'+esc(blockName(x))+'</option>').join('')
  box.innerHTML='<div class="tag">Proof paths · '+E.length+' documented uses</div><h1>Where does a theorem enter?</h1>'+
  '<p>Follow one ingredient through successive arguments. Each step identifies the passage where it enters and a condition needed there. A proof can have several other inputs.</p>'+
- '<div class="bar">'+pill('proof/arithmetic@196/monodromy@76','Codes → periods')+pill('proof/euclidean@42/sunflowers@20','Geometry → sunflowers')+pill('proof/area@4/peps@3','Area law → PEPS')+pill('proof/vojta@lem:det-charge/vojta@thm:lang','Local charge → finiteness')+'</div>'+
+ '<div class="bar">'+pill('proof/euclidean@35/number-bsd@2','Geometry → BSD')+pill('proof/sac-ii@129/number-bsd@10','Residue proof')+pill('proof/milne@44/number-bsd@200','Milne → Sato–Tate')+pill('proof/arithmetic@196/monodromy@76','Codes → periods')+pill('proof/euclidean@42/sunflowers@20','Geometry → sunflowers')+pill('proof/area@4/peps@3','Area law → PEPS')+pill('proof/vojta@lem:det-charge/vojta@thm:lang','Local charge → finiteness')+'</div>'+
  '<form id="routeForm" class="routeForm"><datalist id="places">'+options+'</datalist>'+
  '<label>Input<input list="places" id="start" required autocomplete="off"></label>'+
  '<label>Conclusion<input list="places" id="end" required autocomplete="off"></label>'+
@@ -200,6 +200,8 @@ function home(){
  <div class="num" id="parts"></div><a href="#c/cuts">Derive the optimal shape →</a>
  </div></div>
  <h2>Follow a proof</h2>`+
+ row('c/leading-term','How can a rank formula be strengthened to a leading coefficient?','Follow the geometric isogeny proof or the calculation with the zeta residue.')+
+ row('c/twists','Four simple zeros or two double zeros?','Calculate the character at a generator and compare the three possible orders.')+
  row('c/pairings','How close does the best Euclidean estimate come to the true optimum?','Compare the exact energy and two upper bounds as the dimension grows.')+
  row('p/euclidean/20','Does every strict spectral comparison give a restriction?','Go to the comparison lemma, its proof and later uses.')+
  row('p/arithmetic/79','Why can a congruence rule out an accurate approximation?','Trace the projection argument to the two-error estimate.')+
@@ -217,12 +219,36 @@ function home(){
  };el('weight').oninput=change;change()
 }
 
+function quintic(){
+ const grid=box.querySelector('article .grid')
+ grid.insertAdjacentHTML('afterend',`<div class="experiment compare">
+  <div><div class="tag">Cyclic group of order five</div>
+  <label for="order">Order of the first twist · <b id="chosen"></b></label>
+  <input id="order" type="range" min="0" max="2" step="1" value="0">
+  <p>Character orders, in the order ψ, ψ², ψ³, ψ⁴</p>
+  <div id="orders" class="answer"></div></div>
+  <div aria-live="polite"><div class="tag">If orders are multiplicities</div>
+  <p>Trace at the identity · <b>4</b><br>At a generator · <b id="trace"></b></p>
+  <p id="compatibility"></p></div></div>`)
+ const input=el('order')
+ const draw=()=>{
+  const a=Number(input.value), v=[a,2-a,2-a,a]
+  el('chosen').textContent=a
+  el('orders').textContent=v.join('  ·  ')
+  el('trace').textContent=['−1 − √5','−1','−1 + √5'][a]
+  el('compatibility').textContent=a===1?'Agrees with the point representation. Each nontrivial twist has a simple zero.':'The product has order four, but the cyclic shift on the sum-zero subspace has trace −1.'
+ }
+ input.oninput=draw
+ draw()
+}
+
 function read(key,anchor){
  const c=chapter(key);if(!c)return home()
  const i=C.indexOf(c)
  const papers=Object.values(K).filter(p=>p.chapters.includes(key))
  if(key==='one-bit')papers.push(K.euclidean,K.matrix)
  box.innerHTML='<div class="tag">'+esc(c.section)+' · '+c.n+'</div><article>'+c.html+'</article>'
+ if(key==='twists')quintic()
  document.title=c.title+' · Tensor Geometry'
  const headings=[...box.querySelectorAll('article h2,article h3')]
  let toc='<details><summary>In this chapter</summary>'+headings.map(h=>'<a href="#c/'+key+'/'+h.id+'">'+(h.tagName==='H3'?' ':'')+esc(h.textContent)+'</a>').join('')+'</details>'
@@ -282,7 +308,7 @@ function paper(key,num){
  el('q').oninput=el('kind').onchange=refresh;refresh()
 }
 function catalog(){
- box.innerHTML='<div class="tag">OpenAI Math · 381 families</div><h1>756 papers</h1><p>Family numbers follow the original table of contents. The suffix gives the order within that family. A source map is available for the '+Object.keys(K).length+' papers in this guide.</p><div class="bar">'+searchBox+'</div><div id="results"></div>'
+ box.innerHTML='<div class="tag">OpenAI Math · '+new Set(P.map(p=>p.family)).size+' families</div><h1>'+P.length+' papers</h1><p>Family numbers follow the original table of contents. The suffix gives the order within that family. A source map is available for the '+Object.keys(K).length+' papers in this guide.</p><div class="bar">'+searchBox+'</div><div id="results"></div>'
  const refresh=()=>pages(P.filter(p=>match(textPaper(p),el('q').value)),'results',p=>'<div class="row"><small>'+esc(p.id)+' · '+esc(p.topic)+'</small><b>'+esc(p.title)+'</b><div class="bar">'+pdf(p)+' '+orig(p)+(p.key?pill('p/'+p.key,'Map'):'')+'</div></div>',25)
  el('q').oninput=refresh;refresh()
 }

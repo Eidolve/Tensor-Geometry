@@ -56,9 +56,20 @@ ORDER BY s.target;
 
 Use `paper.id` for the full catalogue and `paper.key` for mapped works. `location` provides block-level source links. `step` joins both ends of a proof use. `mention` and `citation` run in the opposite direction, from the referring block or paper to the cited one. See the [relation definitions](../data/README.md). For the formalization, join `lean_family` to `lean` on `module` to reach the corresponding statement and declaration links. A family link does not identify a particular informal theorem with a Lean declaration.
 
+## Which proof of BSD uses the elliptic leading coefficient?
+
+```sh
+node clients/atlas.mts euclidean@35 number-bsd@6
+node clients/atlas.mts sac-ii@ad:product number-bsd@10
+node clients/atlas.mts strong-bsd@main:domain number-bsd@10
+node clients/atlas.mts number-bsd@thm:bsd
+```
+
+The first command follows a tensor estimate into the geometric isogeny proof. The next two enter the proof by zeta residues through the product formula and through harmonicity. The last lists the ingredients at the main statement. The two proof blocks have different inputs. [Chapter 29](../notes/leading-term.md) reconstructs both. To see precisely where the statement in V is used, query `strong-bsd@8` for harmonicity or `strong-bsd@2` for the elliptic formula.
+
 ## Full-text retrieval from original TeX
 
-Point the builder at an [OpenAI Math](https://github.com/openai/math) checkout and choose a **new local file**. A partial checkout works. The command reports the number of available manuscripts, files and paragraphs. It considers all 756 catalogue entries, including the titles outside the proof maps. The local database contains the supplied TeX and stays on your machine.
+Point the builder at an [OpenAI Math](https://github.com/openai/math) checkout and choose a **new local file**. A partial checkout works. The command reports the number of available manuscripts, files and paragraphs. It considers all 764 catalogue entries, including the titles outside the proof maps. The local database contains the supplied TeX and stays on your machine.
 
 ```sh
 node clients/passages.mts build /path/to/math /tmp/passages.sqlite

@@ -52,6 +52,7 @@ def catalogue(contents):
 
 
 def compact(s):
+    s = re.sub(r'\\texorpdfstring\s*\{(?:[^{}]|\{[^{}]*\})*\}\s*\{([^{}]*)\}', r'\1', s)
     s = re.sub(r'\\(?:textbf|emph|textit|text|mathcal|mathrm|protect|texorpdfstring|ensuremath|mathsf|operatorname)\b', '', s)
     return ' '.join(s.translate(str.maketrans('~', ' ', r'{}$\%')).split())
 
@@ -97,6 +98,13 @@ def environment_ends(text):
 def extract(base, paper, ids):
     files = {p.relative_to(base).as_posix(): re.sub(r'(?<!\\)%[^\n]*', '', p.read_text())
              for p in sorted(base.rglob('*')) if p.suffix in ('.tex', '.bib')}
+    # The Artin paper uses short environment names. Normalize the delimiters
+    # before pairing or assigning nested labels, keeping every line break.
+    if paper['key'] == 'artin':
+        aliases = dict(thm='theorem', prop='proposition', cor='corollary', rem='remark')
+        files = {name: re.sub(r'(\\(?:begin|end)\{)(thm|prop|cor|rem)\}',
+                              lambda m: m[1] + aliases[m[2]] + '}', src)
+                 for name, src in files.items()}
     keys = library_keys(files, ids)
     entries, cites, visits = [], [], set()
     payload = {'entries': entries, 'citations': cites}

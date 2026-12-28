@@ -180,6 +180,8 @@ because pairs involving one maximizer already pay for all remaining terms. Take 
 
 The example establishes sharpness only. The [general finite-scale theorem](https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L4709-L4754) and [translation comparisons](https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L49591-L49629) are separate inputs. In the [final arithmetic comparison](https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L50498-L50528), classes of unbounded order would yield $P=\log p\to\infty$. One model for the entire family of differences gives a nonzero difference $e$ with $|\delta_e|\le P^{-4}$. The lower estimate applies to every nonzero difference in that very model with the same local weights, giving $c_{X,F}/P\le\delta_e$. The fixed positive $c_{X,F}$ would have to be at most $P^{-3}$, which is impossible.
 
+The [December 25 correction](https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/README.md#correction-december-25-2026) in the proof of Proposition 18.3 separates the two list sizes. Only the station list is moderate at $S$. The generator count is at most a fixed power of $e_{18}$. Its logarithm is therefore $O((\log d)^{18})$, within the Mid budget. The [unfolding estimate](https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L40447-L40455) bounds the number of inputs per added operation at High. The finiteness statement is unchanged.
+
 ## 4. How a recurrence can determine the missing joint law
 
 [On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over the rationals](https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex#L270-L294) states the rank equality
@@ -187,6 +189,8 @@ The example establishes sharpness only. The [general finite-scale theorem](https
 $$
 \operatorname{rank}E(\mathbb Q)=\operatorname{ord}_{s=1}L(E,s).
 $$
+
+[Chapter 29](leading-term.md) picks up the December 25 result at this point. The order determines the power of $s-1$. The new calculation also determines the factor left after division by that power, for abelian varieties over number fields.
 
 The directions are proved separately. The following correlation calculation is in the direction from independent points to vanishing, with algebraic rank $r_{\mathrm{alg}}\le r_{\mathrm{an}}$.
 

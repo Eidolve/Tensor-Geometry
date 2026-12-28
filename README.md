@@ -2,12 +2,13 @@
 
 A research guide to the tensor geometry papers in [OpenAI Math](https://github.com/openai/math). Follow a proof, locate its hypotheses in the original TeX, or compute what the result says for another network.
 
-[Read the book](#reading-order) · [53 manuscripts](PAPERS.md) · [Proof routes](PROOFS.md) · [Lean](formal/README.md) · [Code and queries](clients/README.md)
+[Read the book](#reading-order) · [63 manuscripts](PAPERS.md) · [Proof routes](PROOFS.md) · [Lean](formal/README.md) · [Code and queries](clients/README.md)
 
 **Download** · [Offline reader](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/web/Tensor-Geometry-Reader.html) · [SQLite edition](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/data/research.sqlite)
 
 | Start with a question | Work through it |
 |---|---|
+| How does a tensor estimate enter the Birch and Swinnerton-Dyer formula? | [Arithmetic sections](notes/synthetic.md) → [Selmer maps](notes/comparison.md) → [Two proofs of the coefficient](notes/leading-term.md) |
 | Which facts about the spectrum force a Euclidean price? | [Comparison](notes/spectrum.md) → [Rigidity](notes/rigidity.md) → [Existence](notes/flat-existence.md) |
 | Can an accurate approximation violate a congruence bound? | [Two errors](notes/arithmetic.md) → [Common frame](notes/modular-flats.md) → [Twelve terminals](notes/two-error-example.md) |
 | How do local constraints reach a period orbit? | [Transfer](notes/transfer.md) → [Monodromy](notes/periods.md) → [An elliptic example](notes/period-example.md) |
@@ -47,6 +48,12 @@ flowchart TD
   J --> M["Transfer across places"]
   M --> N["Adelic comparison and periods"]
   M --> O["Height and read inequalities"]
+  C --> P["Joint arithmetic sections"]
+  Q["Positive interpolation"] --> R["Arithmetic cohomology"]
+  P --> R
+  R --> S["Marked volumes"]
+  S --> T["BSD leading coefficient"]
+  U["Frobenius cancellation"] --> T
 ```
 
 ## Reading order
@@ -114,6 +121,18 @@ The chapters reconstruct arguments and work examples. The original manuscripts s
 |---|---|
 | [26 · Two pairings and a missing third](notes/pairings.md) | What is the exact population loss when two branches must emulate a third wiring? |
 
+### VIII · From tensor prices to the BSD formula
+
+[OpenAI Math, family 387](https://github.com/openai/math/blob/main/CONTENTS.md#family-387) extends the [rank and finiteness arguments](notes/arithmetic-applications.md). For the shortest route to the arithmetic formula go to **29**. For the use of convexity on Euclidean tensor placements start at **27**.
+
+| Chapter | Question |
+|---|---|
+| [27 · Arithmetic sections](notes/synthetic.md) | How can positive interpolation and weighted basis ranks supply one system of sections? |
+| [28 · Localization and volume](notes/comparison.md) | Why can a discrepancy persist after comparison at every place? |
+| [29 · The leading coefficient](notes/leading-term.md) | How do the two proofs fix the scale and sign that the order of vanishing leaves open? |
+| [30 · Frobenius traces](notes/frobenius.md) | Can every local spectrum contain one while the global fixed space is zero? |
+| [31 · Artin twists](notes/twists.md) | What forces a fourth-order zero to split into four simple ones? |
+
 ## A calculation at the boundary of learning and geometry
 
 On three terminals take a target with 15 independent bits per edge. Each branch has 27 bits on one edge and three on each of the other two. Add 512 branches of one orientation and one of each remaining orientation. Every bipartition admits enough capacity, yet the **squared overlap with the target is at most $3/32$**. In the [independent two-stream model](notes/learning.md) this forces relative population loss of at least $29/32$.
@@ -143,12 +162,12 @@ Download [Tensor-Geometry-Reader.html](https://github.com/Eidolve/Tensor-Geometr
 python3 tools/reader.py
 ```
 
-Choose **Proof paths** to follow an argument step by step. Search for **arithmetic@79** to walk from the projection proof to the estimate on two errors. Select **Papers** to follow references in both directions. The opening plot computes the exact exponent as the contracted dimension changes. The reader runs locally. Links to the original manuscripts and Lean source require a connection.
+Choose **Proof paths** to follow an argument step by step. Search for **arithmetic@79** to walk from the projection proof to the estimate on two errors. Select **Papers** to follow references in both directions. Chapter 31 lets you vary the four orders while keeping their sum fixed. The opening plot computes the exact exponent as the contracted dimension changes. The reader runs locally. Links to the original manuscripts and Lean source require a connection.
 
 ## Scope and attribution
 
-The [catalogue](data/catalog.json) indexes 756 titles in 381 families from the [December 19 OpenAI collection](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/CONTENTS.md). The 53 source maps cover 27 manuscripts in families 379 and 382–386, six earlier computational papers, 18 further related works and two papers on gapped quantum systems. The remaining 703 records provide titles and links. The [paper index](PAPERS.md) explains where each mapped manuscript enters the guide.
+The [catalogue](data/catalog.json) indexes 764 titles in 382 families from the [December 25 OpenAI collection](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/CONTENTS.md). The 63 source maps cover 35 manuscripts in families 379 and 382–387, six earlier computational papers, 20 further related works and two papers on gapped quantum systems. The remaining 701 records provide titles and links. The [paper index](PAPERS.md) explains where each mapped manuscript enters the guide.
 
-The maps locate **15,365 blocks**, including **2,442 proofs** and **184 figures**. The [proof graph](data/README.md) describes 215 particular uses of results, 29 of them across manuscripts. Its arrows record selected steps. The 3,043 citation occurrences are searchable separately.
+The maps locate **21,685 blocks**, including **3,807 proofs** and **229 figures**. The [proof graph](data/README.md) describes 325 particular uses of results, 69 of them across manuscripts. Its arrows record selected steps. The 7,048 citation occurrences are searchable separately.
 
 This is an independent guide. Its mathematical source material comes from OpenAI's original manuscripts, formalization files and accompanying scope notes. The [formal guide](formal/README.md) distinguishes statements in the manuscripts from the corresponding Lean results. Worked consequences and examples are identified in the chapters.
