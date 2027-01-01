@@ -52,8 +52,8 @@ const row=(url,txt,hint='')=>'<a class="row" href="#'+url+'"><b>'+esc(txt)+'</b>
 const chapter=id=>C.find(c=>c.id===id), name=r=>r[1]||r[5].join(' ')||r[2]+' · L'+r[3]
 const entry=(k,j)=>{const r=S[k].entries[j];return row('p/'+k+'/'+(j+1),name(r),k+'@'+(j+1)+' · '+r[0]+' · '+r[2]+' L'+r[3]+(r[1]?' · '+r[5].join(' '):''))}
 const pdf=p=>link(git+p.path+'/'+p.pdf,'Paper PDF')
-const tex=(p,f,l,h)=>git+p.path+'/build/'+f+'#L'+l+(h&&h!==l?'-L'+h:'')
-const orig=p=>link(git.replace('blob','tree')+p.path+'/build','Original source')
+const tex=(p,f,l,h)=>git+p.tex+'/'+f+'#L'+l+(h&&h!==l?'-L'+h:'')
+const orig=p=>link(git.replace('blob','tree')+p.tex,'Original source')
 const match=(s,q)=>q.trim().toLowerCase().split(/\s+/).every(w=>s.toLowerCase().includes(w))
 const textPaper=p=>[p.id,p.key||'',p.topic,p.title].join(' ')
 function pages(items,where,render,size=45,start=0){
@@ -110,7 +110,7 @@ function proof(a='arithmetic@196',b='monodromy@76'){
  const options=[...new Set(labels.values())].sort().map(x=>'<option value="'+esc(x)+'">'+esc(blockName(x))+'</option>').join('')
  box.innerHTML='<div class="tag">Proof paths · '+E.length+' documented uses</div><h1>Where does a theorem enter?</h1>'+
  '<p>Follow one ingredient through successive arguments. Each step identifies the passage where it enters and a condition needed there. A proof can have several other inputs.</p>'+
- '<div class="bar">'+pill('proof/euclidean@35/number-bsd@2','Geometry → BSD')+pill('proof/sac-ii@129/number-bsd@10','Residue proof')+pill('proof/milne@44/number-bsd@200','Milne → Sato–Tate')+pill('proof/arithmetic@196/monodromy@76','Codes → periods')+pill('proof/euclidean@42/sunflowers@20','Geometry → sunflowers')+pill('proof/area@4/peps@3','Area law → PEPS')+pill('proof/vojta@lem:det-charge/vojta@thm:lang','Local charge → finiteness')+'</div>'+
+ '<div class="bar">'+pill('proof/euclidean@35/atc-i@thm:main','Prices → curve')+pill('proof/atc-i@level:kernel/atc-vii@thm:cusps','Sections → zeros')+pill('proof/euclidean@35/number-bsd@2','Geometry → BSD')+pill('proof/sac-ii@129/number-bsd@10','Residue proof')+pill('proof/milne@44/number-bsd@200','Milne → Sato–Tate')+pill('proof/arithmetic@196/monodromy@76','Codes → periods')+pill('proof/euclidean@42/sunflowers@20','Geometry → sunflowers')+pill('proof/area@4/peps@3','Area law → PEPS')+pill('proof/vojta@lem:det-charge/vojta@thm:lang','Local charge → finiteness')+'</div>'+
  '<form id="routeForm" class="routeForm"><datalist id="places">'+options+'</datalist>'+
  '<label>Input<input list="places" id="start" required autocomplete="off"></label>'+
  '<label>Conclusion<input list="places" id="end" required autocomplete="off"></label>'+
@@ -132,6 +132,38 @@ function proof(a='arithmetic@196',b='monodromy@76'){
   return
  }
  out.innerHTML='<h2>'+path.length+(path.length===1?' step':' steps')+'</h2>'+path.map(stepCard).join('')
+}
+function matrixExperiment(){
+ const host=box.querySelector('article h2')
+ host.insertAdjacentHTML('beforebegin',`<div class="experiment compare">
+  <div><div class="tag">Minimum rank modulo 5ᵇ</div>
+  <p>A has rows (1,0,0) and (0,5,0). B replaces the second row by (0,3,4).</p>
+  <label for="copies">Tensor power <b id="power"></b></label>
+  <input id="copies" type="range" min="1" max="96" value="64">
+  <label for="digits">Precision <b id="modulus"></b></label>
+  <input id="digits" type="range" min="0" max="65" value="16"></div>
+  <div aria-live="polite"><div id="rankRows"></div><small id="rankNote"></small></div></div>`)
+ const update=()=>{
+  const k=Number(el('copies').value)
+  el('digits').max=k+1
+  const b=Number(el('digits').value),full=2n**BigInt(k)
+  el('power').textContent='k = '+k
+  el('modulus').textContent='b = '+b
+  let a=0n,c=1n
+  for(let j=0;j<b;j++){
+   a+=c
+   c=c*BigInt(k-j)/BigInt(j+1)
+  }
+  el('rankRows').innerHTML=[['A',a],['B',b?full:0n]].map(([name,r])=>
+   '<div><b>'+name+'</b> <span class="num">'+r.toLocaleString('en-US')+'</span></div>'+
+   '<div style="background:#d6e3dd;height:8px;margin:6px 0 12px"><div style="background:var(--teal);height:100%;width:'+
+   (r?100*Math.log2(1+Number(r))/Math.log2(1+Number(full)):0)+'%"></div></div>').join('')
+  el('rankNote').textContent='Bars show log₂(1 + rank). '+(!b?'Zero works for either matrix.':
+   b>k?'Even the last direction of A now contributes.':
+   'For A keep words with fewer than '+b+' copies of the second direction. B already has full rank modulo 5.')
+ }
+ el('copies').oninput=el('digits').oninput=update
+ update()
 }
 function pairExperiment(){
  const host=box.querySelector('article h2')
@@ -174,7 +206,7 @@ function home(){
  box.innerHTML=`<div class="tag">Tensor geometry · Research guide</div>
  <h1>What does a shared bit cost?</h1>
  <p class="lead">Two resources can agree across every pair of sites and still require different amounts of computation. The decisive question is where one can add another site.</p>
- <div class="bar">`+pill('c/one-bit','Start reading →')+pill('p/euclidean','Euclidean source map')+pill('p/arithmetic','Arithmetic source map')+`</div>
+ <div class="bar">`+pill('c/one-bit','Start reading →')+pill('p/euclidean','Euclidean source map')+pill('p/arithmetic','Arithmetic source map')+pill('c/prices','Arithmetic tensor curve')+`</div>
  <div class="experiment">
  <div><div class="tag">A change of shape</div><h3 style="margin-top:9px">When does the exponent rise?</h3>
  <p>Multiply an <i>N</i> × ⌈<i>N</i><sup>t</sup>⌉ matrix by its reverse shape. Change the inner dimension while the size of the output stays fixed.</p>
@@ -200,6 +232,9 @@ function home(){
  <div class="num" id="parts"></div><a href="#c/cuts">Derive the optimal shape →</a>
  </div></div>
  <h2>Follow a proof</h2>`+
+ row('c/weighted-labels','Do unequal amplitudes reward off-diagonal approximations?','Combine a slice rescaling with the correlation theorem, then compare the optimum at a finite prime.')+
+ row('c/matrix-precision','Can the same singular values hide different ranks modulo a prime power?','Vary the number of copies and the precision at 5. Both matrices have the same real Gram matrix.')+
+ row('proof/atc-i@level:kernel/atc-vii@thm:cusps','How can a rectangle of sections constrain zeros?','Follow the rank calculation into the energy, trace and completed divisor.')+
  row('c/leading-term','How can a rank formula be strengthened to a leading coefficient?','Follow the geometric isogeny proof or the calculation with the zeta residue.')+
  row('c/twists','Four simple zeros or two double zeros?','Calculate the character at a generator and compare the three possible orders.')+
  row('c/pairings','How close does the best Euclidean estimate come to the true optimum?','Compare the exact energy and two upper bounds as the dimension grows.')+
@@ -249,6 +284,7 @@ function read(key,anchor){
  if(key==='one-bit')papers.push(K.euclidean,K.matrix)
  box.innerHTML='<div class="tag">'+esc(c.section)+' · '+c.n+'</div><article>'+c.html+'</article>'
  if(key==='twists')quintic()
+ if(key==='matrix-precision')matrixExperiment()
  document.title=c.title+' · Tensor Geometry'
  const headings=[...box.querySelectorAll('article h2,article h3')]
  let toc='<details><summary>In this chapter</summary>'+headings.map(h=>'<a href="#c/'+key+'/'+h.id+'">'+(h.tagName==='H3'?' ':'')+esc(h.textContent)+'</a>').join('')+'</details>'
@@ -262,23 +298,26 @@ function read(key,anchor){
 }
 function papers(){
  let title=''
- const list=Object.values(K).sort((p,q)=>p.route.localeCompare(q.route)||p.id.localeCompare(q.id))
- box.innerHTML='<div class="tag">Source maps</div><h1>'+Object.keys(K).length+' manuscripts</h1><p>Each paper links to its original PDF, build directory, chapter notes and cross-references. A citation marks a passage. Its logical role depends on the sentence.</p>'+
+ const list=Object.values(K).sort((p,q)=>p.route.localeCompare(q.route)||p.id.localeCompare(q.id,'en',{numeric:true}))
+ box.innerHTML='<div class="tag">Source maps</div><h1>'+Object.keys(K).length+' manuscripts</h1><p>Each paper links to its original PDF, source directory, chapter notes and cross-references. A citation marks a passage. Its logical role depends on the sentence.</p>'+
  list.map(p=>{let label=title===p.route?'':'<h2>'+esc(p.route)+'</h2>';title=p.route;return label+row('p/'+p.key,p.title,p.id+' · '+p.key+' · '+S[p.key].entries.length+' entries')}).join('')
 }
-function citations(p,receiving){
+function destinations(id,ns=[]){
+ return ns.map(n=>pill('p/'+byId[id].key+'/'+n,byId[id].key+'@'+n)).join('')
+}
+function citations(p,receiving,number){
  const grouped=new Map()
  function add(k,a){if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(a)}
  if(receiving){
   for (const a of Object.values(K))
-   for(const c of S[a.key].citations)if(c[0]===p.id)add(a.id,c)
+   for(const c of S[a.key].citations)if(c[0]===p.id&&(!number||c[4]?.includes(number)))add(a.id,c)
  }else for(const c of S[p.key].citations)add(c[0],c)
  if(!grouped.size)return ''
  const entries=[...grouped.entries()].sort((a,b)=>b[1].length-a[1].length)
- return '<details><summary>'+(receiving?'Cited by':'Citations to')+' · '+entries.length+' papers</summary>'+entries.map(([id,rels])=>{
+ return '<details><summary>'+(number?'Explicit citations to this statement':receiving?'Cited by':'Citations to')+' · '+entries.length+' papers</summary>'+entries.map(([id,rels])=>{
   const q=byId[id], who=receiving?q:p
   return '<details><summary>'+esc(q.title)+' · '+rels.length+'</summary><div class="bar">'+(q.key?pill('p/'+q.key,'Source map'):pdf(q))+'</div>'+
-  rels.map(([,f,l,context])=>link(tex(who,f,l),who.key+' · '+f+' L'+l+' '+context)).join('')+'</details>'
+  rels.map(([target,f,l,context,ns])=>'<div>'+link(tex(who,f,l),who.key+' · '+f+' L'+l+' '+context)+destinations(target,ns)+'</div>').join('')+'</details>'
  }).join('')+'</details>'
 }
 const searchBox='<input id="q" type="search" aria-label="Query" placeholder="Filter by words or label…">'
@@ -298,8 +337,9 @@ function paper(key,num){
   if(rows[j+1]?.[0]==='proof'&&rows[j+1][2]===r[2])block('Following proof environment',[j+1])
   if(r[0]==='proof'&&rows[j-1]?.[2]===r[2])block('Preceding entry',[j-1])
   block('Explicit references from this block',r[6]);block('Referred to by',reverse)
+  if(p.family===389)box.insertAdjacentHTML('beforeend',citations(p,true,Number(num)))
   const passages=S[key].citations.filter(([,f,l])=>f===r[2]&&l>=r[3]&&l<=r[4])
-  if(passages.length)box.insertAdjacentHTML('beforeend','<h3>Cross-paper passages</h3>'+passages.map(([id,f,l,t])=>'<p>'+link(tex(p,f,l),'L'+l+' '+t)+' · '+(byId[id].key?'<a href="#p/'+byId[id].key+'">'+esc(byId[id].title)+'</a>':pdf(byId[id]))+'</p>').join(''))
+  if(passages.length)box.insertAdjacentHTML('beforeend','<h3>Cross-paper passages</h3>'+passages.map(([id,f,l,t,ns])=>'<p>'+link(tex(p,f,l),'L'+l+' '+t)+' · '+(byId[id].key?'<a href="#p/'+byId[id].key+'">'+esc(byId[id].title)+'</a>':pdf(byId[id]))+destinations(id,ns)+'</p>').join(''))
   return
  }
  const kinds=[...new Set(rows.map(r=>r[0]))].sort()
@@ -330,14 +370,14 @@ function search(query=''){
  const refresh=()=>{
   const t=q.value.trim(),d=domain.value
   history.replaceState(null,'','#find/'+encodeURIComponent(t)+'/'+d)
-  if(!t){el('results').innerHTML='<div class="bar">'+['tripod','admissible','two-error','monodromy','joint convexity','arithmetic@79'].map(x=>pill('find/'+encodeURIComponent(x),x)).join('')+'</div>';return}
+  if(!t){el('results').innerHTML='<div class="bar">'+['tripod','admissible','two-error','monodromy','joint convexity','atc-i@theorem:2.2','arithmetic@79'].map(x=>pill('find/'+encodeURIComponent(x),x)).join('')+'</div>';return}
   const hits=[]
   if(!d||d==='Chapters')for (const {c,title,anchor,s} of prose)if(match(s,t)){
     const pos=Math.max(0,s.toLowerCase().indexOf(t.toLowerCase().split(/\s+/)[0])-58)
     hits.push(()=>row('c/'+c.id+anchor,c.n+' · '+title,(pos?'…':'')+s.slice(pos,pos+200)+(s.length>pos+200?'…':'')))
   }
   if(!d||d==='Sources')for (const [key,v] of Object.entries(S))v.entries.forEach((r,j)=>{
-   if(match([key+'@'+(j+1),r[0],r[1],r[2],...r[5]].join(' '),t))hits.push(()=>entry(key,j))
+   if(match([key+'@'+(j+1),r[0],r[1],r[2],...r[5].map(tag=>key+'@'+tag)].join(' '),t))hits.push(()=>entry(key,j))
   })
   if(!d||d==='Proof steps')for(const e of E)if(match(e.join(' '),t))hits.push(()=>row('proof/'+e[0]+'/'+e[1],e[0]+' → '+e[1],e[2]+' '+e[3]))
   if(!d||d==='Catalogue')for(const p of P)if(match(textPaper(p),t))hits.push(()=>p.key?row('p/'+p.key,p.title,p.id+' · source map'):'<div class="row">'+esc(p.id)+' · '+link(git+p.path+'/'+p.pdf,p.title)+'</div>')

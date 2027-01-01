@@ -10,7 +10,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
 ENV = ('theorem|mainthm|maintheorem|schwarz|headline|lemma|proposition|corollary|claim|example|'
-       'remark|definition|assumption|construction|concept|rankconjecture|proof|'
+       'remark|definition|assumption|construction|concept|hypothesis|finitepencils|rankconjecture|proof|'
        'equation|align|alignat|subequations|gather|multline|figure|table|notation|convention')
 TOKEN = re.compile(
     r'\\input\{(?P<input>[^}]+)\}|'
@@ -43,7 +43,8 @@ def catalogue(contents):
             path, pdf = m[2].rsplit('/', 1)
             key = f'{family:03d}.{counts[family]}'
             papers[key] = dict(id=key, title=plain_title(m[1]), family=family, topic=plain_title(topic),
-                               path=path, pdf=pdf, line=line_no)
+                               path=path, pdf=pdf, line=line_no,
+                               tex=path if family == 389 else path + '/build')
     with (DATA/'focus.tsv').open() as f:
         for p in csv.DictReader(f, delimiter='\t'):
             code = f"{int(p['family']):03d}.{p['paper']}"
@@ -57,12 +58,69 @@ def compact(s):
     return ' '.join(s.translate(str.maketrans('~', ' ', r'{}$\%')).split())
 
 
-def library_keys(files, ids):
+# Bibliographies in the curve series use working titles that predate the
+# published directories. Other entries identify their volume by number.
+CURVE_NAMES = {
+    'I': 'The-arithmetic-tensor-curve-and-the-zeros-of-Euler-products',
+    'III': 'Local-symmetries-of-the-arithmetic-tensor-curve',
+    'IV': 'Completed-Euler-products-and-short-time-intersections-on-the-arithmetic-tensor-curve',
+    'V': 'Weight-monodromy-and-Frobenius-semisimplicity-from-one-coefficient-prime',
+    'VI': 'Geometric-reciprocity-on-the-arithmetic-tensor-curve',
+    'VII.A': 'Lattice-modifications-and-spaces-of-sections-on-the-arithmetic-tensor-curve',
+    'VII.B': 'Specialization-of-section-maps-on-the-arithmetic-tensor-curve',
+    'VII': 'The-grand-Riemann-hypothesis-and-the-generalized-Ramanujan-conjecture',
+    'VIII': 'Langlands-reciprocity-and-functoriality-for-general-linear-groups-over-number-fields',
+    'IX': 'Logarithmic-connections-on-the-arithmetic-tensor-curve',
+    'X.A': 'Simple-connectivity-of-the-Weil-kernel-of-the-arithmetic-tensor-curve',
+    'X': 'The-canonical-Langlands-group-and-its-local-maps',
+    'XI': 'Selmer-groups-and-the-multiplicity-of-a-central-zero',
+    'XII': 'Central-orders-and-Bloch-Kato-Selmer-groups',
+    'XIV': 'Heights-and-harmonic-forms-on-the-arithmetic-tensor-curve',
+    'XV': 'Leading-terms-and-arithmetic-volumes-for-abelian-varieties',
+    'XV.A': 'Signed-special-values-of-Artin-L-functions',
+    'XV.B': 'Individual-periods-and-signed-leading-terms',
+    'XVI': 'Selmer-classes-on-the-original-variety',
+    'XVI.A': 'The-least-higher-Chow-degree-of-an-extension',
+    'XVI.C': 'Higher-cycles-on-products-of-elliptic-curves',
+    'XVII': 'Abelian-varieties-in-the-Fontaine-Mazur-conjecture',
+    'XIX': 'Nonlinear-Poisson-summation-and-transfer-on-automorphic-forms',
+}
+COUNTED = {'theorem', 'definition', 'lemma', 'proposition', 'corollary',
+           'notation', 'example', 'remark', 'hypothesis'}
+
+
+def curve_numbers(entries):
+    """The 39 preambles share one section-local counter for these environments."""
+    section = number = 0
+    for row in entries:
+        if row[0] == 'section':
+            section += 1
+            number = 0
+        elif row[0] in COUNTED:
+            number += 1
+            row[5].append(f'{row[0]}:{section}.{number}')
+
+
+def library_keys(files, ids, curve=False):
     keys = {}
     for path, src in files.items():
         pat = r'@\w+\s*\{\s*([^\s,]+),' if path.endswith('.bib') else BIBITEM
         bits = re.split(pat, src)
         for key, entry in zip(bits[1::2], bits[2::2]):
+            if curve:
+                article = re.search(r'\\articleid\{([^}]+)\}', entry)
+                volume = re.search(r'arithmetic tensor curve,\s*(?:Paper[\s~]+)?([IVX]+(?:\.[A-D])?)(?=[,~\s])',
+                                   ' '.join(entry.split()), re.I)
+                if article:
+                    target = 'preprints/' + article[1]
+                elif volume and 'OpenAI' in entry:
+                    target = 'curve/' + volume[1]
+                else:
+                    target = LINK.search(entry)
+                    target = target[1] if target else None
+                if target in ids:
+                    keys[key] = ids[target]
+                continue
             for path in LINK.findall(entry):
                 if path in ids:
                     keys[key] = ids[path]
@@ -105,7 +163,12 @@ def extract(base, paper, ids):
         files = {name: re.sub(r'(\\(?:begin|end)\{)(thm|prop|cor|rem)\}',
                               lambda m: m[1] + aliases[m[2]] + '}', src)
                  for name, src in files.items()}
-    keys = library_keys(files, ids)
+    if paper['family'] == 389:
+        # Preserve every newline when dropping the short table-of-contents title.
+        heading = re.compile(r'(\\(?:sub)*section\*?)\[([^\]]+)\]')
+        files = {name: heading.sub(lambda m: m[1] + '\n' * m[2].count('\n'), src)
+                 for name, src in files.items()}
+    keys = library_keys(files, ids, paper['family'] == 389)
     entries, cites, visits = [], [], set()
     payload = {'entries': entries, 'citations': cites}
 
@@ -158,6 +221,8 @@ def extract(base, paper, ids):
     for j, row in enumerate(entries):
         row[5] = [label for label in row[5] if label_map[label] == j]
         row[6] = list(dict.fromkeys(label_map[t] for t in row[6] if t in label_map and label_map[t] != j))
+    if paper['family'] == 389:
+        curve_numbers(entries)
     cites.sort(key=lambda x: (x[1], x[2]))
     return payload
 
@@ -166,15 +231,49 @@ def array(rows):
     return '[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in rows) + '\n]'
 
 
+# A named citation gives a location, even if it only compares two results.
+# Resolve explicit singular references. Never expand ranges or infer a proof use.
+PRINTED = re.compile(r'\b(' + '|'.join(sorted(COUNTED)) + r')\s*(\d+\.\d+)(?![\d.]|\w)', re.I)
+
+
+def link_statements(maps):
+    targets = {}
+    for code, data in maps.items():
+        for n, row in enumerate(data['entries'], 1):
+            if row[0] in COUNTED:
+                targets[code, row[5][-1]] = n
+    for data in maps.values():
+        for citation in data['citations']:
+            refs = []
+            for kind, num in PRINTED.findall(citation[3]):
+                target = targets.get((citation[0], kind.lower() + ':' + num))
+                if target and target not in refs:
+                    refs.append(target)
+            if refs:
+                citation.append(refs)
+
+
 def build(root):
     cat = catalogue((root / 'CONTENTS.md').read_text())
     ids = {p['path']: p['id'] for p in cat}
+    for p in cat:
+        if p['family'] == 389:
+            volume = Path(p['path']).name
+            ids['curve/' + volume] = p['id']
+            if volume in CURVE_NAMES:
+                ids['preprints/' + CURVE_NAMES[volume] + '-December-30-2026'] = p['id']
     (DATA / 'catalog.json').write_text(array(cat) + '\n')
     (DATA / 'source').mkdir(exist_ok=True)
+    maps = {}
     for p in cat:
         if 'key' not in p:
             continue
-        data = extract(root / p['path'] / 'build', p, ids)
+        maps[p['id']] = extract(root / p['tex'], p, ids)
+    link_statements({k: v for k, v in maps.items() if k.startswith('389.')})
+    for p in cat:
+        if p['id'] not in maps:
+            continue
+        data = maps[p['id']]
         path = DATA / 'source' / (p['key'] + '.json')
         path.write_text('{\n"entries":' + array(data['entries']) + ',\n"citations":' + array(data['citations']) + '\n}\n')
         print(p['id'], p['key'], len(data['entries']), len(data['citations']))

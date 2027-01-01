@@ -7,9 +7,31 @@ The [SQLite edition](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/m
 | Which theorem uses this estimate? | [TypeScript](atlas.mts) or SQL | Incoming ingredients, consequences, conditions and source lines |
 | Which paragraph contains this phrase? | [Local text index](passages.mts) | Ranked TeX paragraphs, source links and the enclosing block where known |
 | What is the original statement? | [Python](../atlas.py) | One TeX environment and the local references in both directions |
+| How much rank is needed modulo a prime power? | [Python and SymPy](../compute/matrix_precision.py) | Exact finite-power ranks and limiting local precision rates |
 | What does a given planar placement cost? | [C11](../compute/geometry.h) and [C++17](../compute/example.cpp) | Normalized width, price and overlap in bits |
 | How well can two competing pairings reproduce a third? | [C++17 with GMP](../compute/pairings.cpp) | Exact least-squares optimum for fixed rational first factors |
 | What is the strongest placement for three terminals? | [Rust](../compute/triangle.rs) | A minimizing triangle, upper bound and numerical optimality gap |
+
+## Which papers explicitly cite the prescribed-price theorem?
+
+A named reference can identify a theorem even if the author uses it only as background. A proof step supplies a separate description of how an input enters.
+
+```sh
+python3 atlas.py cite atc-i@theorem:2.2 --from atc-vii --lines
+node clients/atlas.mts euclidean@35 atc-i@thm:main
+```
+
+The first command resolves a printed number. To find every indexed occurrence naming that theorem, join the same statement through its TeX label.
+
+```sql
+SELECT c.paper, c.qualifier, p.tex || '/' || c.file || '#L' || c.line AS passage
+FROM locator l
+JOIN named_citation n ON n.target = l.block
+JOIN citation c ON c.id = n.occurrence
+JOIN paper p ON p.key = c.paper
+WHERE l.ref = 'atc-i@thm:price'
+ORDER BY c.paper, c.line;
+```
 
 ## A result with several inputs
 
@@ -69,7 +91,7 @@ The first command follows a tensor estimate into the geometric isogeny proof. Th
 
 ## Full-text retrieval from original TeX
 
-Point the builder at an [OpenAI Math](https://github.com/openai/math) checkout and choose a **new local file**. A partial checkout works. The command reports the number of available manuscripts, files and paragraphs. It considers all 764 catalogue entries, including the titles outside the proof maps. The local database contains the supplied TeX and stays on your machine.
+Point the builder at an [OpenAI Math](https://github.com/openai/math) checkout and choose a **new local file**. A partial checkout works. The command reports the number of available manuscripts, files and paragraphs. It considers all 821 catalogue entries, including the titles outside the proof maps. The local database contains the supplied TeX and stays on your machine.
 
 ```sh
 node clients/passages.mts build /path/to/math /tmp/passages.sqlite

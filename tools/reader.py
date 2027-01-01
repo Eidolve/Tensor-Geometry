@@ -54,10 +54,14 @@ def render(item):
             return f'target="_blank" rel="noopener" href="{href}"'
         if href.startswith('#'):
             return f'href="#c/{key}/{href[1:]}"'
-        dest = (p.parent / href).resolve().relative_to(ROOT)
+        path, sep, anchor = href.partition('#')
+        dest = (p.parent / path).resolve().relative_to(ROOT)
         if dest.parent.name == 'notes' and dest.suffix == '.md':
-            return f'href="#c/{dest.stem}"'
-        return f'href="{GIT}{dest.as_posix()}" target="_blank" rel="noopener"'
+            suffix = '/' + anchor if sep else ''
+            return f'href="#c/{dest.stem}{suffix}"'
+        if dest.as_posix() == 'formal/README.md':
+            return f'href="#c/formal{"/" + anchor if sep else ""}"'
+        return f'href="{GIT}{dest.as_posix()}{sep}{anchor}" target="_blank" rel="noopener"'
     body = re.sub(r'href="([^"]+)"', links, body)
     body = re.sub(r'<math display="inline".*?</math>', lambda m: '<span class="math inline">'+m[0]+'</span>', body, flags=re.S)
     body = body.replace('<table','<div class="grid"><table').replace('</table>','</table></div>')

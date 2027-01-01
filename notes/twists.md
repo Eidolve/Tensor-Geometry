@@ -89,4 +89,4 @@ For a general complex summand [the determinant gives $|C|$](https://github.com/o
 
 ---
 
-[All chapters](../README.md#reading-order) · [← 30 · Frobenius traces](frobenius.md)
+[All chapters](../README.md#reading-order) · [← 30 · Frobenius traces](frobenius.md) · [32 · One price across all places →](prices.md)

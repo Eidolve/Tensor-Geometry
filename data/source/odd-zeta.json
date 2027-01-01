@@ -45,7 +45,7 @@
 ["proof","Proof of Theorem refthm:hoffman","main.tex",1226,1237,[],[3,38,4]],
 ["section","Étale realization on diagrams of cochains","main.tex",1240,1240,["app:etale"],[]],
 ["subsection","Finite coefficients and diagrams of cochains","main.tex",1249,1249,[],[]],
-["subsection","Passage to (p)p-adic coefficients","main.tex",1323,1323,[],[]],
+["subsection","Passage to p-adic coefficients","main.tex",1323,1323,[],[]],
 ["subsection","Tensor comparison with Betti realization","main.tex",1392,1392,[],[]],
 ["subsection","Reduction of extension classes","main.tex",1470,1470,[],[]]
 ],

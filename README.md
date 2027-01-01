@@ -2,12 +2,15 @@
 
 An independent guide to tensor geometry in [OpenAI Math](https://github.com/openai/math), maintained by [Shuxing Yang](https://github.com/Eidolve). Trace a proof across papers, open the original TeX where each result is used, or compute a bound for a network of your own.
 
-[Read online](https://eidolve.github.io/Tensor-Geometry/) · [Chapters](#reading-order) · [63 manuscripts](PAPERS.md) · [Proof routes](PROOFS.md) · [Lean](formal/README.md) · [Code and queries](clients/README.md)
+[Read online](https://eidolve.github.io/Tensor-Geometry/) · [Chapters](#reading-order) · [102 manuscripts](PAPERS.md) · [Proof routes](PROOFS.md) · [Lean](formal/README.md) · [Code and queries](clients/README.md)
 
 **Download** · [Offline reader](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/web/Tensor-Geometry-Reader.html) · [SQLite edition](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/data/research.sqlite)
 
 | Start with a question | Work through it |
 |---|---|
+| Can off-diagonal entries help approximate a weighted common label? | [Correlation](notes/correlation.md) + [Local prices](notes/prices.md) → [Exact optimum for any number of sites](notes/weighted-labels.md) |
+| How much rank does one more digit of precision cost? | [A prescribed tensor price](notes/prices.md) → [Exact matrix calculation](notes/matrix-precision.md) → [Run on your matrix](compute/matrix_precision.py) |
+| How can a Euclidean price constrain zeros of an Euler product? | [From sections to zeros](notes/returns.md) → [One joint eigenfunction](notes/cuspidal.md) → [What depends on the original price?](notes/comparison-curves.md) |
 | How does a tensor estimate enter the Birch and Swinnerton-Dyer formula? | [Arithmetic sections](notes/synthetic.md) → [Selmer maps](notes/comparison.md) → [Two proofs of the coefficient](notes/leading-term.md) |
 | Which facts about the spectrum force a Euclidean price? | [Comparison](notes/spectrum.md) → [Rigidity](notes/rigidity.md) → [Existence](notes/flat-existence.md) |
 | Can an accurate approximation violate a congruence bound? | [Two errors](notes/arithmetic.md) → [Common frame](notes/modular-flats.md) → [Twelve terminals](notes/two-error-example.md) |
@@ -15,6 +18,21 @@ An independent guide to tensor geometry in [OpenAI Math](https://github.com/open
 | When does optimizing a triangle improve on every cut? | [Single network and mixtures](notes/cuts.md) → [C, C++ and Rust calculations](compute/README.md) |
 | How tight is the best geometric bound? | [Four-terminal theorem](notes/pairings.md) → [Exact projection](compute/pairings.cpp) |
 | How does a gap give one set of local tensors on a square grid? | [Area law and PEPS](notes/peps.md) → [Family 265](PAPERS.md#quantum-many-body-systems) |
+
+## Two matrices with the same real spectrum
+
+Replace the second row of $A$ by a vector of the same length to obtain $B$.
+
+$$
+A=\begin{pmatrix}1&0&0\\0&5&0\end{pmatrix},\qquad
+B=\begin{pmatrix}1&0&0\\0&3&4\end{pmatrix}.
+$$
+
+Both have singular values $1,5$ and projective height $\tfrac12\log26$. How much rank must a rational matrix retain to match the 64th tensor power modulo $5^{16}$? For $A$ the answer is $224\,723\,513\,577\,529$. For $B$ it is all $2^{64}$ directions. [Chapter 33](notes/matrix-precision.md) gives the counting formula and derives the exact loss in simultaneous approximation from the height of the maximal minors. The calculation uses only the original small matrices.
+
+For **three or more sites**, the rank proof no longer answers the price question. [Chapter 41](notes/weighted-labels.md) gives an exact result for unequal shared labels. At a finite prime it suffices to bound one admissible price. At infinity the argument uses all ordinary prices on a full flat. In either setting, off-diagonal entries cannot improve the optimum under the stated budget.
+
+[Family 389](PAPERS.md#the-arithmetic-tensor-curve) asks how far **one fixed price** can travel. [Start at its dyadic condition](notes/prices.md), [trace the uses in the manuscripts](PROOFS.md#7-one-price-and-many-places), or [inspect the Lean statements](formal/README.md#what-does-a-zero-of-an-incomplete-product-mean).
 
 ## Same distances, different comparisons
 
@@ -133,6 +151,31 @@ The chapters reconstruct arguments and work examples. The original manuscripts s
 | [30 · Frobenius traces](notes/frobenius.md) | Can every local spectrum contain one while the global fixed space is zero? |
 | [31 · Artin twists](notes/twists.md) | [What forces a fourth-order zero to split into four simple ones?](https://eidolve.github.io/Tensor-Geometry/#c/twists) |
 
+### IX · The arithmetic tensor curve
+
+| Chapter | Question |
+|---|---|
+| [32 · One price across all places](notes/prices.md) | Why can a bound on centered residues modulo powers of two control all places? |
+| [33 · How much precision can rank buy?](notes/matrix-precision.md) | Can two matrices with the same singular values and height need different ranks? |
+| [34 · From sections to zeros](notes/returns.md) | How do local returns become terms in a completed Euler product? |
+| [35 · A common Hecke eigenfunction](notes/cuspidal.md) | Why do individual Hecke eigenvalues fail to determine a joint solution? |
+| [36 · Recovering a point from a zero](notes/point-forms.md) | Where do the dimension, the height pairing and the leading coefficient enter separately? |
+
+### X · What the curve determines
+
+| Chapter | Question |
+|---|---|
+| [37 · Which extensions come from cycles?](notes/cycles.md) | How do support, twist and the degree of the higher Chow group constrain an extension? |
+| [38 · Trace identities and transfer](notes/packets.md) | Can a stable sum identify a constituent at every place? |
+| [39 · What survives reduction?](notes/integral.md) | What information can a characteristic-zero trace miss? |
+| [40 · Changing the tensor price](notes/comparison-curves.md) | Which periods can be compared between two constructions? |
+
+### XI · Back to the asymptotic spectrum
+
+| Chapter | Question |
+|---|---|
+| [41 · Shared labels of unequal weight](notes/weighted-labels.md) | Can off-diagonal approximants improve the error under a spectral price budget? |
+
 ## A calculation at the boundary of learning and geometry
 
 On three terminals take a target with 15 independent bits per edge. Each branch has 27 bits on one edge and three on each of the other two. Add 512 branches of one orientation and one of each remaining orientation. Every bipartition admits enough capacity, yet the **squared overlap with the target is at most $3/32$**. In the [independent two-stream model](notes/learning.md) this forces relative population loss of at least $29/32$.
@@ -146,6 +189,9 @@ For **four terminals**, [two pairings and a missing third](notes/pairings.md) co
 For example, the correlation theorem uses a random projection. Its proof also invokes an arithmetic estimate. The following commands jump to the statement, show the proof's outgoing references, and locate the use of adelic comparison in the abc paper.
 
 ```sh
+python3 atlas.py show atc-i@theorem:2.2
+python3 atlas.py cite atc-i@thm:price --from atc-vii --lines
+node clients/atlas.mts atc-i@level:kernel atc-vii@thm:cusps
 python3 atlas.py show arithmetic@modular:thm:hyperedge
 python3 atlas.py show arithmetic@79
 python3 atlas.py cite adelic --from abc --lines
@@ -166,12 +212,14 @@ Download [Tensor-Geometry-Reader.html](https://github.com/Eidolve/Tensor-Geometr
 python3 tools/reader.py
 ```
 
-Choose **Proof paths** to follow an argument step by step. Search for **arithmetic@79** to walk from the projection proof to the estimate on two errors. Select **Papers** to follow references in both directions. Chapter 31 lets you vary the four orders while keeping their sum fixed. The opening plot computes the exact exponent as the contracted dimension changes. The online edition serves the same file as `index.html` on the `gh-pages` branch. The reader runs locally. Links to the original manuscripts and Lean source require a connection.
+Choose **Proof paths** to follow an argument step by step. Search for **arithmetic@79** to walk from the projection proof to the estimate on two errors. Select **Papers** to follow references in both directions. Chapter 33 varies the required 5-adic precision and computes the two ranks exactly. Chapter 31 lets you vary the four orders while keeping their sum fixed. The opening plot computes the exact exponent as the contracted dimension changes. The online edition serves the same file as `index.html` on the `gh-pages` branch. The reader runs locally. Links to the original manuscripts and Lean source require a connection.
 
 ## Scope and attribution
 
-The [catalogue](data/catalog.json) indexes 764 titles in 382 families from the [December 25 OpenAI collection](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/CONTENTS.md). The 63 source maps cover 35 manuscripts in families 379 and 382–387, six earlier computational papers, 20 further related works and two papers on gapped quantum systems. The remaining 701 records provide titles and links. The [paper index](PAPERS.md) explains where each mapped manuscript enters the guide.
+The [catalogue](data/catalog.json) indexes 821 titles in 386 families from the [December 31 OpenAI collection](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/CONTENTS.md). The 102 source maps cover 26 families, including the 39 manuscripts on the arithmetic tensor curve. The remaining 719 records provide titles and links. The [paper index](PAPERS.md) explains how the guide selects from the 55 manuscripts in the December 31 release.
 
-The maps locate **21,685 blocks**, including **3,807 proofs** and **229 figures**. The [proof graph](data/README.md) describes 325 particular uses of results, 69 of them across manuscripts. Its arrows record selected steps. The 7,048 citation occurrences are searchable separately.
+The maps locate **71,031 blocks**, including **16,451 proofs** and **275 figures**. The [proof graph](data/README.md) describes 424 particular uses of results, 109 of them across manuscripts. The 23,370 citation occurrences are searchable separately. Within family 389, 8,135 of those occurrences identify 9,201 individual statement references by kind and printed number.
+
+The conclusions attributed to the manuscripts are the authors’ claims. The [source repository](https://github.com/openai/math) describes their review status. Following a proof path or locating a formal target does not independently establish all its inputs.
 
 This is an independent guide. Its mathematical source material comes from OpenAI's original manuscripts, formalization files and accompanying scope notes. The [formal guide](formal/README.md) distinguishes statements in the manuscripts from the corresponding Lean results. Worked consequences and examples are identified in the chapters.

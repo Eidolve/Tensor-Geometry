@@ -207,7 +207,7 @@
 ["lemma","A block address program","sections/09-local-matrices.tex",435,452,["lem:lm:address-program"],[188]],
 ["proof","","sections/09-local-matrices.tex",454,499,[],[]],
 ["equation","","sections/09-local-matrices.tex",466,469,["eq:lm:path-matrix"],[]],
-["section","The converse when E[2]E[2] is irreducible","sections/10-irreducible-converse.tex",1,1,["sec:sa:saturation"],[]],
+["section","The converse when E[2] is irreducible","sections/10-irreducible-converse.tex",1,1,["sec:sa:saturation"],[]],
 ["theorem","The irreducible converse","sections/10-irreducible-converse.tex",13,21,["thm:irreducible-converse"],[]],
 ["subsection","Finite evaluation tables and ordered profiles","sections/10-irreducible-converse.tex",28,28,[],[]],
 ["lemma","A finitely realizable ordered profile","sections/10-irreducible-converse.tex",79,103,["lem:sa:profile"],[188,204]],

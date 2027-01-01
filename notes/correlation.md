@@ -136,6 +136,8 @@ This can be much smaller than the uniform bound. The latter constrains **every**
 
 [Evaluate the inequalities without constructing the tensor](../examples/overlap.py) · [Two-error estimate](arithmetic.md) · [Common-label geometry](rigidity.md)
 
+Rescale one slice at a time before applying the same inequality. This gives the exact error for [unequal shared amplitudes](weighted-labels.md), including arbitrary off-diagonal approximants.
+
 ---
 
 [All chapters](../README.md#reading-order)  ·  [← 18 · Zeros, ranks and cycles](arithmetic-applications.md)  ·  [20 · Two-stream learning and fidelity →](learning.md)

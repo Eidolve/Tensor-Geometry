@@ -86,3 +86,22 @@ Compare two transformations on the **same input format and in the same cost mode
 | An individual character | [twists@97](https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex#L2630-L2640) | Separate each order by following a projector on the point space and in the local polynomials. |
 
 For the two routes, the [source table](data/cohomology.tsv) gives the line of application in addition to the two endpoints. [Chapter 30](notes/frobenius.md) separates the smooth trace input from the stronger Sato–Tate theorem. [Chapter 31](notes/twists.md) gives the limit of a calculation using only intermediate fields.
+
+## 7. One price and many places
+
+A price can be chosen before the number field and the local measurements. This changes the order of the quantifiers in an existence proof. It is central to [the new construction](notes/prices.md). The [proof uses](data/curve.tsv) include the following routes.
+
+| What has to be shown | Decisive input | What still has to be supplied |
+|---|---|---|
+| An admissible price exists | [I, §2](https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex#L1206-L1206) specializes an earlier product formula, then rescales until a factor of $2^a$ costs exactly $1/3$. | For an arbitrary prescribed price the [dyadic condition](https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex#L1149-L1160) has to hold. Congruence invariance alone is insufficient. |
+| The quadratic cost counts forms | [I, integrality](https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex#L17950-L17962) gets integer multiplicities from copy ranks. [II](https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.tex#L17659-L17672) supplies attainment. | The [determinant](https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex#L810-L823) fixes a normalization. To use it on an automorphic representation one still has to identify a coefficient with matching local factors. |
+| The same function satisfies all the Hecke equations | Independent modifications in [VII.A](https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.tex#L298-L344) and controlled specialization in [VII.B](https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex#L262-L328) address different steps in [VII](https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex#L884-L894). | The recognized coefficient has to match even at places that the initial trace calculation groups together. |
+| A numerical volume equals a determinant | [XV](https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/XV/paper.tex#L1335-L1358) brings the two calculations together using the earlier [BSD result](notes/leading-term.md). | Reading the equality backwards as another proof of that input would be circular. [Point forms](notes/point-forms.md) explain the additional geometric information. |
+
+```sh
+node clients/atlas.mts euclidean@35 atc-i@thm:main
+node clients/atlas.mts atc-i@level:kernel atc-vii@thm:cusps
+node clients/atlas.mts number-bsd@2 atc-xv@thm:volume
+```
+
+Now change the question. Which outputs survive a change of price? [X](https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/X/paper.tex#L197-L210) compares groups, [XV](https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/XV/paper.tex#L1366-L1382) compares stationary point forms and [XXIX](https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex#L76372-L76395) characterizes exact agreement of a stronger comparison by growth conditions. Each asks for more than a shared list of zeros. See [Chapter 40](notes/comparison-curves.md).

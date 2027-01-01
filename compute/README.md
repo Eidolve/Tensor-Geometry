@@ -1,4 +1,8 @@
-# The geometry of unequal branch counts
+# Calculations in tensor geometry
+
+[Triangle geometry](#the-geometry-of-unequal-branch-counts) · [Two pairings](#exact-projection-for-two-pairings) · [Arithmetic approximation](#rank-under-a-local-precision-requirement)
+
+## The geometry of unequal branch counts
 
 A fixed network can look unconstrained on an equilateral triangle and lose at least **29/32 of the target energy** on a better choice of triangle. The network, its outputs and the loss are identical in both calculations. We vary the geometry used to prove a bound valid for every placement.
 
@@ -138,3 +142,27 @@ The captured energy jumps from 1 to 2. For $M=e_1e_1^\top$ and $C=(e_1+t e_2)e_1
 The [Euclidean price theorem](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L25-L58) fixes the segment normalization. For a planar convex polygon the sum of absolute edge projections equals twice the projected width in each direction. Every unit edge has mean absolute projection $2/\pi$. Normalizing by that same factor for a unit segment yields half the perimeter.
 
 The [direct-sum argument](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L289-L302) and the [correlation theorem](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2418) apply here to real or complex arrays in the target format. The [rectangular theorem](https://github.com/openai/math/blob/main/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean#L48-L62) concerns the cost of formal computation. [Its derivation](../notes/rectangles.md) explains the transition from an endpoint optimum to a positive tripod.
+
+## Rank under a local precision requirement
+
+[Chapter 33](../notes/matrix-precision.md) derives the minimum rank of an approximant to a rational matrix tensor power with relative maximum error at most $p^{-b}$, as well as the limiting precision budget over all places. The [program](matrix_precision.py) uses Python 3.10+ and SymPy. Clear denominators jointly before entering a rational matrix. Scaling does not affect the answers.
+
+```sh
+python3 compute/matrix_precision.py '[[1,0,0],[0,5,0]]' --local 5 64 16
+python3 compute/matrix_precision.py '[[1,0,0],[0,3,4]]' --local 5 64 16
+```
+
+For an independent small calculation use three copies and two digits. In the first case keep the all-unit direction and the three ways to use 5 once, giving rank four. In the second case both base directions are units and all eight remain. At zero digits the zero matrix suffices. Taking four digits forces all eight directions in both cases.
+
+For repeated queries call `analyze(rows)` once, then `required_rank(result["smith"], p, k, b)`. After Smith reduction, group directions by their valuations. The recurrence uses $O(bd)$ arithmetic operations and $O(b)$ integer storage for $d$ distinct valuations. Counts can have $O(k\log r)$ bits. The full report also factors the product of the Smith factors for the list of contributing primes. The finite-rank query with known Smith factors avoids that operation.
+
+### Several sites with one shared index
+
+[Chapter 41](../notes/weighted-labels.md) changes the cost constraint from a matrix rank to the price of a tensor with any number of legs. For a shared index with unequal nonzero integer weights, run
+
+```sh
+python3 compute/weighted_labels.py '[1,5]' --copies 64 --local 5 16
+python3 compute/weighted_labels.py '[3,-5,6,3]' --copies 4 --local 3 2 --budget 13
+```
+
+The [calculator](weighted_labels.py) first finds the minimum budget for the required relative finite precision. It uses that number for a separate real optimization unless a budget is supplied. The last pair of integers is the numerator and denominator of the optimal squared relative error. The outputs allow different approximants at the two places. The second example has 256 words. Exactly 13 have fewer than two factors divisible by three. At budget 13 the real relative squared error is $26619865/38950081$.

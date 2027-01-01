@@ -3,7 +3,7 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
-type Paper = { id:string; key:string | null; path:string };
+type Paper = { id:string; key:string | null; tex:string };
 const atlas = new URL("../data/research.sqlite", import.meta.url);
 
 function* sources(dir:string): Generator<string> {
@@ -18,14 +18,14 @@ function* sources(dir:string): Generator<string> {
 export function build(checkout:string, output:string) {
   const db = new DatabaseSync(output), index = new DatabaseSync(atlas,{readOnly:true});
   try {
-    const papers = index.prepare("SELECT id,key,path FROM paper ORDER BY id").all() as Paper[];
+    const papers = index.prepare("SELECT id,key,tex FROM paper ORDER BY id").all() as Paper[];
     db.exec("BEGIN");
     db.exec("CREATE VIRTUAL TABLE passage USING fts5(body,id UNINDEXED,file UNINDEXED,lo UNINDEXED)");
     const add = db.prepare("INSERT INTO passage VALUES(?,?,?,?)");
     let files=0, paragraphs=0;
     const included:string[]=[];
     for(const p of papers){
-      const dir=join(checkout,p.path,"build");
+      const dir=join(checkout,p.tex);
       if (!existsSync(dir)) continue;
       const before=files;
       for(const file of sources(dir)){
@@ -52,7 +52,7 @@ export function build(checkout:string, output:string) {
 export function search(file:string, query:string, limit=10) {
   const db = new DatabaseSync(file,{readOnly:true}), index = new DatabaseSync(atlas,{readOnly:true});
   try {
-    const paper = index.prepare("SELECT key,path,title FROM paper WHERE id=?");
+    const paper = index.prepare("SELECT key,tex,title FROM paper WHERE id=?");
     const nearest = index.prepare(`SELECT ref,kind FROM location WHERE paper=? AND file=?
        AND ? BETWEEN lo AND hi ORDER BY hi-lo,n DESC LIMIT 1`);
     const hits=db.prepare(`SELECT id,file,lo,highlight(passage,0,char(1),char(2)) AS marked,
@@ -63,7 +63,7 @@ export function search(file:string, query:string, limit=10) {
       const line=Number(hit.lo)+m.slice(0,m.indexOf("\x01")).split("\n").length-1;
       const p=paper.get(hit.id)!;
       const block=p.key ? nearest.get(p.key,hit.file,line) : null;
-      const url=`https://github.com/openai/math/blob/main/${p.path}/build/${hit.file}#L${line}`;
+      const url=`https://github.com/openai/math/blob/main/${p.tex}/${hit.file}#L${line}`;
       return {id:hit.id, title:p.title, ref:block?.ref??null, kind:block?.kind??null,
         file:hit.file,line,excerpt:hit.excerpt,url};
     });
