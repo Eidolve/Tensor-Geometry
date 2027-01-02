@@ -1,4 +1,4 @@
-"""Optimum errors for an unequal shared label under the prices in chapter 41."""
+"""Optimum errors for an unequal shared label under the spectral bounds in chapter 41."""
 import argparse
 import json
 from collections import Counter

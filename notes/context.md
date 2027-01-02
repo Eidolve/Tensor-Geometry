@@ -1,6 +1,6 @@
 # What passes from one theorem to the next?
 
-Five companion papers illustrate three different relationships between results. A density theorem supplies an input to a mean theorem. A Gaussian extremal inequality gives a sharp bound on shared-label prices by a calculation we can make here. Several hardness results compare closely related problems while proving their main claims independently.
+Five companion papers illustrate three different relationships between results. A density theorem supplies an input to a mean theorem. A Gaussian extremal inequality gives a sharp bound on shared-label values by a calculation we can make here. Several hardness results compare closely related problems while proving their main claims independently.
 
 | Paper | Quantity that must be preserved | Where another result enters |
 |---|---|---|
@@ -23,7 +23,7 @@ The proof passes to finitely many auxiliary families with bounded multiplicity. 
 1. The [large-order count](https://github.com/openai/math/blob/main/preprints/The-mean-analytic-rank-of-quadratic-twists-of-elliptic-curves-October-6-2026/build/sections/tail.tex#L16-L48) is $T_X(k)\ll_E X/k^2$ from a fixed lower threshold through $K=\lfloor(\log X)^{3/5}\rfloor$. The weighted sum testing vanishing has a main term bounded below by a positive multiple of an Euler product. Outside the exceptional set, the remaining terms cost a multiple of the same product bounded by a geometric sum with ratio $2^{-3k/8}$. The [noncancellation argument](https://github.com/openai/math/blob/main/preprints/The-mean-analytic-rank-of-quadratic-twists-of-elliptic-curves-October-6-2026/build/sections/tail.tex#L78-L111) excludes a higher order for the matching functional-equation sign. Testing at $k-1$ handles the other sign.
 2. [Jensen's formula](https://github.com/openai/math/blob/main/preprints/The-mean-analytic-rank-of-quadratic-twists-of-elliptic-curves-October-6-2026/build/sections/tail.tex#L115-L164) bounds each rank by $O_E(\log X)$. In the paper's shifted convention the central point is $1/2$. A disk about $2$ of radius $2$ contains that point. On the larger disk of radius $5/2$ the function is $O_E(X^3)$ and at the center its modulus is bounded below. The logarithm of the ratio controls the zero count with multiplicities.
 
-For a fixed large integer $R<K$, count each rank above $R$ in horizontal layers. Its first $R$ units contribute to $RT_X(R)$. Above $K$ charge the full individual bound to each survivor. Thus
+For a fixed large integer $R<K$, count each rank above $R$ in horizontal layers. Its first $R$ units contribute to $RT_X(R)$. Above $K$ apply the full individual bound to each survivor. Thus
 
 $$
 \sum_{A_d>R} A_d
@@ -35,7 +35,7 @@ The exponents expose the margin in the argument. With a count $X/k^p$ through $(
 
 [Summing the blocks](https://github.com/openai/math/blob/main/preprints/The-mean-analytic-rank-of-quadratic-twists-of-elliptic-curves-October-6-2026/build/sections/tail.tex#L166-L213) and taking $Y$ to infinity at fixed $R$ leaves at most $C_E/R$ after division by $Y$. Ranks from two to $R$ contribute $o_{E,R}(Y)$ by density. Let $R$ grow only now. The [squarefree count](https://github.com/openai/math/blob/main/preprints/The-mean-analytic-rank-of-quadratic-twists-of-elliptic-curves-October-6-2026/build/sections/tail.tex#L217-L246) is asymptotic to $2Y/\zeta(2)$, so only rank one contributes to the limiting mean of $1/2$. The [algebraic moment result](https://github.com/openai/math/blob/main/preprints/The-mean-analytic-rank-of-quadratic-twists-of-elliptic-curves-October-6-2026/build/sections/algebraic.tex#L1-L40) separately imports density-one equality of the two ranks and an exponential-moment estimate. An analytic first-moment argument alone would not justify that step.
 
-## A sharp bound on price from the Gaussian propeller
+## A sharp Gaussian bound on shared labels
 
 For a partition into measurable cells $A_i$ of a standard Gaussian space let $z_i=\mathbb E[g\,\mathbf1_{A_i}]$. A cell of tiny probability contributes its full probability factor to $z_i$. The [propeller theorem](https://github.com/openai/math/blob/main/preprints/The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026/build/main.tex#L81-L115) gives
 
@@ -45,23 +45,9 @@ $$
 
 To see the constant, integrate over a planar sector symmetric about its axis, with half-angle $\alpha$. The transverse integral vanishes. The radial integral is $\sqrt{\pi/2}$ and the axial angular integral is $2\sin\alpha$. Including the Gaussian density factor gives a first moment of length $\sin\alpha/\sqrt{2\pi}$. Three sectors with $\alpha=\pi/3$ attain the bound. Independent orthogonal coordinates contribute zero.
 
-### A consequence for arbitrary finite sites
+The [separate calculation for a finite configuration](../derivations/width-bound.md) combines this with the mean-width formula.
 
-Let $x_1,\ldots,x_k$ be sites in a Hilbert space, work in their finite-dimensional span and put $\bar x=k^{-1}\sum_i x_i$. Take the cell where site $i$ maximizes $\langle x_i,g\rangle$, breaking ties by index. Subtracting a common center leaves the winning index unchanged. By the [score duality calculation](https://github.com/openai/math/blob/main/preprints/The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026/build/sections/extremizers.tex#L28-L72) and the [normalization of width](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L25-L58),
-
-$$
-\begin{aligned}
-W(S)&=\sqrt{2\pi}\sum_i\langle x_i-\bar x,z_i\rangle\\
-&\le\frac32\left(\sum_i\|x_i-\bar x\|^2\right)^{1/2}
-=\frac32\left(\frac1k\sum_{i<j}\|x_i-x_j\|^2\right)^{1/2}.
-\end{aligned}
-$$
-
-The mean minimizes the quadratic expression over all common centers. Multiplying by $\log_2 q$ gives a dimension-independent price bound on a shared $q$-symbol label using only squared distances. It is sharp. For three sites on a unit equilateral triangle the centered sum is one and the width is $3/2$. Adding sites at the center changes neither side. A bound for a product of independent labels follows by applying the inequality on each support separately, then adding the prices. A separate center per support can give a strictly smaller bound than using a single global center.
-
-This is a derived connection. The Gaussian theorem optimizes over partitions. The [flat law](rigidity.md) fixes the price of a given configuration. Orthogonal symmetry of the Gaussian law permits projection to a smaller span in both problems. Translation of all the scores adds a common centered random variable, preserving expected maximum. The quadratic normalization of the list still changes under translation, explaining why centering improves the estimate.
-
-### What a projection buys inside the proof
+### How a projection enters the proof
 
 The three sectors establish sharpness once the upper bound is known. To rule out a larger value $C$, the manuscript takes an extremizer with the fewest active cells. Merging two cells changes the objective by twice their moment inner product. Thus every pair has negative inner product. The [reduction to at least five cells](https://github.com/openai/math/blob/main/preprints/The-Gaussian-Propeller-Bound-in-Every-Dimension-September-24-2026/build/main.tex#L186-L208) uses the lower-dimensional theorem imported by the manuscript.
 
@@ -99,7 +85,7 @@ The numerator counts zero and the unique nonzero outer products over the binary 
 
 **Uniform sparsest cut.** The [Unique Games citation](https://github.com/openai/math/blob/main/preprints/Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026/build/source/sections/00-introduction.tex#L85-L99) concerns selected demand pairs. The [main theorem](https://github.com/openai/math/blob/main/preprints/Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026/build/source/sections/00-introduction.tex#L3-L37) uses unit demands on every pair and a direct reduction for every fixed factor above one. A side of mass $z$ separates $N^2 z(1-z)$ pairs. An additive error harmless at $z=1/2$ can overwhelm a singleton.
 
-The [variance transfer](https://github.com/openai/math/blob/main/preprints/Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026/build/source/sections/07-finite-graph.tex#L252-L300) illustrates the repair. Replace auxiliary keys with retained ones. A replacement changes color with probability $L$. The new law is dominated by six times the original demand law, hence its independent pair law by a factor of 36. For original demand variance $\nu$, comparing disagreement probabilities gives $z(1-z)\le36\nu+L$. Tether edges cost $2\kappa L$ within total capacity $T$. A putative cheap cut satisfies
+The [variance transfer](https://github.com/openai/math/blob/main/preprints/Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026/build/source/sections/07-finite-graph.tex#L252-L300) illustrates the repair. Replace auxiliary keys with retained ones. A replacement changes color with probability $L$. The new law is dominated by six times the original demand law, hence its independent pair law by a factor of 36. For original demand variance $\nu$, comparing disagreement probabilities gives $z(1-z)\le36\nu+L$. Tether edges cost $2\kappa L$ within total capacity $T$. A putative cut below the bound satisfies
 
 $$
 T\le\kappa z(1-z)\le36\kappa\nu+T/2,
@@ -109,4 +95,4 @@ so $T\le72\kappa\nu$. This controls the relevant ratio down to arbitrarily small
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 24 · Earlier arithmetic bounds](precursor-bounds.md)  ·  [26 · Two pairings and a missing third →](pairings.md)
+[All chapters](../README.md#reading-order) · [← 24 · Earlier arithmetic bounds](precursor-bounds.md) · [27 · Arithmetic sections](synthetic.md) →

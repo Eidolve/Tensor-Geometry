@@ -1,6 +1,44 @@
 # Calculations in tensor geometry
 
-[Triangle geometry](#the-geometry-of-unequal-branch-counts) · [Two pairings](#exact-projection-for-two-pairings) · [Arithmetic approximation](#rank-under-a-local-precision-requirement)
+[Matrix multiplication](#matrix-multiplication-over-three-coefficient-systems) · [Rational approximation](#one-omitted-direction) · [Triangle geometry](#the-geometry-of-unequal-branch-counts) · [Two pairings](#exact-projection-for-two-pairings) · [Arithmetic approximation](#rank-under-a-local-precision-requirement)
+
+## Matrix multiplication over three coefficient systems
+
+Read the [three original coefficient arrays](../references/multiplication.md) in local checkouts of AlphaTensor and AlphaEvolve. Python with NumPy suffices. The program reads the notebook as data. It evaluates every coefficient by exact integer arithmetic, reducing modulo two or separating real and imaginary parts when required.
+
+```sh
+python3 compute/multiplication.py /path/to/alphatensor /path/to/alphaevolve
+```
+
+The 47-, 49- and 48-term arrays each give zero discrepancies over their indicated coefficient systems. Interpreting the binary array as integers changes 465 entries relative to the target. The calculation concerns the listed identities only.
+
+## One omitted direction
+
+The [derivation for a non-diagonal retained block](../derivations/retained-block.md) identifies a limiting constant. For the binary example, supply integral directions $(a,b),(a,b),(b,a)$ and a positive scale $m$. The following commands use only the Python standard library.
+
+```sh
+python3 compute/retained_block.py 2 1 1
+python3 compute/retained_block.py 97 56 100
+```
+
+The first gives denominator 785 and squared error $737612/616225$. The second approximates $a/b=\sqrt3$ and gives scaled excess $16.81223519$, near $3\sqrt[3]{176}=16.81223598\ldots$. Only the all-zero coordinate of either numerator is odd. These are constructed approximants. The finite errors need not be optimal, and the asymptotic limit need not be approached from above.
+
+For a different format use `construct(block, d, directions, m)` with a sparse integral numerator indexed from one, positive denominator $d$, and one integral vector per mode. Only the final scaled display uses floating point. Each original nonzero entry contributes to at most $2^s$ blocks, without constructing a dense tensor power.
+
+## Two omitted directions
+
+For the [binary example with a varying retained block](../derivations/two-directions.md#computing-one-feasible-sequence), compute the rational error before converting the scaled excess to floating point.
+
+```python
+from compute.retained_block import two_direction_example
+
+for step in (1, 5, 8, 11):
+    q, numerator, error = two_direction_example(step)
+    odd = [idx for idx, n in numerator.items() if n % 2]
+    print(q, odd, q ** (2 / 3) * float(error - 2))
+```
+
+At step 11, $q=170400029184001$. The only odd entries are at $(2,2,2)$ and $(3,3,3)$ in zero-based indexing. The scaled excess approaches the chosen tuple's objective of 36.
 
 ## The geometry of unequal branch counts
 
@@ -19,12 +57,12 @@ c++ -O3 -std=c++17 compute/example.cpp /tmp/geometry.o -lm -o /tmp/geometry
 | Computation | Output |
 |---|---:|
 | Width of a unit-edge regular dodecagon | 6 |
-| Price of a common 64-bit word on those sites | 384 |
+| Logarithmic spectral value of a common 64-bit word on those sites | 384 |
 | Squared overlap upper bound, equilateral placement | 1 |
 | Squared overlap upper bound, optimized placement | 0.09375 |
 | Rectangular exponent at contracted weight 0.6 | 2.01666666667 |
 
-The first calculation supplies the geometry in [the twelve-terminal example](../notes/two-error-example.md). The overlap calculation below is a separate deduction using the ordinary Frobenius norm.
+The first calculation supplies the geometry in [the twelve-terminal example](../derivations/two-error-example.md). The overlap calculation below is a separate deduction using the ordinary Frobenius norm.
 
 ## Optimizing the proof over placements
 
@@ -34,7 +72,7 @@ Each cut separates a single vertex from the other two. The target has rank $2^{3
 
 For side lengths $\ell_i$ put $W=\tfrac12\sum_i\ell_i>0$ and $r_i=\ell_i/W$. The three $r_i$ sum to two and lie in $[0,1]$. Conversely every such triple is a possibly degenerate triangle in the plane. Higher Hilbert dimensions add no further possibilities for three sites.
 
-The target costs $30W$. A branch distinguished at $i$ costs at most $6W+24\ell_i$. Apply the [unequal-budget bound](../notes/correlation.md) with $m=(512,1,1)$, obtaining
+The target has value $30W$. A branch distinguished at $i$ has value at most $6W+24\ell_i$. Apply the [bound for a sum of networks](../derivations/branch-sums.md) with $m=(512,1,1)$, obtaining
 
 $$
 \gamma^2\le\min\{1,U(r)\},\qquad
@@ -49,7 +87,7 @@ $$
 
 Here $\bar b=3$, so $r=(5/12,19/24,19/24)$. All three sides satisfy the strict triangle inequalities. Each contribution equals $1/32$. Consequently the best bound obtainable from **this expression** is $\gamma^2\le3/32$. In particular the relative squared error is at least $29/32$, even after optimizing a global scalar. This argument does not establish attainability of the bound by a network.
 
-The gap persists with growing dimensions. Multiply all bit counts by an integer $h\ge1$ and set $m=(2^{9h},1,1)$. The same triangle equalizes the terms, giving $\gamma^2\le3\cdot2^{-5h}$ even though the branch count grows exponentially. At the equilateral placement the unclipped expression grows as $2^h+2^{1-8h}$. Under the independent-input and orthonormal-feature hypotheses of [two-stream learning](../notes/learning.md), this also bounds normalized prediction error from below by $1-3\cdot2^{-5h}$ for the corresponding score array.
+The gap persists with growing dimensions. Multiply all bit counts by an integer $h\ge1$ and set $m=(2^{9h},1,1)$. The same triangle equalizes the terms, giving $\gamma^2\le3\cdot2^{-5h}$ even though the branch count grows exponentially. At the equilateral placement the unclipped expression grows as $2^h+2^{1-8h}$. Under the independent-input and orthonormal-feature hypotheses of [two-stream learning](../derivations/learning.md), this also bounds normalized prediction error from below by $1-3\cdot2^{-5h}$ for the corresponding score array.
 
 ## Using the C interface
 
@@ -59,7 +97,7 @@ The gap persists with growing dimensions. Multiply all bit counts by an integer 
 |---|---|
 | `tg_planar_width(points, n)` | Nonempty array of `tg_point {x, y}`. Monotone hull chains give half the perimeter. A segment returns its length and a singleton returns zero. Repeated sites are allowed. |
 | `tg_product_price(labels, n)` | Each `tg_label {sites, count, bits}` gives an independent shared symbol with $\mathrm{bits}=\log_2 q$. The sum of the widths times bits is zero for an empty product. |
-| `tg_log2_overlap_bound(width, target, budgets, n)` | Positive total width and nonnegative target and branch prices in the same placement. Returns the log base two of the clipped bound on **squared** overlap. At least one budget is required. The peak is subtracted before exponentiation. |
+| `tg_log2_overlap_bound(width, target, budgets, n)` | Positive total width and nonnegative target values and branch bounds in the same placement. Returns the log base two of the clipped bound on **squared** overlap. At least one budget is required. The peak is subtracted before exponentiation. |
 | `tg_rectangular_exponent(a,b,c)` | Arithmetic exponent for dimensions $\lceil N^c\rceil\times\lceil N^a\rceil$ and $\lceil N^a\rceil\times\lceil N^b\rceil$. Negative weights clamp to zero. After sorting $x\ge y\ge z\ge0$, the correction is active precisely when $(x+y)z>xy$. The implementation uses ratios to avoid forming cubic products. |
 
 All numeric inputs must be finite. Invalid arguments and failed allocations return NaN. The outputs are floating-point evaluations. Nearly collinear sites can be sensitive to rounding, and an unrepresentable result can overflow. Preserve logarithmic output for very small bounds. Use the exact argument above for the rational example.
@@ -107,7 +145,7 @@ printf '4 7 5\n2 2 2 2\n' | /tmp/tg-triangle
 
 ## Exact projection for two pairings
 
-The [four-terminal calculation](../notes/pairings.md) has a closed optimum over all four factors. Often two factors are fixed. The [C++ solver](pairings.cpp) takes any rational matrices $M,C$ and returns the best approximation after optimizing $N,D$. It uses the GMP C++ interface for exact rational arithmetic.
+The [four-terminal calculation](../derivations/pairings.md) has a closed optimum over all four factors. Often two factors are fixed. The [C++ solver](pairings.cpp) takes any rational matrices $M,C$ and returns the best approximation after optimizing $N,D$. It uses the GMP C++ interface for exact rational arithmetic.
 
 ```sh
 c++ -std=c++17 -O2 compute/pairings.cpp -lgmpxx -lgmp -o /tmp/tg-pairings
@@ -139,13 +177,13 @@ The captured energy jumps from 1 to 2. For $M=e_1e_1^\top$ and $C=(e_1+t e_2)e_1
 
 ## Sources
 
-The [Euclidean price theorem](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L25-L58) fixes the segment normalization. For a planar convex polygon the sum of absolute edge projections equals twice the projected width in each direction. Every unit edge has mean absolute projection $2/\pi$. Normalizing by that same factor for a unit segment yields half the perimeter.
+The [Euclidean width theorem](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L25-L58) fixes the segment normalization. For a planar convex polygon the sum of absolute edge projections equals twice the projected width in each direction. Every unit edge has mean absolute projection $2/\pi$. Normalizing by that same factor for a unit segment yields half the perimeter.
 
 The [direct-sum argument](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L289-L302) and the [correlation theorem](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2418) apply here to real or complex arrays in the target format. The [rectangular theorem](https://github.com/openai/math/blob/main/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean#L48-L62) concerns the cost of formal computation. [Its derivation](../notes/rectangles.md) explains the transition from an endpoint optimum to a positive tripod.
 
 ## Rank under a local precision requirement
 
-[Chapter 33](../notes/matrix-precision.md) derives the minimum rank of an approximant to a rational matrix tensor power with relative maximum error at most $p^{-b}$, as well as the limiting precision budget over all places. The [program](matrix_precision.py) uses Python 3.10+ and SymPy. Clear denominators jointly before entering a rational matrix. Scaling does not affect the answers.
+[Chapter 33](../derivations/matrix-precision.md) derives the minimum rank of an approximant to a rational matrix tensor power with relative maximum error at most $p^{-b}$, as well as the limiting precision budget over all places. The [program](matrix_precision.py) uses Python 3.10+ and SymPy. Clear denominators jointly before entering a rational matrix. Scaling does not affect the answers.
 
 ```sh
 python3 compute/matrix_precision.py '[[1,0,0],[0,5,0]]' --local 5 64 16
@@ -158,7 +196,7 @@ For repeated queries call `analyze(rows)` once, then `required_rank(result["smit
 
 ### Several sites with one shared index
 
-[Chapter 41](../notes/weighted-labels.md) changes the cost constraint from a matrix rank to the price of a tensor with any number of legs. For a shared index with unequal nonzero integer weights, run
+[Chapter 41](../derivations/weighted-labels.md) changes the cost constraint from a matrix rank to the spectral value of a tensor with any number of legs. For a shared index with unequal nonzero integer weights, run
 
 ```sh
 python3 compute/weighted_labels.py '[1,5]' --copies 64 --local 5 16

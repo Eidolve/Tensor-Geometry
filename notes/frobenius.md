@@ -84,4 +84,4 @@ Paper VII invokes the CM result separately to [identify pole orders with dimensi
 
 ---
 
-[All chapters](../README.md#reading-order) · [← 29 · Leading coefficient](leading-term.md) · [31 · Artin twists →](twists.md)
+[All chapters](../README.md#reading-order) · [← 29 · The leading coefficient](leading-term.md) · [31 · Artin twists](twists.md) →

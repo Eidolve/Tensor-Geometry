@@ -1,14 +1,14 @@
 # Six routes to a faster algorithm
 
-The central asymmetry in this group of papers is logical. An **extraction** starts with a cheap tensor and makes many independent computations inside it. A **spectral upper bound** constrains every character that could witness a large asymptotic rank. A **price contradiction** proves that if no finite algorithm saves even one call, a certain price would have to exist. The third route requires identifying a price law that the allowed algorithms cannot support.
+The central asymmetry in this group of papers is logical. An **extraction** starts with a tensor with a known small rank bound and makes many independent computations inside it. A **spectral upper bound** constrains every character that could witness a large asymptotic rank. A **proof by contradiction** assumes that no finite algorithm saves even one call. It derives a functional from this assumption, then evaluates one operator in two inconsistent ways.
 
 | Input to the argument | Quantity actually controlled | Where the conclusion lives |
 |---|---|---|
 | Labels shared between candidate products | Surviving product volume per auxiliary rank | Complex and characteristic-zero arithmetic |
 | Several stages of tensor extraction | Joint output capacity after exact recovery | Arithmetic over each fixed field |
 | Characters of polynomial multiplication tensors | Uniform bound on their diagonal growth | Complex matrix multiplication exponent |
-| Hypothetical absence of a finite saving | Incompatible prices of one orthogonal reflection | Nonuniform exact linear circuits on a sequence of lengths |
-| Networks with changing local coordinate frames | Number of recursively charged directions | Uniform exact Fourier transforms at every length |
+| Hypothetical absence of a finite saving | Incompatible evaluations of one orthogonal reflection | Nonuniform exact linear circuits on a sequence of lengths |
+| Networks with changing local coordinate frames | Number of directions counted recursively | Uniform exact Fourier transforms at every length |
 | Block exchanges and synchronized butterflies | Largest power in the sum of layout and arithmetic costs | Exact binary products on a fixed multitape machine |
 
 ## Let the device that separates products do work
@@ -97,11 +97,11 @@ Cubing each factor bounds it below by $1+1/(a-1)$, so $H_a^3\ge a$. Now $a^{4/3}
 
 For the exact rank exponent $\nu$, the [detecting-character lemma](https://github.com/openai/math/blob/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/build/paper.tex#L700-L770) supplies a character, possibly depending on $d$, with $\lambda(T_d)\ge\lceil d^\nu\rceil-1$. Consequently $d^\nu\le d^{9/4}+1$. Finally [fix a rank scheme with arbitrarily small exponent slack and recurse on blocks](https://github.com/openai/math/blob/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/build/paper.tex#L605-L690). This gives the complex arithmetic upper bound. The [matching obstruction](matrix.md) requires different machinery.
 
-## An impossible price gives a finite saving
+## Two evaluations of the same reflection
 
 [Finite tensor savings and exact Fourier circuits](https://github.com/openai/math/blob/main/preprints/Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026/build/sections/01-introduction.tex#L17-L69) considers nonuniform complex linear circuits. Additions, subtractions and constant multiplications each cost one gate. Constants depend on length. A finite saving means implementing $A^{\otimes b}$ on exactly $q^b$ coordinates with fewer than $bq^{b-1}$ calls to a width-$q$ invertible nonmonomial $A$, allowing free monomial maps within this auxiliary problem.
 
-If no such saving exists, [the induced price](https://github.com/openai/math/blob/main/preprints/Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026/build/sections/04-packing-prices.tex#L11-L45) satisfies
+If no such saving exists, [the induced functional](https://github.com/openai/math/blob/main/preprints/Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026/build/sections/04-packing-prices.tex#L11-L45) satisfies
 
 $$
 p(A\oplus B)=p(A)+p(B),\qquad
@@ -109,7 +109,7 @@ p(A\otimes B)=|B|p(A)+|A|p(B),\qquad
 p(AB)\le p(A)+p(B).
 $$
 
-Here $|A|$ denotes width. The normalized price $p(A)/|A|$ averages under direct sum. This differs from the logarithm of an additive spectral character.
+Here $|A|$ denotes width. The normalized value $p(A)/|A|$ averages under direct sum. This differs from the logarithm of an additive spectral character.
 
 [Signed single-bit moves](https://github.com/openai/math/blob/main/preprints/Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026/build/sections/08-reflection.tex#L97-L240) give a matrix $D_d$ with square zero. A bit cannot rise twice, and two orders of distinct rises cancel. Set
 
@@ -118,10 +118,10 @@ $$
 \qquad N=2^{d+1},\quad w=N^2 .
 $$
 
-Then $\Gamma^2=I$ and the triangular recursion gives $p(\Gamma)=dN/2$. The positive eigenspace of $M=\Gamma\otimes\Gamma$ is the kernel of $\Gamma\otimes I-I\otimes\Gamma$. A signed permutation on the left makes the difference symmetric, preserving its kernel. Price the orthogonal reflection $R$ in that space two ways.
+Then $\Gamma^2=I$ and the triangular recursion gives $p(\Gamma)=dN/2$. The positive eigenspace of $M=\Gamma\otimes\Gamma$ is the kernel of $\Gamma\otimes I-I\otimes\Gamma$. A signed permutation on the left makes the difference symmetric, preserving its kernel. Evaluate the orthogonal reflection $R$ in that space two ways.
 
-- [Sparse description](https://github.com/openai/math/blob/main/preprints/Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026/build/sections/08-reflection.tex#L342-L398). At most $(d/2+1)w$ supported off-diagonal pairs and two algebraic specializations give $p(R)\le(3d/4+7/2)w$. Diagonalizing to identify the rational matrix does not charge an orthogonal map at zero cost.
-- [Graph description](https://github.com/openai/math/blob/main/preprints/Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026/build/sections/08-reflection.tex#L400-L542). Pivoting and passing to sum and difference coordinates exposes two blocks $B,-B^{-\mathsf T}$. The price of $M$ can be recovered at a loss of at most $4w$, giving $dw\le p(R)+4w$.
+- [Sparse description](https://github.com/openai/math/blob/main/preprints/Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026/build/sections/08-reflection.tex#L342-L398). At most $(d/2+1)w$ supported off-diagonal pairs and two algebraic specializations give $p(R)\le(3d/4+7/2)w$. Diagonalizing to identify the rational matrix does not allow an arbitrary orthogonal map for free.
+- [Graph description](https://github.com/openai/math/blob/main/preprints/Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026/build/sections/08-reflection.tex#L400-L542). Pivoting and passing to sum and difference coordinates exposes two blocks $B,-B^{-\mathsf T}$. The value of $M$ can be recovered at a loss of at most $4w$, giving $dw\le p(R)+4w$.
 
 Together these imply $d\le30$, although $d$ was arbitrary. A finite saving must exist. [Exact-width transfer](https://github.com/openai/math/blob/main/preprints/Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026/build/sections/03-fourier-transfer.tex#L254-L380) applies it to products of distinct prime lengths and yields $\liminf L(n)/(n\log_2 n)=0$. A lower limit says nothing about an arbitrary prescribed length.
 
@@ -135,7 +135,7 @@ $$
 
 to a nondegenerate binary subspace $U$. Here $J_m$ is the normalized Walsh matrix and $P_U$ the orthogonal projection. Pointwise linear operations at a vertex commute with a common frame. On an edge between nested subspaces differing by an orthonormal summand, Hamming weights add modulo four because orthogonal binary vectors overlap in an even number of positions. A new basis vector $z$ costs one operation of the form $C_z=aI+bR_z$, where $R_z$ translates by $z$. The identity $C_z^2=R_z$ handles inverses. The Walsh matrices explain the identity without entering the recursive cost.
 
-The [finite frame network](https://github.com/openai/math/blob/main/preprints/An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026/build/sections/network.tex#L103-L174) and [exact batching](https://github.com/openai/math/blob/main/preprints/An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026/build/sections/network.tex#L466-L541) charge $S=mW_*-\Delta$ directions across $W_*$ positions, where $m=10^6$ and $\Delta>0$. Thus the per-coordinate recurrence is
+The [finite frame network](https://github.com/openai/math/blob/main/preprints/An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026/build/sections/network.tex#L103-L174) and [exact batching](https://github.com/openai/math/blob/main/preprints/An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026/build/sections/network.tex#L466-L541) count $S=mW_*-\Delta$ directions across $W_*$ positions, where $m=10^6$ and $\Delta>0$. Thus the per-coordinate recurrence is
 
 $$
 t(k)\le A+(m-\Delta/W_*)t(\lfloor k/m\rfloor),\quad
@@ -148,10 +148,10 @@ To reach all lengths, a [Newton factorization](https://github.com/openai/math/bl
 
 [Integer multiplication below n log n](https://github.com/openai/math/blob/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026/build/sections/00-introduction.tex#L1-L37) has a second bottleneck. An exact machine scanning $\Theta(n)$ bits per round still loses its arithmetic saving if it makes $\Theta(\log n)$ full scans. Two [finite networks](https://github.com/openai/math/blob/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026/build/sections/03-motifs.tex#L89-L146) on triples $S,T$ resolve the two costs separately. In the binary network the central contribution is $|S\cap T|\bmod2$ and side paths cancel intersection size one. In the complex network the central contribution is $(|S\cap T|-1)/2$ and side paths cancel sizes zero and two. Both leave the diagonal.
 
-[Rational projections](https://github.com/openai/math/blob/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026/build/sections/03-motifs.tex#L492-L526) price address changes by rank differences. Binary subspaces price complex phases. Both [recurrences](https://github.com/openai/math/blob/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026/build/sections/03-motifs.tex#L671-L700) have strict slack. [Resampling and chirps](https://github.com/openai/math/blob/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026/build/sections/00-introduction.tex#L145-L176) put an axis into the quotient by $y^r+1$ so monomial shifts become signed moves. Transform layers use exact Gaussian dyadics internally. Rounding is justified only after the coefficient error drops below one half.
+[Rational projections](https://github.com/openai/math/blob/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026/build/sections/03-motifs.tex#L492-L526) measure address changes by rank differences. Binary subspaces measure complex phases. Both [recurrences](https://github.com/openai/math/blob/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026/build/sections/03-motifs.tex#L671-L700) have strict slack. [Resampling and chirps](https://github.com/openai/math/blob/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026/build/sections/00-introduction.tex#L145-L176) put an axis into the quotient by $y^r+1$ so monomial shifts become signed moves. Transform layers use exact Gaussian dyadics internally. Rounding is justified only after the coefficient error drops below one half.
 
 The [end-to-end cost calculation](https://github.com/openai/math/blob/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026/build/sections/08-assembly.tex#L820-L876) is instructive. The butterfly margin in the logarithmic exponent is $2^{-129}$. Layout costs have smaller margin $\epsilon c(1-\tau)=2^{-75}2^{-56}2^{-50}=2^{-181}$. Absorbing remaining logarithms consumes half of this latter margin, giving $O(n(\log n)^{1-2^{-182}})$ on a fixed multitape machine. The limiting resource is block exchange. The [later transform and tape results](fourier.md) address this coupling at a different scale.
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 04 · Existence in every dimension](flat-existence.md)  ·  [06 · The matrix exponent →](matrix.md)
+[All chapters](../README.md#reading-order) · [← 04 · Existence in every dimension](flat-existence.md) · [06 · The matrix exponent](matrix.md) →

@@ -1,10 +1,10 @@
 # Five arithmetic applications of tensor geometry
 
-A distance times a logarithmic dimension prices a complete independent wire. In each of the following arguments that number alone misses a decisive distinction. The label may already be partially known, two readings may share a register, or an exceptional subspace may carry all the error. This chapter works out a proof step for each paper and identifies the larger theorems used to connect that step to its arithmetic conclusion. The chapter numbers in the links refer to the original manuscripts.
+A distance times a logarithmic dimension gives the value of a complete independent wire. In each of the following arguments that number alone misses a decisive distinction. The label may already be partially known, two readings may share a register, or an exceptional subspace may carry all the error. This chapter works out a proof step for each paper and identifies the larger theorems used to connect that step to its arithmetic conclusion. The chapter numbers in the links refer to the original manuscripts.
 
 | Question | Mathematical object to track | Decisive comparison |
 | --- | --- | --- |
-| Zeros of Dedekind zeta functions | Increment for a read relative to its zero-input cost | Expose a carry cheaply at a small scale, then extrapolate |
+| Zeros of Dedekind zeta functions | Increment for a read relative to its zero-input cost | Bound a carry at a small scale, then extrapolate |
 | Symmetric powers of an elliptic curve | Entropy along a ray of metric states | Cancel the quadratic terms in the displacement of a shear |
 | Finiteness of a locally trivial cohomology group | Pair laws of flags in a modular lattice | Compare endpoints without a joint probability space |
 | Rank and vanishing at the center | Laws subject to a prime-power recurrence | Recover a joint law from dense directions or cancel the missing correlation |
@@ -16,7 +16,7 @@ A distance times a logarithmic dimension prices a complete independent wire. In 
 
 ### Where the comparison could lose its gain
 
-Fix the regular data of the [excess construction](https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L2680-L2740), including a completely split rational prime $q$ with principal prime $(\alpha)$ above it. Write $H$ for the characteristic-zero geometric price and $J$ for its associated residue-field price over $\mathbb F_q$. The low signals $x_i$ are already available on polytopes $K_i$. Add copies of their residues at $V_i$ to obtain $T_{\mathrm{low}}$. Adding $n$ final copies gives $T^+$. In those final legs even congruent values are assigned distinct basis vectors if they differ in the ring of integers. Only tensor coefficients are read in the residue field.
+Fix the regular data of the [excess construction](https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L2680-L2740), including a completely split rational prime $q$ with principal prime $(\alpha)$ above it. Write $H$ for the characteristic-zero geometric functional and $J$ for its associated residue-field functional over $\mathbb F_q$. The low signals $x_i$ are already available on polytopes $K_i$. Add copies of their residues at $V_i$ to obtain $T_{\mathrm{low}}$. Adding $n$ final copies gives $T^+$. In those final legs even congruent values are assigned distinct basis vectors if they differ in the ring of integers. Only tensor coefficients are read in the residue field.
 
 With $W$ denoting width, set
 
@@ -86,7 +86,7 @@ $$
 H_x(Q)=\lim_{t\to\infty}\frac{d(x,r_Q(t))^2-t^2 n_Q}{2t}.
 $$
 
-At a split state $x=y\otimes z$ the squared distance is $\|y\|^2-2t\ell(y)+t^2n_Q+\|z\|^2$, giving $H_x(Q)=-\ell(y)$. It can be negative. The subscripted $H_x$ and the tensor price $H$ play different roles.
+At a split state $x=y\otimes z$ the squared distance is $\|y\|^2-2t\ell(y)+t^2n_Q+\|z\|^2$, giving $H_x(Q)=-\ell(y)$. It can be negative. The subscripted $H_x$ and the tensor functional $H$ play different roles.
 
 Let $a\in L$, $b\in M$, with $M$ abelian, and $G_f(a,b)=(a,b+f(a))$. For $Z=x\otimes y$ put
 
@@ -176,7 +176,7 @@ $$
 \max_i a_i\ge\sum_i a_i-\sum_{i<j}\sqrt{a_i a_j},
 $$
 
-because pairs involving one maximizer already pay for all remaining terms. Take expectations and divide by $e^{s^2/2}$. Each singleton contributes one. Each pair contributes $\exp(-s^2d(F_i,F_j)^2/8)$ by the variance of the average of unit displacements. The left side is at most $e^H$. Sending $s$ to infinity bounds the number of distinct endpoints by $e^H$. For $0<H<\log N$ the flag example has $N>e^H$ such endpoints. The extra assumption would exclude a sharp configuration.
+because pairs involving one maximizer already bound all remaining terms. Take expectations and divide by $e^{s^2/2}$. Each singleton contributes one. Each pair contributes $\exp(-s^2d(F_i,F_j)^2/8)$ by the variance of the average of unit displacements. The left side is at most $e^H$. Sending $s$ to infinity bounds the number of distinct endpoints by $e^H$. For $0<H<\log N$ the flag example has $N>e^H$ such endpoints. The extra assumption would exclude a sharp configuration.
 
 The example establishes sharpness only. The [general finite-scale theorem](https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L4709-L4754) and [translation comparisons](https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L49591-L49629) are separate inputs. In the [final arithmetic comparison](https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex#L50498-L50528), classes of unbounded order would yield $P=\log p\to\infty$. One model for the entire family of differences gives a nonzero difference $e$ with $|\delta_e|\le P^{-4}$. The lower estimate applies to every nonzero difference in that very model with the same local weights, giving $c_{X,F}/P\le\delta_e$. The fixed positive $c_{X,F}$ would have to be at most $P^{-3}$, which is impossible.
 
@@ -262,9 +262,9 @@ $$
 
 Pad to width $w$. Embed $A$ as whole copies in $k^r\otimes k^w$, keeping the row index local and sending the $w$-dimensional factor to interact with $B$. Project back to the original copies. The embedding and projection can vary by layer and introduce no error. Since $a\ge2^m$, eventually $a/(2J)\le r\le a/J$. Thus $\log_2w=o(m)$ and $1\le rw/a\le1+(S_0+1)/J=1+o(1)$.
 
-### Pricing the detour
+### Bounding the detour
 
-Use the [finite-set Euclidean spectral theorem](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/main.tex#L1272-L1292) once on all points in the comparison. Its binary wire value is distance. Comparing tensor powers of a wire of dimension $d$ with binary powers of sizes $\lfloor n\log_2d\rfloor$ and $\lceil n\log_2d\rceil$ gives price distance times $\log_2 d$. All logarithms below are binary.
+Use the [finite-set Euclidean spectral theorem](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/main.tex#L1272-L1292) once on all points in the comparison. Its binary wire value is distance. Comparing tensor powers of a wire of dimension $d$ with binary powers of sizes $\lfloor n\log_2d\rfloor$ and $\lceil n\log_2d\rceil$ gives a value equal to the distance times $\log_2 d$. All logarithms below are binary.
 
 Put $v=(1,0)$, $h=(0,\epsilon)$, $\epsilon^2=4/m+4/m^2$. Place the ends of $B$ at $0,v$ and of $A$ at $h,v+h$. Set
 
@@ -288,11 +288,11 @@ $$
 H(\mathcal R)\le C_0+\tfrac13\Delta_v(3h)\log a-\tfrac13\log(ab/R).
 $$
 
-The positive term is bounded because $\log a=O(m)$. The negative one tends to minus infinity. Hence the error price is eventually at most $C_0$, irrespective of $b$.
+The positive term is bounded because $\log a=O(m)$. The negative one tends to minus infinity. Hence the value of the error is eventually at most $C_0$, irrespective of $b$.
 
 ### Why closure does not remove the gap
 
-Two horizontal edges and one vertical edge give a tree of length $2+\epsilon$ along which a binary choice can be shared. Thus $Y=P+\mathcal R$ has price at most $C_0+2+\epsilon+o(1)$. To pass to limits the [sums and closure argument](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/main.tex#L1294-L1341) avoids assuming continuity of the price.
+Two horizontal edges and one vertical edge give a tree of length $2+\epsilon$ along which a binary choice can be shared. Thus $Y=P+\mathcal R$ has value at most $C_0+2+\epsilon+o(1)$. To pass to limits the [sums and closure argument](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/main.tex#L1294-L1341) avoids assuming continuity of the functional.
 
 At fixed $m$, if $X$ lies in the Zariski closure of the allowed $Y$, then $X^{\otimes n}$ belongs to the span of their $n$th powers. The power map is polynomial and the span is closed. In $D$ external coordinates, collecting monomials bounds this span's dimension by $\binom{n+D-1}{D-1}$ even in positive characteristic. Sum a basis of such powers with coefficients to obtain
 
@@ -310,4 +310,4 @@ The [rank tests and simultaneous approximation theorem](https://github.com/opena
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 17 · Heights and integral points](heights.md)  ·  [19 · Approximation by a sum of networks →](correlation.md)
+[All chapters](../README.md#reading-order) · [← 17 · Heights and integral points](heights.md) · [19 · Correlation with shared labels](correlation.md) →

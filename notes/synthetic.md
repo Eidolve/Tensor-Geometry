@@ -1,4 +1,4 @@
-# From a tensor price to arithmetic sections
+# From a tensor functional to arithmetic sections
 
 Take two maps of curves. A section evaluated at the two images normally gives two independent numbers. Where the graphs meet, the evaluations agree. In a local parameter $t$, the evaluation matrix on the constant and linear functions is
 
@@ -37,7 +37,7 @@ $$
 \dim\tau+\operatorname{Re}\!\left(e^{-ivt}\chi_\tau(g)\right).
 $$
 
-The constant pays for positivity. Time and group averaging leave its contribution only at frequency zero in the trivial representation, where $\zeta(1/2)\ne0$. Orthogonality selects the requested pair and its complex conjugate. Their orders agree, so the inequality determines their common sign. The paper expressly discusses prior proofs. Its important additional input for the next paper is interpolation **with a prescribed support**.
+The constant makes the expression nonnegative. Time and group averaging leave its contribution only at frequency zero in the trivial representation, where $\zeta(1/2)\ne0$. Orthogonality selects the requested pair and its complex conjugate. Their orders agree, so the inequality determines their common sign. The paper expressly discusses prior proofs. Its important additional input for the next paper is interpolation **with a prescribed support**.
 
 For a zero of order $m$, [Corollary 6.5](https://github.com/openai/math/blob/main/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/build/main.tex#L1874-L1903) matches the transform and its first $m-1$ derivatives. In the underlying scalar interpolation the jet at frequency zero may change by a constant common to all labels. Averaging against $\rho(g)^{-1}$ turns the discrepancy into a multiple of the projection onto the invariant subspace. It vanishes for each nontrivial irreducible. The trivial type has no zero there. The [construction](https://github.com/openai/math/blob/main/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/build/main.tex#L2279-L2312) iterates a positive approximation with contracting remainder, then sums the remainders in every derivative norm.
 
@@ -48,7 +48,7 @@ q\ge0,\qquad a+q\text{ is null},\qquad
 0\le q\le q+q',\quad q+q'\text{ is null}.
 $$
 
-Thus the condition to be imposed sits inside one the theory can already measure. There is a real price for the support constraint. [On a fixed bounded interval](https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L2372-L2396), disjointness and the lower bound for the packet transform force positive residual energy when $a\ne0$. Exact disjoint corrections extend arbitrarily far. Truncation gives approximation.
+Thus the condition to be imposed sits inside one the theory can already measure. The support constraint forces a quantitative lower bound. [On a fixed bounded interval](https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L2372-L2396), disjointness and the lower bound for the packet transform force positive residual energy when $a\ne0$. Exact disjoint corrections extend arbitrarily far. Truncation gives approximation.
 
 ## Where the old tensor geometry is used
 
@@ -91,4 +91,4 @@ The last term requires disjoint edges. It disappears on a star. This expansion a
 
 ---
 
-[All chapters](../README.md#reading-order) · [← 26 · Two pairings](pairings.md) · [28 · Localization and volume →](comparison.md)
+[All chapters](../README.md#reading-order) · [← 25 · What citations imply](context.md) · [28 · Localization and volume](comparison.md) →

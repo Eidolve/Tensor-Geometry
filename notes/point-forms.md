@@ -48,4 +48,4 @@ $$
 
 ---
 
-[All chapters](../README.md#reading-order) · [← 35 · A common Hecke eigenfunction](cuspidal.md) · [37 · Which extensions come from cycles? →](cycles.md)
+[All chapters](../README.md#reading-order) · [← 35 · A common Hecke eigenfunction](cuspidal.md) · [37 · Which extensions come from cycles?](cycles.md) →

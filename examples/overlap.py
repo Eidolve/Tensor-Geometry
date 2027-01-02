@@ -1,4 +1,4 @@
-"""Price bound for a sum of branches. All wire costs use base-two logarithms."""
+"""Squared overlap for a sum of branches, using base-two logarithms."""
 import argparse
 import math
 from fractions import Fraction

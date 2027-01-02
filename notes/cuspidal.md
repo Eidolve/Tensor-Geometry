@@ -37,4 +37,4 @@ The identity matrix and a nontrivial unipotent Jordan block in dimension two hav
 
 ---
 
-[All chapters](../README.md#reading-order) · [← 34 · From sections to zeros](returns.md) · [36 · Recovering a point from a zero →](point-forms.md)
+[All chapters](../README.md#reading-order) · [← 34 · From sections to zeros](returns.md) · [36 · Recovering a point from a zero](point-forms.md) →

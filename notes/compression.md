@@ -59,7 +59,7 @@ Adding gives $\dim V(\nabla G_D)\le k^2+k-T$. The [transfer and slice](https://g
 
 ### The change in 379.3
 
-[379.3](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/intro.tex#L22-L50) bounds the gate count in the closure of degree-$m$ components of unrestricted arithmetic circuit outputs. For the permanent outside characteristic two its lower bound is $\exp(c(\log m)^2/(\log\log m)^2)$ at sufficiently large orders for each fixed characteristic. [Its comparison with 108.1](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/intro.tex#L95-L110) goes in one direction. An affine determinant admits a polynomial-size division-free circuit, and taking a homogeneous component preserves convergence. A sufficiently strong circuit lower bound therefore forces large determinant order. A determinant lower bound alone leaves other circuit representations open. The [circuit proof](circuits.md) uses a common spectral price across many decompositions. The polar calculation above exploits a kernel lift specific to determinants.
+[379.3](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/intro.tex#L22-L50) bounds the gate count in the closure of degree-$m$ components of unrestricted arithmetic circuit outputs. For the permanent outside characteristic two its lower bound is $\exp(c(\log m)^2/(\log\log m)^2)$ at sufficiently large orders for each fixed characteristic. [Its comparison with 108.1](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/intro.tex#L95-L110) goes in one direction. An affine determinant admits a polynomial-size division-free circuit, and taking a homogeneous component preserves convergence. A sufficiently strong circuit lower bound therefore forces large determinant order. A determinant lower bound alone leaves other circuit representations open. The [circuit proof](circuits.md) uses a common logarithmic functional across many decompositions. The polar calculation above exploits a kernel lift specific to determinants.
 
 ## Packing the same wires for several decompositions
 
@@ -94,7 +94,7 @@ $$
 
 The demand ratio comes from distributing the quarter of wires with two thick endpoints over the remaining three quarters. The metric estimate uses points one third of the way from $C$ to $M,N$, whose separation is at most $d_{MN}/3$ by geodesic convexity. The midpoint inequality at the midpoint of $MN$ supplies the $d_{CD}^2$ term. Weighted Cauchy–Schwarz bounds the remaining demand.
 
-The decisive inequality is $31/16<2$. Choose a conversion factor $H'$ strictly between them. [After expanding the identity](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/compressor.tex#L372-L396), each list of terms can choose one common layout retaining the cheaper of the two total supply energies. The leading cost factor is at most $H'/2<1$, leaving room for rounding at scale. Here the saving comes from choosing a placement after expansion. Appendix D gets its small groups from the valuation of an interpolation node.
+The decisive inequality is $31/16<2$. Choose a conversion factor $H'$ strictly between them. [After expanding the identity](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/compressor.tex#L372-L396), each list of terms can choose one common layout retaining the smaller of the two total supply energies. The leading cost factor is at most $H'/2<1$, leaving room for rounding at scale. Here the saving comes from choosing a placement after expansion. Appendix D gets its small groups from the valuation of an interpolation node.
 
 ## Which time bound would contradict which hypothesis?
 
@@ -104,4 +104,4 @@ The decisive inequality is $31/16<2$. Choose a conversion factor $H'$ strictly b
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 22 · From an area law to a PEPS](peps.md)  ·  [24 · Earlier arithmetic bounds →](precursor-bounds.md)
+[All chapters](../README.md#reading-order) · [← 22 · From an area law to a PEPS](peps.md) · [24 · Earlier arithmetic bounds](precursor-bounds.md) →

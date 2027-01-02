@@ -110,7 +110,7 @@ function proof(a='arithmetic@196',b='monodromy@76'){
  const options=[...new Set(labels.values())].sort().map(x=>'<option value="'+esc(x)+'">'+esc(blockName(x))+'</option>').join('')
  box.innerHTML='<div class="tag">Proof paths · '+E.length+' documented uses</div><h1>Where does a theorem enter?</h1>'+
  '<p>Follow one ingredient through successive arguments. Each step identifies the passage where it enters and a condition needed there. A proof can have several other inputs.</p>'+
- '<div class="bar">'+pill('proof/euclidean@35/atc-i@thm:main','Prices → curve')+pill('proof/atc-i@level:kernel/atc-vii@thm:cusps','Sections → zeros')+pill('proof/euclidean@35/number-bsd@2','Geometry → BSD')+pill('proof/sac-ii@129/number-bsd@10','Residue proof')+pill('proof/milne@44/number-bsd@200','Milne → Sato–Tate')+pill('proof/arithmetic@196/monodromy@76','Codes → periods')+pill('proof/euclidean@42/sunflowers@20','Geometry → sunflowers')+pill('proof/area@4/peps@3','Area law → PEPS')+pill('proof/vojta@lem:det-charge/vojta@thm:lang','Local charge → finiteness')+'</div>'+
+ '<div class="bar">'+pill('proof/euclidean@35/atc-i@thm:main','Convexity → curve')+pill('proof/atc-i@level:kernel/atc-vii@thm:cusps','Sections → zeros')+pill('proof/euclidean@35/number-bsd@2','Geometry → BSD')+pill('proof/sac-ii@129/number-bsd@10','Residue proof')+pill('proof/milne@44/number-bsd@200','Milne → Sato–Tate')+pill('proof/arithmetic@196/monodromy@76','Codes → periods')+pill('proof/euclidean@42/sunflowers@20','Geometry → sunflowers')+pill('proof/area@4/peps@3','Area law → PEPS')+pill('proof/vojta@lem:det-charge/vojta@thm:lang','Local charge → finiteness')+'</div>'+
  '<form id="routeForm" class="routeForm"><datalist id="places">'+options+'</datalist>'+
  '<label>Input<input list="places" id="start" required autocomplete="off"></label>'+
  '<label>Conclusion<input list="places" id="end" required autocomplete="off"></label>'+
@@ -203,10 +203,27 @@ function mixture(){
 }
 
 function home(){
- box.innerHTML=`<div class="tag">Tensor geometry · Research guide</div>
- <h1>What does a shared bit cost?</h1>
- <p class="lead">Two resources can agree across every pair of sites and still require different amounts of computation. The decisive question is where one can add another site.</p>
- <div class="bar">`+pill('c/one-bit','Start reading →')+pill('p/euclidean','Euclidean source map')+pill('p/arithmetic','Arithmetic source map')+pill('c/prices','Arithmetic tensor curve')+`</div>
+ box.innerHTML='<div class="tag">Tensor geometry</div><h1>Which comparisons survive a change of geometry?</h1>'+
+ '<p class="lead">Three sites at the same pairwise distances can lie in a plane or in a tree. The value assigned to a common binary index can change. Start with the permitted extensions and the normalization of the functional.</p>'+
+ '<div class="bar">'+pill('c/one-bit','One common bit')+pill('c/spectrum','Asymptotic spectrum')+pill('c/prices','Arithmetic tensor curve')+'</div>'+
+ row('c/notation','Source guide · Definitions and normalizations','Spectral points, logarithms, local functionals and heights. Includes Chinese terminology.')+
+ row('c/spectrum-literature','Literature · From spectral points to subset values','Compare extension questions and connectedness at fixed order.')+
+ row('c/multiplication','Literature · Matrix multiplication','Compare identities over different fields with bounds on exponents and circuit size.')+
+ row('c/derivations','Repository derivations','Read the inputs and conclusions of the calculations developed here.')+
+ row('calculations','Interactive calculations','Vary a rectangular shape or optimize a bound for a sum of networks.')+
+ row('c/research','Open research questions','Three proposed directions, kept separate from the cited arguments.')+
+ '<h2>Follow an argument in the manuscripts</h2>'+
+ row('proof/atc-i@level:kernel/atc-vii@thm:cusps','How can a rectangle of sections constrain zeros?','Follow the rank calculation into the energy, trace and completed divisor.')+
+ row('c/leading-term','How can a rank formula be strengthened to a leading coefficient?','Follow the geometric isogeny proof or the calculation with the zeta residue.')+
+ row('c/twists','Four simple zeros or two double zeros?','Calculate the character at a generator and compare the three possible orders.')+
+ row('p/euclidean/20','Does every strict spectral comparison give a restriction?','Go to the comparison lemma, its proof and later uses.')+
+ row('p/arithmetic/79','Why can a congruence rule out an accurate approximation?','Trace the projection argument to the two-error estimate.')+
+ '<div class="bar">'+pill('p/euclidean','Euclidean source map')+pill('p/arithmetic','Arithmetic source map')+pill('c/formal','Formal statements')+'</div>'
+}
+function calculations(){
+ box.innerHTML=`<div class="tag">Repository derivations</div>
+ <h1>Varying the geometry</h1>
+ <p>Compute the two regimes of the <a href="#c/rectangles">rectangular formula</a> and compare a fixed network at different placements of the same three vertices.</p>
  <div class="experiment">
  <div><div class="tag">A change of shape</div><h3 style="margin-top:9px">When does the exponent rise?</h3>
  <p>Multiply an <i>N</i> × ⌈<i>N</i><sup>t</sup>⌉ matrix by its reverse shape. Change the inner dimension while the size of the output stays fixed.</p>
@@ -218,7 +235,7 @@ function home(){
  <path id="curve" fill="none" stroke="#00685e" stroke-width="3.5"/>
  <g font-size="12" fill="#3a5c61"><text x="10" y="39">2.25</text><text x="24" y="166">2</text><text x="39" y="184">0</text><text x="161" y="184">0.5</text><text x="295" y="184">1</text><text x="47" y="18">ω</text><text x="309" y="184">t</text></g>
  <circle id="dot" r="6" fill="#ad4a26" stroke="#fff" stroke-width="2"/></svg>
- <a href="#c/rectangles">Derive the transition from a tripod →</a></div></div>
+ <a href="#c/tripod-optimization">Derive the transition from a tripod →</a></div></div>
  <h2 id="shapePanel">One geometry for 514 branches</h2>
  <p>Each edge in the target carries 15 bits. A branch has 27 bits on one edge and three on each other edge. There are 512 branches favoring AB, one favoring BC and one favoring CA. Change the triangle used in the proof while keeping the network fixed.</p>
  <div class="experiment"><div>
@@ -231,15 +248,10 @@ function home(){
  <small>Group contributions before clipping at one</small>
  <div class="num" id="parts"></div><a href="#c/cuts">Derive the optimal shape →</a>
  </div></div>
- <h2>Follow a proof</h2>`+
+ <h2>Related calculations</h2>`+
  row('c/weighted-labels','Do unequal amplitudes reward off-diagonal approximations?','Combine a slice rescaling with the correlation theorem, then compare the optimum at a finite prime.')+
  row('c/matrix-precision','Can the same singular values hide different ranks modulo a prime power?','Vary the number of copies and the precision at 5. Both matrices have the same real Gram matrix.')+
- row('proof/atc-i@level:kernel/atc-vii@thm:cusps','How can a rectangle of sections constrain zeros?','Follow the rank calculation into the energy, trace and completed divisor.')+
- row('c/leading-term','How can a rank formula be strengthened to a leading coefficient?','Follow the geometric isogeny proof or the calculation with the zeta residue.')+
- row('c/twists','Four simple zeros or two double zeros?','Calculate the character at a generator and compare the three possible orders.')+
  row('c/pairings','How close does the best Euclidean estimate come to the true optimum?','Compare the exact energy and two upper bounds as the dimension grows.')+
- row('p/euclidean/20','Does every strict spectral comparison give a restriction?','Go to the comparison lemma, its proof and later uses.')+
- row('p/arithmetic/79','Why can a congruence rule out an accurate approximation?','Trace the projection argument to the two-error estimate.')+
  row('c/period-example','Which relations survive a change of coordinates?','Work through an elliptic period matrix and its exterior coordinate.')+
  row('c/learning','Can richer local feature maps remove an interaction bottleneck?','Project a predictor onto its input features while keeping every wire.')+
  '<p class="notice">The reader includes the chapters, the catalogue and source locations. External links open the original manuscripts or Lean files. Search covers the notes, titles, headings and labels. The paper bodies remain upstream.</p>'
@@ -292,7 +304,7 @@ function read(key,anchor){
  if(key==='cuts')toc+='<p><a href="#shape">Explore the 514-branch example →</a></p>'
  if(papers.length)toc+='<details><summary>Source maps · '+papers.length+'</summary>'+papers.map(p=>row('p/'+p.key,p.title,p.key)).join('')+'</details>'
  box.querySelector('article h1').insertAdjacentHTML('afterend',toc+'<div style="height:1em"></div>')
- const adjacent=(j,prev)=>C[j]?'<a href="#c/'+C[j].id+'">'+(prev?'← ':'')+esc(C[j].title)+(prev?'':' →')+'</a>':'<span></span>'
+ const adjacent=(j,prev)=>C[j]?.kind===c.kind?'<a href="#c/'+C[j].id+'">'+(prev?'← ':'')+esc(C[j].title)+(prev?'':' →')+'</a>':'<span></span>'
  box.insertAdjacentHTML('beforeend','<div class="pager">'+adjacent(i-1,true)+adjacent(i+1,false)+'</div>')
  if(anchor)el(anchor)?.scrollIntoView()
 }
@@ -325,7 +337,11 @@ function paper(key,num){
  const p=K[key];if(!p)return papers()
  document.title=p.title+' · Tensor Geometry'
  const rows=S[key].entries
- box.innerHTML='<div class="tag">OpenAI Math · '+p.id+' · '+esc(key)+'</div><h1>'+esc(p.title)+'</h1><div class="bar">'+pdf(p)+' '+orig(p)+'</div><div class="bar">'+p.chapters.map(id=>pill('c/'+id,chapter(id).title)).join('')+'</div>'
+ box.innerHTML='<div class="tag">OpenAI Math · '+p.id+' · '+esc(key)+'</div><h1>'+esc(p.title)+'</h1><div class="bar">'+pdf(p)+' '+orig(p)+'</div>'
+ for(const [kind,title] of [['notes','Source guide'],['references','Literature'],['derivations','Repository derivations']]){
+  const pages=p.chapters.map(chapter).filter(c=>c.kind===kind)
+  if(pages.length)box.insertAdjacentHTML('beforeend','<div class="bar"><b>'+title+'</b>'+pages.map(c=>pill('c/'+c.id,c.title)).join('')+'</div>')
+ }
  if(num&&rows[num-1]){
   const j=num-1,r=rows[j], label=key+'@'+num
   box.insertAdjacentHTML('beforeend','<div class="bar">'+pill('p/'+key,'All entries')+(j>0?pill('p/'+key+'/'+j,'← Previous'):'')+(num<rows.length?pill('p/'+key+'/'+(num+1),'Next →'):'')+'</div><div class="notice"><div class="tag">'+esc(label+' · '+r[0])+'</div><h2 style="margin:10px 0">'+esc(name(r))+'</h2>'+esc(r[5].join(' '))+'<p>'+link(tex(p,r[2],r[3],r[4]),r[2]+' · lines '+r[3]+'–'+r[4])+'</p><code>python3 atlas.py show '+esc(label)+'</code></div>')
@@ -353,8 +369,9 @@ function catalog(){
  el('q').oninput=refresh;refresh()
 }
 let prose
+const collections={notes:'Source guide',references:'Literature',derivations:'Repository derivations',research:'Open research questions',formal:'Formal statements'}
 function search(query=''){
- box.innerHTML='<div class="tag">Search within the guide</div><h1>Where is it used?</h1><p>Search chapters, source locations, proof steps and catalogue titles. All terms must occur in the same passage or record. Enter a locator such as <code>arithmetic@79</code> to find a block.</p><div class="bar">'+searchBox+'<select id="domain" aria-label="Collection"><option value="">Everything</option><option>Chapters</option><option>Sources</option><option>Proof steps</option><option>Catalogue</option></select></div><div id="results"></div>'
+ box.innerHTML='<div class="tag">Search within the guide</div><h1>Where is it used?</h1><p>Search the guide, proof steps and catalogue. Choose <i>Open research questions</i> to search proposals separately. All terms must occur in the same passage or record. Enter a locator such as <code>arithmetic@79</code> to find a block.</p><div class="bar">'+searchBox+'<select id="domain" aria-label="Collection"><option value="">Guide and sources</option>'+Object.entries(collections).map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')+'<option>Sources</option><option>Proof steps</option><option>Catalogue</option></select></div><div id="results"></div>'
  if(!prose)prose=C.flatMap(c=>{
   const doc=new DOMParser().parseFromString(c.html,'text/html')
   doc.querySelectorAll('annotation,svg').forEach(x=>x.remove())
@@ -372,9 +389,9 @@ function search(query=''){
   history.replaceState(null,'','#find/'+encodeURIComponent(t)+'/'+d)
   if(!t){el('results').innerHTML='<div class="bar">'+['tripod','admissible','two-error','monodromy','joint convexity','atc-i@theorem:2.2','arithmetic@79'].map(x=>pill('find/'+encodeURIComponent(x),x)).join('')+'</div>';return}
   const hits=[]
-  if(!d||d==='Chapters')for (const {c,title,anchor,s} of prose)if(match(s,t)){
+  for(const {c,title,anchor,s} of prose)if((d?d===c.kind:c.kind!=='research')&&match(s,t)){
     const pos=Math.max(0,s.toLowerCase().indexOf(t.toLowerCase().split(/\s+/)[0])-58)
-    hits.push(()=>row('c/'+c.id+anchor,c.n+' · '+title,(pos?'…':'')+s.slice(pos,pos+200)+(s.length>pos+200?'…':'')))
+    hits.push(()=>row('c/'+c.id+anchor,collections[c.kind]+' · '+c.n+' · '+title,(pos?'…':'')+s.slice(pos,pos+200)+(s.length>pos+200?'…':'')))
   }
   if(!d||d==='Sources')for (const [key,v] of Object.entries(S))v.entries.forEach((r,j)=>{
    if(match([key+'@'+(j+1),r[0],r[1],r[2],...r[5].map(tag=>key+'@'+tag)].join(' '),t))hits.push(()=>entry(key,j))
@@ -383,7 +400,7 @@ function search(query=''){
   if(!d||d==='Catalogue')for(const p of P)if(match(textPaper(p),t))hits.push(()=>p.key?row('p/'+p.key,p.title,p.id+' · source map'):'<div class="row">'+esc(p.id)+' · '+link(git+p.path+'/'+p.pdf,p.title)+'</div>')
   pages(hits,'results',f=>f(),30)
  }
- domain.value=location.hash.split('/')[2]||''
+ domain.value=decodeURIComponent(location.hash.split('/')[2]||'')
  q.oninput=domain.onchange=refresh;refresh();q.focus({preventScroll:true})
 }
 function route(){
@@ -401,7 +418,8 @@ function route(){
  else if(mode==='papers')papers()
  else if(mode==='find')search(k)
  else if(mode==='catalog')catalog()
- else if(mode==='shape'){home();el('optimal').click();el('shapePanel').scrollIntoView()}
+ else if(mode==='calculations')calculations()
+ else if(mode==='shape'){calculations();el('optimal').click();el('shapePanel').scrollIntoView()}
  else home()
  box.insertAdjacentHTML('beforeend','<footer>Independent guide · '+link(project,'Repository')+' · '+link('https://github.com/openai/math','OpenAI Math')+' · December 2026 collection</footer>')
 }

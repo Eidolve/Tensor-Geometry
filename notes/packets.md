@@ -28,4 +28,4 @@ Let $b(u)=\operatorname{diag}(|u|^{1/2},|u|^{-1/2})$. The two maps $(u,g)\mapsto
 
 ---
 
-[All chapters](../README.md#reading-order) · [← 37 · Which extensions come from cycles?](cycles.md) · [39 · What survives reduction? →](integral.md)
+[All chapters](../README.md#reading-order) · [← 37 · Which extensions come from cycles?](cycles.md) · [39 · What survives reduction?](integral.md) →

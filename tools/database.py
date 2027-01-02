@@ -13,7 +13,12 @@ CREATE TABLE paper(
     id TEXT PRIMARY KEY, family INTEGER, title TEXT, topic TEXT, path TEXT, tex TEXT,
     pdf TEXT, key TEXT UNIQUE, route TEXT, catalogue_line INTEGER
 );
-CREATE TABLE chapter(paper TEXT REFERENCES paper(key), name TEXT, PRIMARY KEY(paper,name));
+CREATE TABLE page(
+    name TEXT PRIMARY KEY, title TEXT, kind TEXT, path TEXT UNIQUE
+) WITHOUT ROWID;
+CREATE TABLE chapter(
+    paper TEXT REFERENCES paper(key), name TEXT REFERENCES page(name), PRIMARY KEY(paper,name)
+);
 CREATE TABLE source_file(
     id INTEGER PRIMARY KEY, paper TEXT REFERENCES paper(key), file TEXT, UNIQUE(paper,file)
 );
@@ -62,6 +67,16 @@ CREATE VIEW step AS
 """
 
 
+def reading_order():
+    """Keep chapter links stable when an essay moves between collections."""
+    with (ROOT / 'web/contents.tsv').open() as f:
+        for row in csv.DictReader(f, delimiter='\t'):
+            path = Path(row['path'])
+            row['kind'] = path.parent.name
+            row['name'] = row['kind'] if path.stem == 'README' else path.stem
+            yield row
+
+
 def read_graph():
     """Resolve human labels once. The reader and SQL use the same one-based locations."""
     cat = json.loads((DATA / 'catalog.json').read_text())
@@ -106,6 +121,8 @@ def populate(db):
     db.executemany('INSERT INTO paper VALUES (?,?,?,?,?,?,?,?,?,?)',
                    ((p['id'], p['family'], p['title'], p['topic'], p['path'], p['tex'], BASE+p['path']+'/'+p['pdf'],
                      p.get('key'), p.get('route'), p['line']) for p in cat))
+    db.executemany('INSERT INTO page VALUES (?,?,?,?)',
+                   ((r['name'], r['title'], r['kind'], r['path']) for r in reading_order()))
     db.executemany('INSERT INTO chapter VALUES (?,?)',
                    ((p['key'], ch) for p in cat for ch in p.get('chapters', [])))
     numbers, files = {}, {}

@@ -41,4 +41,4 @@ Here $P_J$ records the level, and a finite-order line accounts for the twist in 
 
 ---
 
-[All chapters](../README.md#reading-order) · [← 38 · Trace identities and transfer](packets.md) · [40 · Changing the tensor price →](comparison-curves.md)
+[All chapters](../README.md#reading-order) · [← 38 · Trace identities and transfer](packets.md) · [40 · Changing the prescribed functional](comparison-curves.md) →

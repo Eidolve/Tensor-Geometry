@@ -1,12 +1,12 @@
 key	family	paper	route	chapters
-euclidean	379	1	Euclidean geometry	spectrum rigidity flat-existence context compression pairings synthetic
+euclidean	379	1	Euclidean geometry	spectrum rigidity flat-existence context compression pairings synthetic notation tripod-optimization width-bound
 hierarchy	379	2	Circuits and sets	circuits
 permanent	379	3	Circuits and sets	circuits compression
 fourier	379	4	Computational cost	fourier
 tapes	379	5	Computational cost	fourier
-matrix	379	6	Computational cost	matrix rectangles
+matrix	379	6	Computational cost	matrix rectangles tripod-optimization
 sunflowers	379	7	Circuits and sets	circuits
-arithmetic	382	1	Arithmetic geometry	arithmetic modular-flats two-error-example correlation learning transfer formulas cuts pairings synthetic weighted-labels
+arithmetic	382	1	Arithmetic geometry	arithmetic modular-flats two-error-example correlation learning transfer formulas cuts pairings synthetic weighted-labels notation branch-sums
 adelic	382	2	Periods and filtrations	periods
 monodromy	382	3	Periods and filtrations	periods period-example
 schanuel	382	4	Periods and filtrations	periods
@@ -48,7 +48,7 @@ quaternion	16	3	Arithmetic precedents	precursor-bounds
 gauss	23	1	Arithmetic precedents	precursor-bounds
 games	102	1	Complexity precedents	compression
 mean-rank	6	2	Companion results	context precursor-bounds
-propeller	96	1	Companion results	context
+propeller	96	1	Companion results	context width-bound
 perfect	105	1	Companion results	context
 sparsest	117	1	Companion results	context
 independent	106	1	Companion results	context
@@ -62,7 +62,7 @@ number-bsd	387	7	Leading coefficients	leading-term frobenius twists
 twists	387	8	Artin twists	twists
 milne	1	1	Frobenius laws	frobenius
 cm-hodge	32	1	Frobenius laws	frobenius
-atc-i	389	1	Tensor curve · Foundations	prices matrix-precision returns cuspidal comparison-curves weighted-labels
+atc-i	389	1	Tensor curve · Foundations	prices matrix-precision returns cuspidal comparison-curves weighted-labels notation
 atc-ii	389	2	Tensor curve · Harmonics and local factors	returns point-forms
 atc-iii	389	3	Tensor curve · Harmonics and local factors	returns cuspidal
 atc-iv	389	4	Tensor curve · Harmonics and local factors	returns cuspidal point-forms
@@ -100,4 +100,5 @@ atc-xxvi	389	35	Tensor curve · Integral theory	integral
 atc-xxvi-a	389	36	Tensor curve · Integral theory	integral packets
 atc-xxvii	389	37	Tensor curve · Integral theory	integral
 atc-xxviii	389	38	Tensor curve · Integral theory	integral
-atc-xxix	389	39	Tensor curve · Choice of price	comparison-curves
+atc-xxix	389	39	Tensor curve · Dependence on the functional	comparison-curves
+depth-five	135	1	Circuit complexity	depth-five

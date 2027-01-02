@@ -1,6 +1,6 @@
 # Why there is no largest spectral flat
 
-The first two chapters establish a [calculus of prices](spectrum.md) and [rigidity once a flat exists](rigidity.md). There is a real gap between rigidity and existence. A tree is CAT(0) and has no Euclidean plane. The extra power here comes from what the metric measures. An inequality valid simultaneously for *all* spectral metrics can implement a local tensor identity. That identity in turn can change the cost of a computation that reasons about its own implementation.
+The first two chapters establish a [calculus of logarithmic functionals](spectrum.md) and [rigidity once a flat exists](rigidity.md). There is a real gap between rigidity and existence. A tree is CAT(0) and has no Euclidean plane. The extra power here comes from what the metric measures. An inequality valid simultaneously for *all* spectral metrics can implement a local tensor identity. That identity in turn can change the cost of a computation that reasons about its own implementation.
 
 The [existence proof](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L203-L249) runs by contradiction. The following two uses of the same missing dimension have to meet, with quantitative bounds intact.
 
@@ -10,11 +10,11 @@ flowchart TD
   B --> C["Sparse graphs control squared distances"]
   B --> D["Long wires detect all local directions"]
   C --> E["Exact compression with permutation gates"]
-  D --> F["Cheap approximate permutation gates"]
+  D --> F["Approximate permutation gates"]
   E --> G["Small network for repeated computations"]
   F --> G
   C --> H["Distribute the evaluator's trace"]
-  G --> I["Price of the difference is strictly low"]
+  G --> I["Strict bound on the difference"]
   G --> H
   H --> J["Program the difference to be identity"]
   I --> K["Contradiction on the same external wires"]
@@ -38,7 +38,7 @@ $$
 \le \gamma\,\mathbb E_{i\to j}d(x_i,x_j)^2.
 $$
 
-The same degree and $\gamma$ must work for arbitrarily large graphs and for every spectral metric over the field. This lets a bounded collection of neighbors replace a dense collection in a comparison of wire prices.
+The same degree and $\gamma$ must work for arbitrarily large graphs and for every spectral metric over the field. This lets a bounded collection of neighbors replace a dense collection in a comparison of wire values.
 
 ### A strict loss on a Grassmann graph
 
@@ -72,7 +72,7 @@ W_D(b)=\sum_\alpha\left(\bigotimes_v L_{v,\alpha}\right)W_S(c_\alpha),
 \sum_S c_{\alpha,e}^2/q_e\le H'\sum_D b_e^2/p_e+O(1).
 $$
 
-The inversion of the masses follows from weighted Cauchy–Schwarz. With demand energy $L=\sum b_e^2/p_e$, the demand price is at most $\sqrt{LH_0\sum q_ed_e^2}$. A real supply ellipsoid of energy $LH'$ has support function $\sqrt{LH'\sum q_ed_e^2}$. A finite rational net retains strict domination after normalization. The maximizing supply depends on the metric. Taking a direct sum of alternatives permits **one** comparison against all spectral points. On expansion, communicating a common choice along a supply spanning tree keeps the local maps synchronized. Grouping choices by their total widths and retaining each word once inside its group preserves coefficients even in positive characteristic. Slack pays for the extra communication.
+The inversion of the masses follows from weighted Cauchy–Schwarz. With demand energy $L=\sum b_e^2/p_e$, the weighted demand is at most $\sqrt{LH_0\sum q_ed_e^2}$. A real supply ellipsoid of energy $LH'$ has support function $\sqrt{LH'\sum q_ed_e^2}$. A finite rational net retains strict domination after normalization. The maximizing supply depends on the metric. Taking a direct sum of alternatives permits **one** comparison against all spectral points. On expansion, communicating a common choice along a supply spanning tree keeps the local maps synchronized. Grouping choices by their total widths and retaining each word once inside its group preserves coefficients even in positive characteristic. Slack accommodates the extra communication.
 
 The [six-site construction](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/compressor.tex#L146-L253) explains where the saving comes from. Put $U,V$ one third of the way from $C$ to $M,N$, respectively. We abbreviate distances by endpoint pairs. Define
 
@@ -81,13 +81,13 @@ E=\frac{AC^2+BC^2}{2}+\frac{AM^2+BN^2}{4}
  +\frac56(CM^2+CN^2)+DM^2+DN^2 .
 $$
 
-Squared-distance convexity at $U,V$ leaves $CM^2+CN^2+DM^2+DN^2$ after paying $\tfrac34(AU^2+BV^2)$. The midpoint of $MN$ bounds the remainder below by $CD^2+MN^2$. Since $AB\le AU+BV+MN/3$, Cauchy–Schwarz gives
+Squared-distance convexity at $U,V$ leaves $CM^2+CN^2+DM^2+DN^2$ after subtracting $\tfrac34(AU^2+BV^2)$. The midpoint of $MN$ bounds the remainder below by $CD^2+MN^2$. Since $AB\le AU+BV+MN/3$, Cauchy–Schwarz gives
 
 $$
 AB^2/3\le (25/27)\left[\tfrac34(AU^2+BV^2)+MN^2\right].
 $$
 
-Thus $E$ pays for both demands. The supply edges split into $\{AC,AM,CM,DN\}$ and $\{BC,BN,CN,DM\}$. Each group has total coefficient $31/12$. Dividing coefficients by $31/16$ gives each group the same mass $4/3$ as the demands. One layout makes the first group local, another makes the second local. For each expansion history a common layout leaves at most half the aggregate cost. Choose $31/16<H'<2$. Then $H'/2<1$ even after allowing strict comparison.
+Thus $E$ bounds the sum of both demands. The supply edges split into $\{AC,AM,CM,DN\}$ and $\{BC,BN,CN,DM\}$. Each group has total coefficient $31/12$. Dividing coefficients by $31/16$ gives each group the same mass $4/3$ as the demands. One layout makes the first group local, another makes the second local. For each expansion history a common layout leaves at most half the aggregate cost. Choose $31/16<H'<2$. Then $H'/2<1$ even after allowing strict comparison.
 
 [Slot packing](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/compressor-appendix.tex#L9-L106) and [degree restoration](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/compressor.tex#L405-L551) make the estimate repeatable. Sparse port graphs reconnect high-degree intermediate sites with bounded loss independent of their degree. A fixed block of shrinking steps absorbs this loss. With $P_i$ positions the block recurrence bounds $\mathcal L_{i+1}$ by $\mathcal L_i/4+O(P_i^2)$, and position counts shrink fast enough to sum the rounding errors. Under the lane and degree hypotheses of the [iteration theorem](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/compressor.tex#L314-L341), every history ends with
 
@@ -105,7 +105,7 @@ $$
 H(X-f\otimes I_X)\le h_X-D
 $$
 
-on every spectral placement of this ordered flat frame. The error may be nonzero. Its operational meaning is a strict saving compared with returning the borrowed pairs. Reopening $p$ fixed bits costs at most $2kp$ by summing their conditional tensors. [Substituting](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/catalysts.tex#L73-L93) $u$ new factors spends at most $2ku$ from the minimum gap by expanding the error subsets. Both estimates use a star of length $2k$ to pay for the choice.
+on every spectral placement of this ordered flat frame. The error may be nonzero. Its operational meaning is a strict saving compared with returning the borrowed pairs. Reopening $p$ fixed bits costs at most $2kp$ by summing their conditional tensors. [Substituting](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/catalysts.tex#L73-L93) $u$ new factors reduces the gap by at most $2ku$ by expanding the error subsets. Both estimates use a star of length $2k$ to encode the choice.
 
 ### Long wires as directional measurements
 
@@ -126,19 +126,19 @@ $$
 
 One can fix a large finite $r$ before sending $M$ to infinity. Ordinary convergence on bounded balls alone would give no estimate at moving endpoints.
 
-### Why it pays to install a probe
+### How a probe decreases the potential
 
-The [routing budget](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/protocol.tex#L1-L95) charges $\lambda_e y_e$ for installing $wy_e$ bits along length $\lambda_e$, plus $t_e^p$ for using slots at address scale $t_e$ with $p>1$. The total is at most $10n+2MN_c/w$ with $N_c$ borrowed bits. A slot at positive scale has at most $2^{t_e h+o(h)}$ possible partners. Charging the slot itself prevents spreading a tiny payload over arbitrarily many choices.
+The [routing bound](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/protocol.tex#L1-L95) includes $\lambda_e y_e$ for placing $wy_e$ bits along length $\lambda_e$, plus $t_e^p$ for using slots at address scale $t_e$ with $p>1$. The total is at most $10n+2MN_c/w$ with $N_c$ borrowed bits. A slot at positive scale has at most $2^{t_e h+o(h)}$ possible partners. Including the slot term prevents spreading a tiny payload over arbitrarily many choices.
 
-A commodity is an outstanding wire demand. For inventory $z$ in payload units, the [adaptive potential](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/protocol.tex#L156-L205) uses $\langle u,v\rangle=n^{-1}\sum u_i v_i$ and
+For the vector $z$ of remaining wire demands in payload units, the [adaptive potential](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/protocol.tex#L156-L205) uses $\langle u,v\rangle=n^{-1}\sum u_i v_i$ and
 
 $$
 F_s(z)=\max_{0\le x\le a}\{\langle z,x\rangle-sf(x)\}.
 $$
 
-The maximizer gives marginal prices. Strong convexity and the lower-face derivative condition ensure that a positive price comes with actual stock. If a proposed local price array cannot be realized, [strict comparison on the ball](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/probing-appendix.tex#L42-L119) replaces a batch of positive-priced demands and catalysts by a strictly cheaper sum. The first-order saving in a small batch dominates the quadratic change of the potential.
+The maximizer $x$ is a vector of dual variables. Strong convexity and the derivative condition at the lower face give $x_i>0\Rightarrow z_i>0$. If no functional realizes the proposed local values, [strict comparison on the ball](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/probing-appendix.tex#L42-L119) replaces a batch of demands with $x_i>0$ and their catalysts by a sum of strictly smaller total weight. The first-order saving in a small batch dominates the quadratic change of the potential.
 
-For consistent prices with excess cost, [measure signed movement](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/protocol.tex#L478-L563) using both signs of each axis. At a small scale $t=2^{-W}$ put $T=t^2$ and $v_i=(x_i-M)_+$. The score adds
+For consistent values with excess weight, [measure signed movement](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/protocol.tex#L478-L563) using both signs of each axis. At a small scale $t=2^{-W}$ put $T=t^2$ and $v_i=(x_i-M)_+$. The score adds
 
 $$
 \frac{W^{-4}}{nN}\sum_i(v_i/T)^2
@@ -146,20 +146,20 @@ $$
 
 to a small strongly convex quadratic, with $N=18(t^{-1}-1)+1$ path segments. Excess forces many readings with one sign satisfying $s(v_i/T)^2\ge1/(4k)$. A sampler [connects marked tiles into chains](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/protocol.tex#L564-L665) of length $\lceil32k/T\rceil$. A unit shortcut between endpoints forces at least one marked reading to halve. Otherwise the signed displacements telescope to more than the allowed length.
 
-For updated prices $x'$, the score divergence $\mathcal D_f(x',x)$ subtracts the tangent approximation at $x$. A halved reading contributes at least $W^{-4}/(32knN)$ to $(s/2)\mathcal D_f$. This exceeds the fee $t^p/n$ for large $W$, since $W^4Nt^p\to0$. The [inventory schedule](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/probing-appendix.tex#L121-L212) starts with half the stock at half the time parameter, so $F_{s/2}(z/2)=F_s(z)/2$. Injecting the remainder at rate $z/s$ makes the upper bound on marginal expenditure
+For updated dual variables $x'$, the score divergence $\mathcal D_f(x',x)$ subtracts the tangent approximation at $x$. A halved reading contributes at least $W^{-4}/(32knN)$ to $(s/2)\mathcal D_f$. This exceeds the term $t^p/n$ for large $W$, since $W^4Nt^p\to0$. The [schedule of demands](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/probing-appendix.tex#L121-L212) starts with half the demand at half the time parameter, so $F_{s/2}(z/2)=F_s(z)/2$. Injecting the remainder at rate $z/s$ makes the upper bound on the rate of increase
 
 $$
 \langle z/s,x'\rangle-f(x')\le F_s(z)/s-\mathcal D_f(x',x).
 $$
 
-The divergence therefore pays a real communication cost. The step requires coherent coordinates along a chain only. A global embedding of the routing instance would assume more than local flattening supplies.
+The divergence therefore dominates the additional communication term. The step requires coherent coordinates along a chain only. A global embedding of the routing instance would assume more than local flattening supplies.
 
 ## From wide records to logarithmic width
 
 The [width theorem](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/width.tex#L1-L34) obtains for every $r>0$ a trivalent approximation of $\operatorname{Tag}(h,h)$ with size $O(2^h h^{1+r})$ and gap $2^h2^{-C(\log_2(2h))^2}$. Three arguments make the width reduction close.
 
-1. [Pruning](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/width.tex#L211-L319) discards terms too cheap on the catalysts. At $w\ge h^{1+\kappa}$ their $\Omega(nw)$ saving covers $O_k(nh\,\mathrm{polylog}\,h)$ selector and tag expenses. In surviving terms the budget bounds the number of shorter tests. [Compaction](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/compaction.tex#L11-L57) installs capacity for active slots.
-2. [Sparse corrections](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/width.tex#L56-L129) amplify a batch of $s$ tests. Expanding exact tests as approximations plus errors and retaining terms with at most $\lfloor s/h\rfloor$ corrections makes the omitted terms contain many errors. After paying for the selectors the batch gap reaches $sD/(2h)$ under the lemma's size conditions.
+1. [Pruning](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/width.tex#L211-L319) discards terms below the required bound on the catalysts. At $w\ge h^{1+\kappa}$ their $\Omega(nw)$ saving covers $O_k(nh\,\mathrm{polylog}\,h)$ selector and tag expenses. In surviving terms the budget bounds the number of shorter tests. [Compaction](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/compaction.tex#L11-L57) installs capacity for active slots.
+2. [Sparse corrections](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/width.tex#L56-L129) amplify a batch of $s$ tests. Expanding exact tests as approximations plus errors and retaining terms with at most $\lfloor s/h\rfloor$ corrections makes the omitted terms contain many errors. After including the selectors the batch gap reaches $sD/(2h)$ under the lemma's size conditions.
 3. [Stable radix packing](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/width.tex#L130-L210) relates the best overhead exponent $r(a)$ at width $h^a$ to the desired $r_*=r(1)$ by
 
 $$
@@ -176,15 +176,15 @@ $$
 O\bigl(d(m/h^a+e\,\mathrm{polylog}\,h)\bigr)
 $$
 
-counting every bit incident to a tagged permutation call. [Stacking the copies, encoding the contraction records and matching wires](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/exact.tex#L98-L268) convert the variable expansion into fixed calls. Approximate those gates at overhead exponent $a/4$. Exposing every borrowed pair at the next round would charge the compiler's boundary term all over again.
+counting every bit incident to a tagged permutation call. [Stacking the copies, encoding the contraction records and matching wires](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/exact.tex#L98-L268) convert the variable expansion into fixed calls. Approximate those gates at overhead exponent $a/4$. Exposing every borrowed pair at the next round would add the compiler's boundary term all over again.
 
-The [lens estimate](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/descent.tex#L34-L148) chains returned wires through a grid of $g^k$ cells at spacing three. With $B$ pairs per direction per cell, only $g^{k-1}B$ per direction reach the exterior. Place external foci at $\pm Re_j$, $R\ge8g$. The longitudinal lengths telescope, and the transverse excess is $O_k(g^2/R)$ per rail by expanding the square root. For $E$ exterior pairs and up to $2^\ell$ choices the difference has price at most
+The [lens estimate](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/descent.tex#L34-L148) chains returned wires through a grid of $g^k$ cells at spacing three. With $B$ pairs per direction per cell, only $g^{k-1}B$ per direction reach the exterior. Place external foci at $\pm Re_j$, $R\ge8g$. The longitudinal lengths telescope, and the transverse excess is $O_k(g^2/R)$ per rail by expanding the square root. For $E$ exterior pairs and up to $2^\ell$ choices the difference has logarithmic value at most
 
 $$
 2RE-D+O_k(Eg^2/R)+2kR(\ell+g^k).
 $$
 
-Every error term saves at least one gap $D$. The final term pays for all selectors and error subsets. Enlarging $R$ helps transverse cost and hurts selector cost, so the argument needs a range of admissible radii. [Grid reuse and iteration](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/descent.tex#L149-L246) give the [amortized simulation theorem](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/descent.tex#L1-L32). With $V=2^w$, sufficiently few fixed input pins and any sufficiently large fixed $A$, a group of $q\le V^{o(1)}$ ticks of size $V$ has an approximation of size $\le qV/w^A$ and pointwise gap $V^{1-o(1)}$. Each tick keeps its own input.
+Every error term saves at least one gap $D$. The final term bounds all selectors and error subsets. Enlarging $R$ helps transverse cost and hurts selector cost, so the argument needs a range of admissible radii. [Grid reuse and iteration](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/descent.tex#L149-L246) give the [amortized simulation theorem](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/descent.tex#L1-L32). With $V=2^w$, sufficiently few fixed input pins and any sufficiently large fixed $A$, a group of $q\le V^{o(1)}$ ticks of size $V$ has an approximation of size $\le qV/w^A$ and pointwise gap $V^{1-o(1)}$. Each tick keeps its own input.
 
 ## A program that makes the error equal identity
 
@@ -204,4 +204,4 @@ Entrywise this yields $Z(a)=\widehat Z(a)+I$. The very same difference now costs
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 03 · Euclidean rigidity](rigidity.md)  ·  [05 · Six earlier algorithms →](precursors.md)
+[All chapters](../README.md#reading-order) · [← 03 · Euclidean rigidity](rigidity.md) · [05 · Six earlier algorithms](precursors.md) →

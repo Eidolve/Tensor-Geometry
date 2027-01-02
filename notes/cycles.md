@@ -24,4 +24,4 @@ All power traces omit these three blocks. Even after separately identifying the 
 
 ---
 
-[All chapters](../README.md#reading-order) · [← 36 · Recovering a point from a zero](point-forms.md) · [38 · Trace identities and transfer →](packets.md)
+[All chapters](../README.md#reading-order) · [← 36 · Recovering a point from a zero](point-forms.md) · [38 · Trace identities and transfer](packets.md) →

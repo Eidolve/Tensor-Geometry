@@ -8,7 +8,7 @@ Six OpenAI manuscripts isolate different ways to do this. The two December 11 ar
 |---|---|
 | Can different primes and scales use compatible measurements? | [Simultaneous adelic comparison and arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L123-L245) constructs a law on local functionals. |
 | What does the measurement cost on a marked line? | [Absolute spectral height inequalities on the projective line](https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex#L663-L859) subtracts contacts between frequencies on a common input. |
-| How can we use a different integral matrix at each place? | [The abc conjecture](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L3658-L3716) bounds the price lost to this choice independently of the number of alternatives. |
+| How can we use a different integral matrix at each place? | [The abc conjecture](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L3658-L3716) bounds the loss due to this choice independently of the number of alternatives. |
 | How can we bound one prescribed point? | [Vojta's conjecture and strong Bombieri–Lang](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L1345-L1409) simulates a difference of probes at many auxiliary primes. |
 | Which exponents prevent a uniform estimate for full numbers? | [Beal's conjecture and primes of order three](https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L113-L166) measures the same triple on two covers. |
 | How can a first derivative enter a truncated count? | [The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions](https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L1357-L1416) reads a value and the first coefficient of a local lift. |
@@ -19,14 +19,14 @@ The theorem statements and bounds below refer to these manuscripts. Logs are nat
 
 Let a tensor carry a point of the plane on each leg. At one point the legs can be grouped, so contracting two of them is an allowed local operation. At distinct points, separate maps to scalars have rank-one coefficient arrays and cannot perform that contraction in dimension greater than one.
 
-For an additive valuation $\mathrm{val}$ the [rules for a price $\Pi$](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L123-L189) give $\Pi(c)=-\mathrm{val}(c)$ on scalars, additivity on products and monotonicity under integral maps at each point. Direct sums on the full site set $S$ have price
+For an additive valuation $\mathrm{val}$ the [rules for a local functional $\Pi$](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L123-L189) give $\Pi(c)=-\mathrm{val}(c)$ on scalars, additivity on products and monotonicity under integral maps at each point. Direct sums on the full site set $S$ have value
 
 $$
 W\log\sum_i\exp(\Pi_i/W),\qquad
 W=\tfrac12\operatorname{perim}\operatorname{conv}S.
 $$
 
-At $W=0$ use the maximum. The direct sum keeps distinct blocks at every site. On two sites distance $d$ apart, two blocks of equal price add $d\log2$ to that price.
+At $W=0$ use the maximum. The direct sum keeps distinct blocks at every site. On two sites distance $d$ apart, two blocks of equal value add $d\log2$ to that value.
 
 The [simultaneous theorem](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L215-L245) fixes a homogeneous geometric functional $H_{\mathrm{geom}}$ for the trivial valuation on $\overline{\mathbb Q}$. For each prime $p$ there is a probability law on pairs $(v,P_1)$. On every number field $K$ the induced place above $p$ has probabilities $n_v=[K_v:\mathbb Q_p]/[K:\mathbb Q]$. On one draw use
 
@@ -69,7 +69,7 @@ c_j=\int_{-\pi/2}^{\pi/2}\cos^\alpha\theta\cos(j\theta)\,d\theta,\qquad
 (\alpha+j+2)c_{j+2}=(\alpha-j)c_j .
 $$
 
-Integrate the derivative of $\cos^{\alpha+1}\theta\sin((j+1)\theta)$ to get the recurrence. Both starting coefficients are positive. Nonintegral $\alpha$ prevents termination. Thus rotation invariance of the total forces a uniform angular measure after transformation. [Mellin uniqueness](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5823-L6028) recovers the individual capacities. For a common baseline the [profile calculus](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L6132-L6215) prices the increment of reading $g$ after $f$ as $\int(g-f)_+\,d\mu$. Summing the two orders gives $\int|g-f|\,d\mu$.
+Integrate the derivative of $\cos^{\alpha+1}\theta\sin((j+1)\theta)$ to get the recurrence. Both starting coefficients are positive. Nonintegral $\alpha$ prevents termination. Thus rotation invariance of the total forces a uniform angular measure after transformation. [Mellin uniqueness](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5823-L6028) recovers the individual capacities. For a common baseline the [profile calculus](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L6132-L6215) evaluates the increment of reading $g$ after $f$ as $\int(g-f)_+\,d\mu$. Summing the two orders gives $\int|g-f|\,d\mu$.
 
 ### A harmonic mean in multiplication
 
@@ -176,7 +176,7 @@ $$
 =\frac{\log B-R}{2}\ge\frac{H-R-\log2}{2}.
 $$
 
-Retaining $\log A$ in both terms makes the argument work even when $A$ is tiny. The strict margin buys room for the losses in the [integer matrix construction](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L1435-L1583).
+Retaining $\log A$ in both terms makes the argument work even when $A$ is tiny. The strict margin accommodates the losses in the [integer matrix construction](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L1435-L1583).
 
 For Witt vectors of length $s$, give slots weights $1,p,\ldots,p^{s-1}$. Put $P=p^{s-1}$, $D=TP$. Under the [simultaneous vanishing lemma's hypotheses](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L981-L1018), a bounded list of coordinate systems and points with distinct base ratios allows a bounded exceptional set of targets. At every remaining target one can choose a nonvanishing polynomial of degree at most $D$ with directional degree at least $(1/2-\epsilon)D$ in every monomial in each chosen system. On substituting $X=G^eZ'+\Delta$, every coefficient through weight $\rho D$ in $\Delta$, with $\rho=\epsilon/(400s)$, is divisible by $G_0$ to order at least
 
@@ -192,7 +192,7 @@ $$
 h_\ell=\prod_e g_{\ell e}^{\max(0,\lfloor T((e-1)/2-2\epsilon e)_+\rfloor-2J_0)} .
 $$
 
-The $2J_0$ deduction pays for the move to ordinary Taylor variables. Reading coefficients can still cost another $J_0$ orders.
+The $2J_0$ deduction accounts for the move to ordinary Taylor variables. Reading coefficients can still cost another $J_0$ orders.
 
 The [finite obstruction](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L769-L817) concerns sufficiently many inputs $z_i$ with separated heights $H_{i+1}\ge\Lambda H_i$. For large allowed $T$ they have integral full-column-rank probes $S_{i,\ell}$ supported on disjoint row blocks, with polynomial row count in $T$ for the fixed list, bounded aspect ratio, bounded archimedean size and a strict negative sum of placewise minimum log norms. For arbitrarily large suitable primes the same polynomial matrix $G$ must satisfy, through Witt weight $\rho TP$,
 
@@ -203,7 +203,7 @@ $$
 
 It may depend on the target $i_*$. At one label the disjoint blocks permit separate left inverses. Simultaneous vanishing at all the other labels removes that freedom. [Polarization](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L1863-L1925), [decoding](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L2312-L2379), [transport](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L2638-L2689) and [assembly](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L3090-L3155) are the intermediate steps that turn these polynomial conditions into a tensor comparison.
 
-### Why choosing the cheapest matrix separately at each place works
+### Why minimizing over matrices separately at each place works
 
 Take $X=E_v+Y_v$ at each place from a finite list, $X,E_v\ne0$. In the [placewise choice proposition](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L3592-L3716) the local norms $F_v$ satisfy
 
@@ -212,9 +212,9 @@ $$
 \max_{A=E,Y}\sum_v n_v\log^+F_v(A_v)\le10h,\qquad h>2\log2/\sigma .
 $$
 
-Set $\alpha=\sigma/[2(\sigma+20)]$. In $(E_v+Y_v)^{\otimes m}$ collect the terms with at most $\alpha m$ copies of $Y_v$. Their summed weighted log norm per copy is at most $-(1-\alpha)\sigma h+20\alpha h+\log2=-\sigma h/2+\log2<0$. Only archimedean places pay the factor $2^m$ for summing.
+Set $\alpha=\sigma/[2(\sigma+20)]$. In $(E_v+Y_v)^{\otimes m}$ collect the terms with at most $\alpha m$ copies of $Y_v$. Their summed weighted log norm per copy is at most $-(1-\alpha)\sigma h+20\alpha h+\log2=-\sigma h/2+\log2<0$. Only archimedean places contribute the factor $2^m$ for summing.
 
-Write $\mathcal H$ for the geometric log price, $w>0$ for width and $u=\exp((\max_v\mathcal H(Y_v)-\mathcal H(X))/w)$. The sum rule applied to $E_v=X-Y_v$ bounds the normalized exponential price of $E_v$ by $1+u$. For the remaining terms $Z_v$,
+Write $\mathcal H$ for the geometric logarithmic functional, $w>0$ for width and $u=\exp((\max_v\mathcal H(Y_v)-\mathcal H(X))/w)$. The sum rule applied to $E_v=X-Y_v$ bounds the normalized exponential value of $E_v$ by $1+u$. For the remaining terms $Z_v$,
 
 $$
 e^{(\mathcal H(Z_v)-m\mathcal H(X))/w}
@@ -238,7 +238,7 @@ $$
 X_m=\sum_{k=1}^m e_k^{(M)}\otimes U^{\otimes(k-1)}\otimes C\otimes U^{\otimes(m-k)} .
 $$
 
-Replace $C$ at each place by its cheapest alternative. The difference $Y_v$ is a projection of $(U')^{\otimes m}$ at $M$ selecting words with exactly one new difference. Hence $\mathcal H(Y_v)\le mH_0+1$. The proposition bounds $\mathcal H(X_m)$ by $mH_0+L_c$ uniformly in $m$. Summing $m$ separate price bounds would consume the very $\log m$ gain the argument needs.
+Replace $C$ at each place by an alternative minimizing the functional. The difference $Y_v$ is a projection of $(U')^{\otimes m}$ at $M$ selecting words with exactly one new difference. Hence $\mathcal H(Y_v)\le mH_0+1$. The proposition bounds $\mathcal H(X_m)$ by $mH_0+L_c$ uniformly in $m$. Summing $m$ separate bounds would consume the very $\log m$ gain the argument needs.
 
 Now [compare a fixed finite list in residue characteristic](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L3727-L3748). Share a test position $j$ at $A,T$ for $s_A\log m$ with $s_A=|AT|$. The ideal operation removes old differences for $j\ne k$ and gives an identity when $j=k$. The same label is present at $A,M,T$. Copy it to $L$ and take a direct sum on all four sites for a gain $w\log m$, with $w$ the half-perimeter. The [geometric excess](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L4159-L4212) per log label is
 
@@ -255,7 +255,7 @@ U^{\otimes(m-1)}\otimes(\operatorname{Act}(C)-C_{\mathrm{id}}),\qquad
 X_{m-1}\otimes\operatorname{Act}(U).
 $$
 
-There are $2m$ groups. With $m=\lceil\exp(100nB)\rceil$, the [decoding deficit](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L4540-L4553) of $c_0nB$ absorbs $e\log m$ up to rounding since $100e\le c_0$. The ideal gains at least $0.9e\log m-5enB\ge85enB$. Cancel the common price $(m-1)H_0+P_{\mathrm{id}}+s_A\log m$, divide by $n\ge1$ and take the residue prime to infinity. The result is
+There are $2m$ groups. With $m=\lceil\exp(100nB)\rceil$, the [decoding deficit](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L4540-L4553) of $c_0nB$ absorbs $e\log m$ up to rounding since $100e\le c_0$. The ideal gains at least $0.9e\log m-5enB\ge85enB$. Cancel the common contribution $(m-1)H_0+P_{\mathrm{id}}+s_A\log m$, divide by $n\ge1$ and take the residue prime to infinity. The result is
 
 $$
 85eB\le L_c+|MT|+s_A\log C_{\mathrm{dim}}+(2w+e)\log2 .
@@ -274,7 +274,7 @@ z_i\equiv z_*\pmod{\ell^s},\qquad
 D_*\equiv\sum_{i\in I_\ell}D_i\pmod{\ell^{b_{\mathrm{sim}}}} .
 $$
 
-The primes used for Witt polynomials play a separate role. The polynomial must recover the identity at the target and kill the auxiliary differences. Each simulation prime permits recovery of the augmented stack to high precision from the small blocks. The aggregate precision forces the small price increment previously obtained by averaging over actual triples. The [integer specialization](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L8176-L8228) lifts factors one by one while maintaining coprimality, then corrects the relations by Bézout identities.
+The primes used for Witt polynomials play a separate role. The polynomial must recover the identity at the target and kill the auxiliary differences. Each simulation prime permits recovery of the augmented stack to high precision from the small blocks. The aggregate precision forces the small increment in the value previously obtained by averaging over actual triples. The [integer specialization](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L8176-L8228) lifts factors one by one while maintaining coprimality, then corrects the relations by Bézout identities.
 
 With $\operatorname{tow}_0(x)=x$ and $\operatorname{tow}_{i+1}(x)=2^{\operatorname{tow}_i(x)}$, the [explicit conclusion](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L7898-L7908) is
 
@@ -302,7 +302,7 @@ h_{K_X+D}(x)\le \log|\operatorname{Disc}F|/[F:\mathbb Q]
 +N_S^{(1)}(D,x)+\epsilon h_A(x)+C.
 $$
 
-The reason for truncation appears in [short logarithmic tangent vectors](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L5316-L5340). At a good prime $p$ each basis vector satisfies $pv_i\in T_w^0$ and $pv_i\equiv c_{i,p}\theta_w\bmod pT_w^0$ for all $w\mid p$. All possible polar parts lie along one direction. In a wedge product two polar parts disappear. At full rank the cotangent determinant gives $K_X+D$. More precisely the [local length bound](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L5952-L6046) charges $q_w=e_w$ on contact and otherwise at most the different exponent $a_w$. Since $a_w\ge e_w-1$,
+The reason for truncation appears in [short logarithmic tangent vectors](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L5316-L5340). At a good prime $p$ each basis vector satisfies $pv_i\in T_w^0$ and $pv_i\equiv c_{i,p}\theta_w\bmod pT_w^0$ for all $w\mid p$. All possible polar parts lie along one direction. In a wedge product two polar parts disappear. At full rank the cotangent determinant gives $K_X+D$. More precisely the [local length bound](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L5952-L6046) gives $q_w=e_w$ on contact and otherwise at most the different exponent $a_w$. Since $a_w\ge e_w-1$,
 
 $$
 q_w\le a_w+\mathbf1_{\{x\bmod w\in D\}} .
@@ -427,4 +427,4 @@ The next choice is global. A negative leading margin at order three forces a dif
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 16 · An elliptic period matrix](period-example.md)  ·  [18 · Zeros, ranks and cycles →](arithmetic-applications.md)
+[All chapters](../README.md#reading-order) · [← 15 · Periods and monodromy](periods.md) · [18 · Zeros, ranks and cycles](arithmetic-applications.md) →

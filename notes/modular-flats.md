@@ -15,7 +15,7 @@ $$
 
 [Geometric extension](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1235-L1303) gives complete geodesic CAT(0) extensions and a modular spectral line. Assume a $k$-flat exists but a $(k+1)$-flat does not. There must be a **uniform** positive gap between realizable distance arrays and the distances among the vertices of a Euclidean unit $(k+1)$-cube. Otherwise a metric limit realizes its corners, filling produces a cube, and rescaling and passing to a further limit gives the missing flat.
 
-On the frame $\{\pm e_1,\ldots,\pm e_k\}$ let $I$ be the product of $E$ binary identity wires, each joining opposite endpoints on a coordinate axis. Its ordinary price is $2E$. [The coordinate lower bound](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2500-L2524) applies to any dyadic $C$ with denominator dividing $2^B$, $\log_2(B+1)=o(E)$ and entrywise discrepancy
+On the frame $\{\pm e_1,\ldots,\pm e_k\}$ let $I$ be the product of $E$ binary identity wires, each joining opposite endpoints on a coordinate axis. Its ordinary value is $2E$. [The coordinate lower bound](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2500-L2524) applies to any dyadic $C$ with denominator dividing $2^B$, $\log_2(B+1)=o(E)$ and entrywise discrepancy
 
 $$
 I-C\in 2^{4E}\mathbb Z+[-2^{-4E},2^{-4E}].
@@ -27,7 +27,7 @@ $$
 \mathcal P_k(C)\ge2E-O_k(1+\log_2(1+B/E)).
 $$
 
-Indeed, the origin lies on every wire, so the common upper bound on excess price from the star through the origin is zero. Of $2^{2E}$ entries only $2^E$ are nonzero, so the relative Frobenius error is at most $2^{-7E/2}$. This makes $\theta=(1+o(1))/(1+B/(4E))$. In the entropy divided by $\theta$, the $\theta$ term is $\log_2(1/\theta)$, the small-error term tends to zero, and the divisibility term stays bounded by $(1-\beta)/(\theta\ln 2)$. The precision loss depends only logarithmically on $1+B/E$.
+Indeed, the origin lies on every wire, so the common upper bound on excess logarithmic value from the star through the origin is zero. Of $2^{2E}$ entries only $2^E$ are nonzero, so the relative Frobenius error is at most $2^{-7E/2}$. This makes $\theta=(1+o(1))/(1+B/(4E))$. In the entropy divided by $\theta$, the $\theta$ term is $\log_2(1/\theta)$, the small-error term tends to zero, and the divisibility term stays bounded by $(1-\beta)/(\theta\ln 2)$. The precision loss depends only logarithmically on $1+B/E$.
 
 ## Turning one distance inequality into a finite replacement
 
@@ -81,13 +81,13 @@ $$
 
 The manuscript uses its ordinary Euclidean predecessor's construction after checking the metric hypothesis. Index points by $b$-subspaces of $\mathbb F_2^{2b}$ and average squared distances at intersection codimension $i$, obtaining $B_i$. Quadrilateral comparison gives $B_i\le iB_1$. For sufficiently large fixed $b$, equality with $B_1=1$ and $B_b=b$ forces the excluded cube. Compactness of normalized finite arrays enforces a uniform gap. Sparsification and amplification turn it into the fixed port estimate. The finite field labels the indexing geometry. The metric comparison still takes place in modular spectral spaces.
 
-Perform enough six-point substitutions to absorb a fixed restoration cost. After $r$ blocks the [width estimate](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L3308-L3379) is $Y'\le2^{-r}Y+A_r(nm+\sqrt{n\sum f^2})$. Narrower wires by themselves have yet to give a cheaper computation. Every rearrangement of the data must also be performed.
+Perform enough six-point substitutions to absorb a fixed restoration cost. After $r$ blocks the [width estimate](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L3308-L3379) is $Y'\le2^{-r}Y+A_r(nm+\sqrt{n\sum f^2})$. Narrower wires by themselves have yet to give a reduction in the operation count. Every rearrangement of the data must also be performed.
 
-## The price of an address
+## Bounding the contribution of an address
 
-A [trivalent program](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2615-L2673) contracts local tables of arity at most three with entries $0,\pm1$. Multiple auxiliary encodings of the same witness change a coefficient. Canonical padding and deterministic tie-breaking maintain unique extensions. [Tagged permutations](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L3933-L3987) check both the permutation of addresses and the data at those addresses. Packing short records into long words makes it possible to pay for the rearrangement.
+A [trivalent program](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2615-L2673) contracts local tables of arity at most three with entries $0,\pm1$. Multiple auxiliary encodings of the same witness change a coefficient. Canonical padding and deterministic tie-breaking maintain unique extensions. [Tagged permutations](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L3933-L3987) check both the permutation of addresses and the data at those addresses. Packing short records into long words bounds the contribution of the rearrangement.
 
-For remaining demand $z$, proposed distances $x$, box bounds $a$ and paid normalized length $S_0$ net of borrowed wires, the [routing potential](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L4497-L4518) is
+For remaining demand $z$, proposed distances $x$, box bounds $a$ and normalized length already used $S_0$ net of borrowed wires, the [routing potential](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L4497-L4518) is
 
 $$
 S_0+F_s(z),\qquad
@@ -109,19 +109,19 @@ $$
 \le F_s(z)/s-2(P+\xi)/s.
 $$
 
-Integration costs at most $F_s(z)/2-P-\xi$. Paying for the probes leaves $\xi$ for discretization and rounding. This is where distance separation yields a strict computational saving.
+Integration costs at most $F_s(z)/2-P-\xi$. Including the probe terms leaves $\xi$ for discretization and rounding. This is where distance separation yields a strict computational saving.
 
 ## Returning every auxiliary wire to the same frame
 
-The [descent lemma](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L4778-L4816) reduces a stage of size $Y$ to at most $(Yh^{-a}+e)h^{4\kappa}$, with $0<\kappa<a/10$ and $e$ the total open-bit count. Starting at $eh^A$, a fixed number of rounds reduces the initial power of $h$ below any prescribed small exponent with a sufficiently small $\kappa$. Each step leaves low-price tensors as well as two numerical errors. Inserting the borrowed identities along original rails permits all price comparisons on the same external frame. The [slanted end segments](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L4968-L5008) cost quadratically in their relative transverse displacement because
+The [descent lemma](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L4778-L4816) reduces a stage of size $Y$ to at most $(Yh^{-a}+e)h^{4\kappa}$, with $0<\kappa<a/10$ and $e$ the total open-bit count. Starting at $eh^A$, a fixed number of rounds reduces the initial power of $h$ below any prescribed small exponent with a sufficiently small $\kappa$. Each step leaves tensors of small logarithmic value as well as two numerical errors. Inserting the borrowed identities along original rails permits all comparisons of values on the same external frame. The [slanted end segments](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L4968-L5008) cost quadratically in their relative transverse displacement because
 
 $$
 \sqrt{a^2+b^2}-a=\frac{b^2}{\sqrt{a^2+b^2}+a}.
 $$
 
-For normalized scale parameter $L_0$, the end charge is $O_k(E/L_0^2)$ against a saving of order $E/L_0$. Fix $L_0$ large. The numerical errors are estimated on the difference between consecutive stages and added by telescoping, so older errors never need to pass through the new replacement maps.
+For normalized scale parameter $L_0$, the final term is $O_k(E/L_0^2)$ against a saving of order $E/L_0$. Fix $L_0$ large. The numerical errors are estimated on the difference between consecutive stages and added by telescoping, so older errors never need to pass through the new replacement maps.
 
-The [controller](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5102-L5218) compares $Z(u)$, the original contraction at program string $u$, with $\widehat Z(u)$, its accelerated contraction. The difference is a low-price tensor $C$ plus numerical errors. The sum over descriptions still leaves $\mathcal P_k(C)\le2E-d_*E/2$. A [second compression](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5275-L5404) implements $F(u)$ approximating $\widehat Z(u)$ with only numerical errors. It identifies two copies of long free strings internally, so the outer description is small enough to fit back in the original program.
+The [controller](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5102-L5218) compares $Z(u)$, the original contraction at program string $u$, with $\widehat Z(u)$, its accelerated contraction. The difference is a tensor $C$ of small logarithmic value plus numerical errors. The sum over descriptions still leaves $\mathcal P_k(C)\le2E-d_*E/2$. A [second compression](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5275-L5404) implements $F(u)$ approximating $\widehat Z(u)$ with only numerical errors. It identifies two copies of long free strings internally, so the outer description is small enough to fit back in the original program.
 
 Both comparisons hold for every program string. Choose a program copying its own description into a read-only input row. One branch produces $I$. The others implement $F(u)$ with one encoding for each valid choice. The exact relation $Z(u)=I+F(u)$ requires no recursive execution. Thus
 
@@ -140,4 +140,4 @@ The absence of the next dimension has been excluded. Starting with the line give
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 10 · Two kinds of error](arithmetic.md)  ·  [12 · A twelve-terminal example →](two-error-example.md)
+[All chapters](../README.md#reading-order) · [← 10 · Two kinds of error](arithmetic.md) · [13 · Code and basis formulas](formulas.md) →

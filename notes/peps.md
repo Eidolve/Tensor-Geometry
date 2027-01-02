@@ -63,7 +63,7 @@ $$
 
 Here $E_f$ denotes summed errors only. The [cancellation lemma](https://github.com/openai/math/blob/main/preprints/A-two-dimensional-area-law-from-a-global-spectral-gap-September-24-2026/build/sections/10-geometry.tex#L26-L67) needs no details of the filter used to prove the hypotheses.
 
-The geometry supplies a residual of size $O(|\partial A|)$ and scales $n_i$ with $\sum_i n_i^{-100}=O(|\partial A|)$. A [collar estimate](https://github.com/openai/math/blob/main/preprints/A-two-dimensional-area-law-from-a-global-spectral-gap-September-24-2026/build/sections/08-scanner.tex#L808-L826) gives sublinear information and bounds the local volume and cut sizes. [Amplification](https://github.com/openai/math/blob/main/preprints/A-two-dimensional-area-law-from-a-global-spectral-gap-September-24-2026/build/sections/09-amplification.tex#L261-L296) pays a further sublinear enlargement to make information outside the enlargement at most $C_M n^{-M}$. The order and clearance place the exterior and **all** preceding same-family tiles outside the enlarged region simultaneously. Taking $M=100$ gives the [last summation](https://github.com/openai/math/blob/main/preprints/A-two-dimensional-area-law-from-a-global-spectral-gap-September-24-2026/build/sections/10-geometry.tex#L789-L857).
+The geometry supplies a residual of size $O(|\partial A|)$ and scales $n_i$ with $\sum_i n_i^{-100}=O(|\partial A|)$. A [collar estimate](https://github.com/openai/math/blob/main/preprints/A-two-dimensional-area-law-from-a-global-spectral-gap-September-24-2026/build/sections/08-scanner.tex#L808-L826) gives sublinear information and bounds the local volume and cut sizes. [Amplification](https://github.com/openai/math/blob/main/preprints/A-two-dimensional-area-law-from-a-global-spectral-gap-September-24-2026/build/sections/09-amplification.tex#L261-L296) requires a further sublinear enlargement to make information outside the enlargement at most $C_M n^{-M}$. The order and clearance place the exterior and **all** preceding same-family tiles outside the enlarged region simultaneously. Taking $M=100$ gives the [last summation](https://github.com/openai/math/blob/main/preprints/A-two-dimensional-area-law-from-a-global-spectral-gap-September-24-2026/build/sections/10-geometry.tex#L789-L857).
 
 ## How the global gap is used a second time
 
@@ -88,7 +88,7 @@ $$
 
 The expectation imposes $a=b$ and $c=d$. For each sample the two endpoint factors separate. After centering, the covariance in the four indices is diagonal and the variance is $\sqrt{\lambda_a\lambda_b\mu_c\mu_d}/k$. See the [pairing calculation](https://github.com/openai/math/blob/main/preprints/Polynomial-PEPS-approximation-of-gapped-square-grid-ground-states-September-24-2026/build/sections/04-compression.tex#L278-L337).
 
-Summing these variances naively would reintroduce the large private dimensions. The paper instead expands around a subset of $s$ corrected positions. It pays the cost of expanding operations incident on the affected parties. The rest acts contractively. In the [decisive norm estimate](https://github.com/openai/math/blob/main/preprints/Polynomial-PEPS-approximation-of-gapped-square-grid-ground-states-September-24-2026/build/sections/04-compression.tex#L505-L539), the block operator $O$ is contractive and the endpoint densities have trace one. Hence
+Summing these variances naively would reintroduce the large private dimensions. The paper instead expands around a subset of $s$ corrected positions. It bounds the contribution of expanding operations incident on the affected parties. The rest acts contractively. In the [decisive norm estimate](https://github.com/openai/math/blob/main/preprints/Polynomial-PEPS-approximation-of-gapped-square-grid-ground-states-September-24-2026/build/sections/04-compression.tex#L505-L539), the block operator $O$ is contractive and the endpoint densities have trace one. Hence
 
 $$
 \|\widetilde R^{1/4} O R^{1/4}\|_2
@@ -117,8 +117,8 @@ Finally, an anchor at scale $2^j$ lies on a row whose coordinate has two-adic va
 
 ## A useful comparison for representation learning
 
-Across a cut, a PEPS has Schmidt rank at most $\prod_{e\in\partial A}D_e$. The reverse construction needs compatible encodings, a total error budget and low congestion. The area-law proof supplies one cancellation and the PEPS proof supplies the other ingredients. In [the cut calculation](cuts.md), one network and a sum of networks behave differently for another reason. The placement must be shared across all summands before taking their sum. In either direction, the first question for an application is which local choices must coexist in a single representation.
+Across a cut, a PEPS has Schmidt rank at most $\prod_{e\in\partial A}D_e$. The reverse construction needs compatible encodings, a total error budget and low congestion. The area-law proof supplies one cancellation and the PEPS proof supplies the other ingredients. In [the cut calculation](../derivations/cuts.md), one network and a sum of networks behave differently for another reason. The placement must be shared across all summands before taking their sum. In either direction, the first question for an application is which local choices must coexist in a single representation.
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 21 · Cuts and mixtures](cuts.md)  ·  [23 · Packing and circuit bounds →](compression.md)
+[All chapters](../README.md#reading-order) · [← 19 · Correlation with shared labels](correlation.md) · [23 · Packing and circuit bounds](compression.md) →

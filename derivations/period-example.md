@@ -1,5 +1,7 @@
 # Which relation survives when four periods become five coordinates?
 
+**Repository derivation** · [Overview](README.md)
+
 Take an elliptic curve $E$ over a number field with **no geometric complex multiplication**. Write $V=H^1(E)$, with an integral Betti basis $e_1,e_2$ and an algebraic de Rham basis $f_1,f_2$. The period matrix in the [conventions of the monodromy manuscript](https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex#L139-L163) goes from de Rham to Betti coordinates.
 
 $$
@@ -107,8 +109,8 @@ $$
 \boxed{(T-AD+BC)}.
 $$
 
-This conclusion uses the full monodromy group. For a smaller group the orbit may fail to fill matrix space, and the density step would require a different calculation. The [general chapter](periods.md) follows the two parts separately through other applications, first transporting a row relation and then identifying how much of the target space its orbit covers.
+This conclusion uses the full monodromy group. For a smaller group the orbit may fail to fill matrix space, and the density step would require a different calculation. The [general chapter](../notes/periods.md) follows the two parts separately through other applications, first transporting a row relation and then identifying how much of the target space its orbit covers.
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 15 · Periods and monodromy](periods.md)  ·  [17 · Heights and integral points →](heights.md)
+[All chapters](../README.md#reading-order) · [← 12 · A twelve-terminal example](two-error-example.md) · [D3 · Sums of networks](branch-sums.md) →

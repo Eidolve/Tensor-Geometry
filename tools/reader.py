@@ -5,12 +5,12 @@ import json
 import re
 import subprocess
 import textwrap
-from database import read_graph
+from database import read_graph, reading_order
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GIT = "https://github.com/Eidolve/Tensor-Geometry/blob/main/"
-LINK = re.compile(r'\[([0-9]{2}) · ([^\]]+)\]\((notes/[\w-]+\.md)\)')
+PAGES = {item["path"]: item for item in reading_order()}
 NODE = r'(\w+)(?:\["([^"]+)"\])?'
 EDGE = re.compile(NODE + r' -->\s*(?:\|"([^"]+)"\| )?' + NODE)
 
@@ -33,9 +33,8 @@ def diagram(source):
 
 
 def render(item):
-    num, title, path, section = item
-    p = ROOT / path
-    key = p.stem if path.startswith('notes/') else 'formal'
+    p = ROOT / item['path']
+    key = item['name']
     text = p.read_text().split('\n---\n\n[All chapters]')[0]
     graphs = []
 
@@ -56,26 +55,21 @@ def render(item):
             return f'href="#c/{key}/{href[1:]}"'
         path, sep, anchor = href.partition('#')
         dest = (p.parent / path).resolve().relative_to(ROOT)
-        if dest.parent.name == 'notes' and dest.suffix == '.md':
+        if page := PAGES.get(dest.as_posix()):
             suffix = '/' + anchor if sep else ''
-            return f'href="#c/{dest.stem}{suffix}"'
-        if dest.as_posix() == 'formal/README.md':
-            return f'href="#c/formal{"/" + anchor if sep else ""}"'
+            return f'href="#c/{page["name"]}{suffix}"'
+        if dest.as_posix() == 'README.md':
+            return 'href="#home"'
         return f'href="{GIT}{dest.as_posix()}{sep}{anchor}" target="_blank" rel="noopener"'
     body = re.sub(r'href="([^"]+)"', links, body)
     body = re.sub(r'<math display="inline".*?</math>', lambda m: '<span class="math inline">'+m[0]+'</span>', body, flags=re.S)
     body = body.replace('<table','<div class="grid"><table').replace('</table>','</table></div>')
-    return dict(id=key, n=num, title=title, section=section, html=body)
+    return dict(id=key, n=item['id'], title=item['title'], section=item['section'],
+                kind=item['kind'], html=body)
 
 
 def build(output):
-    items = []
-    for line in (ROOT/'README.md').read_text().splitlines():
-        if line.startswith('### '):
-            section = line[4:]
-        if m := LINK.search(line):
-            items.append((*m.groups(), section))
-    items.append(('L', 'Lean declarations', 'formal/README.md', 'Reference'))
+    items = list(PAGES.values())
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         chapters = list(pool.map(render, items))
     catalogue, sources, _, edges = read_graph()
@@ -83,7 +77,7 @@ def build(output):
     template = (ROOT/'web/template.html').read_text()
     data = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     output.write_text(template.replace('/*LIBRARY*/', data))
-    print(f'{output} · {len(items)-1} chapters · {len(sources)} source maps · {len(catalogue)} catalogue entries')
+    print(f'{output} · {len(items)} pages · {len(sources)} source maps · {len(catalogue)} catalogue entries')
 
 
 if __name__ == '__main__':

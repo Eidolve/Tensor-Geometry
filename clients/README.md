@@ -1,6 +1,6 @@
 # Query a proof or compute a bound
 
-The [SQLite edition](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/data/research.sqlite) and the [offline reader](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/web/Tensor-Geometry-Reader.html) both contain the paper maps and the documented proof steps. Each works on its own. Run the commands below from the repository root.
+The [SQLite edition](../data/research.sqlite) and the [offline reader](../web/Tensor-Geometry-Reader.html) both contain the paper maps and the documented proof steps. Each works on its own. Run the commands below from the repository root.
 
 | Question | Entry point | Result |
 |---|---|---|
@@ -8,11 +8,11 @@ The [SQLite edition](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/m
 | Which paragraph contains this phrase? | [Local text index](passages.mts) | Ranked TeX paragraphs, source links and the enclosing block where known |
 | What is the original statement? | [Python](../atlas.py) | One TeX environment and the local references in both directions |
 | How much rank is needed modulo a prime power? | [Python and SymPy](../compute/matrix_precision.py) | Exact finite-power ranks and limiting local precision rates |
-| What does a given planar placement cost? | [C11](../compute/geometry.h) and [C++17](../compute/example.cpp) | Normalized width, price and overlap in bits |
+| What does a given planar placement cost? | [C11](../compute/geometry.h) and [C++17](../compute/example.cpp) | Normalized width, logarithmic value and overlap bound |
 | How well can two competing pairings reproduce a third? | [C++17 with GMP](../compute/pairings.cpp) | Exact least-squares optimum for fixed rational first factors |
 | What is the strongest placement for three terminals? | [Rust](../compute/triangle.rs) | A minimizing triangle, upper bound and numerical optimality gap |
 
-## Which papers explicitly cite the prescribed-price theorem?
+## Which papers explicitly cite the theorem for a prescribed functional?
 
 A named reference can identify a theorem even if the author uses it only as background. A proof step supplies a separate description of how an input enters.
 
@@ -99,6 +99,8 @@ node clients/passages.mts search /tmp/passages.sqlite '"modular approximation of
 node clients/passages.mts search /tmp/passages.sqlite 'NEAR("mean width" "price", 30)'
 ```
 
+For the December 31 collection the full build here indexed 821 manuscripts, 8,185 TeX files and 430,866 paragraphs. This is a text search across the catalogue. The detailed maps cover 103 manuscripts. Original TeX labels and author terms such as `price` are useful search keys even when the [guide](../notes/notation.md) uses a mathematical description.
+
 The first search locates `arithmetic@70` at line 2030 of `main.tex`. Search uses SQLite FTS5 over blank-line-delimited paragraphs, including source commands and comments. Whitespace and punctuation separate terms. The line points to the first highlighted token in each matching paragraph. The innermost indexed block at that line supplies `ref`. A null reference leaves the file and line usable. For a literal phrase including TeX punctuation use `atlas.py text`.
 
 ```sh
@@ -108,8 +110,8 @@ python3 atlas.py text --all --root /path/to/math 'shared labels'
 
 ## Reproduce the network calculation
 
-Follow the [native build commands](../compute/README.md). The C interface borrows arrays from the caller. The Rust program accepts arbitrary groups of triangle budgets on standard input. It computes a log sum and a tangent-plane lower estimate without materializing the individual networks. The [derivation](../notes/cuts.md) explains why the same placement has to work for every branch.
+Follow the [native build commands](../compute/README.md). The C interface borrows arrays from the caller. The Rust program accepts arbitrary groups of triangle budgets on standard input. It computes a log sum and a tangent-plane lower estimate without materializing the individual networks. The [derivation](../derivations/cuts.md) explains why the same placement has to work for every branch.
 
 ## Rebuild from the source tables
 
-The prebuilt database needs no Python installation. To rebuild it, run `python3 tools/database.py` from the repository root. The [schema and builder](../tools/database.py) use only the standard library. When changing the selection of papers, first [rebuild the source maps](../data/README.md#read-original-blocks-locally) from the matching checkout. The [reader builder](../tools/reader.py) consumes the same tables directly.
+The prebuilt database needs no Python installation. To rebuild it, run `python3 tools/database.py` from the repository root. The [schema and builder](../tools/database.py) use only the standard library. When changing the selection of papers, first [rebuild the source maps](../data/README.md#read-original-blocks-locally) from the matching checkout. The [reader builder](../tools/reader.py) consumes the same tables directly. The [reading order](../web/contents.tsv) supplies paths and collection names to both builders. Only the source tables supply edges of the proof graph.

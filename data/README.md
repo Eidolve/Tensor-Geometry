@@ -11,7 +11,14 @@ The complete [official catalogue](https://github.com/openai/math/blob/main/CONTE
 | `named_citation` | Occurrence → block | A specific theorem, lemma or other statement is identified by kind and printed number. 9,201 links come from 8,135 occurrences in family 389. |
 | `proof_use` | Input → result using it | A specific step uses the input under a stated condition. Both endpoints and the actual passage are available. |
 
-The proof graph covers 424 selected uses involving 102 papers. Each row gives an application and its local condition. A path can require other inputs at every step. The five source tables cover [geometry and computation](euclidean.tsv), [arithmetic](arithmetic.tsv), [companion arguments](companions.tsv), [cohomology and leading terms](cohomology.tsv) and [the arithmetic tensor curve](curve.tsv). Query them together through the [SQLite and TypeScript interfaces](../clients/README.md). The sources use TeX labels where possible. Numerical locations follow the order of the current map.
+The proof graph covers 428 selected uses involving 103 papers. Each row gives an application and its local condition. A path can require other inputs at every step. The five source tables cover [geometry and computation](euclidean.tsv), [arithmetic](arithmetic.tsv), [companion arguments](companions.tsv), [cohomology and leading terms](cohomology.tsv) and [the arithmetic tensor curve](curve.tsv). Query them together through the [SQLite and TypeScript interfaces](../clients/README.md). The sources use TeX labels where possible. Numerical locations follow the order of the current map.
+
+The `page` table identifies each essay by name, collection and file path. The `chapter` relation links a paper to an exposition or a worked consequence. Only cited manuscript passages can be endpoints of `proof_use`. The research map lives in [its own directory](../research/README.md).
+
+```sql
+SELECT p.kind, p.title, p.path FROM chapter AS c
+JOIN page AS p ON p.name=c.name WHERE c.paper='atc-i' ORDER BY p.kind, p.title;
+```
 
 ## Trace an argument
 
@@ -45,7 +52,7 @@ The first two commands display source. The last regenerates the catalogue and pe
 
 ## Find an unlabelled argument
 
-The source index is useful when you know a theorem name. If you remember a phrase from the middle of a proof, search the TeX itself. The default covers the 102 source maps. Use a catalogue ID to search any one manuscript. With `--all` the command visits all available source directories and reports both the number found and the total selected. It works with a partial checkout.
+The source index is useful when you know a theorem name. If you remember a phrase from the middle of a proof, search the TeX itself. The default covers the 103 source maps. Use a catalogue ID to search any one manuscript. With `--all` the command visits all available source directories and reports both the number found and the total selected. It works with a partial checkout.
 
 ```sh
 python3 atlas.py text "modular approximation of shared labels" --in arithmetic --root /path/to/math

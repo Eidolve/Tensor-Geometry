@@ -1,4 +1,4 @@
-# A price, a multiplicity and a zero
+# From a fixed functional to multiplicities of zeros
 
 There are three spectra in this argument. A point in Strassen's spectrum assigns a value to every tensor in a semiring. A spectral measure in Paper I describes a quadratic cost on translated sections. A time generator in Paper II acts on a Hilbert space. Confusing any two of them hides most of the work.
 
@@ -62,4 +62,4 @@ The minus signs allow poles in degrees zero and two. For Hecke characters [Paper
 
 ---
 
-[All chapters](../README.md#reading-order) · [← 33 · How much precision can rank buy?](matrix-precision.md) · [35 · A common Hecke eigenfunction →](cuspidal.md)
+[All chapters](../README.md#reading-order) · [← 32 · One functional across all places](prices.md) · [35 · A common Hecke eigenfunction](cuspidal.md) →

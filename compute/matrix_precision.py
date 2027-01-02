@@ -1,4 +1,4 @@
-"""Two-site specialization of the prescribed-price problem. See chapter 33.
+"""Minimum rank at a prescribed local accuracy. See chapter 33.
 
 Input is a nonzero integer matrix (clear denominators for rational entries).
 Only the base matrix is diagonalized. All rank and divisibility counts are exact.

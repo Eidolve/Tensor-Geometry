@@ -1,6 +1,6 @@
 # The square root of a logarithm in two models of computation
 
-The two papers have a common exponent and different units of cost. The first charges a field operation on two inputs. The second charges for each step of finitely many tape heads, even when the step only moves a bit. The proof that one model is hard does not convert automatically to the other. Two constructions survive the change of model. A family of commuting operations can be predicted on most rows and repaired exactly. A network can be priced by placing the same information at two terminals.
+The two papers have a common exponent and different units of cost. The first counts a field operation on two inputs. The second counts each step of finitely many tape heads, even when the step only moves a bit. The proof that one model is hard does not convert automatically to the other. Two constructions survive the change of model. A family of commuting operations can be predicted on most rows and repaired exactly. A network can be evaluated by placing the same information at two terminals.
 
 ## Linear circuits for finite Fourier transforms
 
@@ -14,13 +14,13 @@ The lower constant is absolute. The upper bound at $\epsilon=0$ remains open. Fo
 
 ### What the rectangle measures
 
-Place two copies of a row index at the left corners $A,A'$ of a rectangle and two copies of a column index at the right corners $B,B'$. Weight each term by $M_{xy}$. Call the price of this tensor $P_M(L,W)$ for height $L$ and width $W$. At zero height we read matrix rank, at zero width support size, each through the logarithm times the remaining distance. With both dimensions positive, share the row label at $A,A'$ and the center, and similarly for the column label. The two center copies can be evaluated against $M$ locally. The Euclidean triangle formula gives the [upper bound](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/geometry.tex#L144-L172)
+Place two copies of a row index at the left corners $A,A'$ of a rectangle and two copies of a column index at the right corners $B,B'$. Weight each term by $M_{xy}$. Denote the value of this tensor by $P_M(L,W)$ for height $L$ and width $W$. At zero height we read matrix rank, at zero width support size, each through the logarithm times the remaining distance. With both dimensions positive, share the row label at $A,A'$ and the center, and similarly for the column label. The two center copies can be evaluated against $M$ locally. The Euclidean triangle formula gives the [upper bound](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/geometry.tex#L144-L172)
 
 $$
 P_M(L,W)\le m(L+\sqrt{L^2+W^2}).
 $$
 
-A permutation costs $m(L+W)$, the price of a single common label. A character table $H$ saturates the upper bound. The gap at width one is
+A permutation costs $m(L+W)$, the value of a single common label. A character table $H$ saturates the upper bound. The gap at width one is
 
 $$
 m\frac{L^2}{1+\sqrt{1+L^2}} .
@@ -38,7 +38,7 @@ $$
 
 Relative to a swap, the extra translation diagonalizes by single-register changes. The resulting weighted swap has nonzero weights. Put its wires along two diameters of a unit circle. The weights and their inverses can be applied at the intersection, so it costs exactly $4m$.
 
-A supporting linear lower bound on a sublinear price assigns a vector to each site. These vectors sum to zero by translation invariance. Normalize by $m$. Each leg of dimension $N$ bounds its vector length by one, and contracting two legs requires opposite internal vectors. For the swap, equality in the price forces every external vector to point along its radius. [Pull this support back through the composition](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/geometry.tex#L246-L312). The two tuples are
+A supporting linear lower bound on a sublinear functional assigns a vector to each site. These vectors sum to zero by translation invariance. Normalize by $m$. Each leg of dimension $N$ bounds its vector length by one, and contracting two legs requires opposite internal vectors. For the swap, equality in the bound forces every external vector to point along its radius. [Pull this support back through the composition](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/geometry.tex#L246-L312). The two tuples are
 
 $$
 (p,r,-a,-b),\qquad (a,b,-r,-p),\qquad a+b=p+r,\qquad |p|=|r|=1 .
@@ -46,7 +46,7 @@ $$
 
 Grouping the column legs in the first phase leaves a tensor of rank at most $N$, with one term per row. The semiperimeter support bound puts $0,p,p-a$ in a disk of diameter one. Its center must be $p/2$, so $a$ lies in the same disk. Grouping the row legs in the second phase puts $b$ there too. Their midpoint $(p+r)/2$ is on the boundary. Strict convexity now pins both vectors to that midpoint. This is where the two connected phases give more information than the rank of either grouping.
 
-[Extending the input sites](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/geometry.tex#L356-L391) to $Rp,Rr$ and paying for copies cancels the leading term in $R$. In the limit,
+[Extending the input sites](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/geometry.tex#L356-L391) to $Rp,Rr$ and including copies cancels the leading term in $R$. In the limit,
 
 $$
 2P_H/m\ge |A-A'|+|B-B'|+p\cdot(A-B')+r\cdot(B-A').
@@ -54,14 +54,14 @@ $$
 
 The last two directions can be optimized independently, giving two diagonals and closing the rectangle bound.
 
-### From a tensor price to the number of states
+### From a tensor functional to the number of states
 
 The [robust theorem](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/intro.tex#L64-L89) allows the Zariski closure over $\overline K$ of sums of three matrices. One is implemented by $s$ scalar feedback states, with fan-in at most two and a unique solution. A second has rank at most $\beta h$. A third has at most $\eta h2^{\sqrt m/8}$ nonzero entries in total. For sufficiently small absolute $\beta,\eta>0$ the theorem still requires $s=\Omega(h\sqrt m)$.
 
 Two ingredients explain the extra factor in this bound.
 
 1. [Projection and elimination](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/quotient.tex#L14-L115) keep the rectangle gap visible after a small loss of dimensions. The column list $U=[I\ H]$ can be paired with itself at the center. With a symmetric identification of the group and dual, $U^\top U$ has diagonal blocks $I,NP$ for the inversion permutation $P$, and both off-diagonal blocks are $H$. A simultaneous rank correction across a batch can be eliminated with a total dimension loss controlled by its rank. Assuming a separate small correction in each block would miss the force of the batched result.
-2. [A time coordinate](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/quotient.tex#L185-L239) turns feedback into a sparse expansion with a single rank charge per state. Give each state $d$ copies and use $R=I+D$ for a nilpotent Jordan shift $D$. In the cyclic basis $e_1,Re_1,\ldots,R^{d-1}e_1$, send the final basis vector to zero instead. The new shift $R_0$ satisfies $R_0^d=0$, and $R-R_0$ has rank one.
+2. [A time coordinate](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/quotient.tex#L185-L239) turns feedback into a sparse expansion with one rank contribution per state. Give each state $d$ copies and use $R=I+D$ for a nilpotent Jordan shift $D$. In the cyclic basis $e_1,Re_1,\ldots,R^{d-1}e_1$, send the final basis vector to zero instead. The new shift $R_0$ satisfies $R_0^d=0$, and $R-R_0$ has rank one.
 
 Indeed, for the lifted state solutions with $Z_S=I_s\otimes S$, subtraction gives
 
@@ -141,18 +141,18 @@ $$
 
 The unknown action cancels through $(B')^*B'$. This is an exact identity at the level of ideal transforms. The [tape implementation](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/build/intro.tex#L132-L171) separately budgets precision to recover integer coefficients by rounding. It schedules effectively generated fixed-exponent algorithms on chunks small enough to keep a single linear space bound.
 
-### How correlated successful inputs still pay for independent wires
+### Why correlated successful inputs still require independent wires
 
 The lower bound goes through transposition of an $N\times N$ binary matrix, $n=N^2$. Group time into $N$-step epochs and cells into blocks of size $N$. In each epoch a head can visit its initial block and its two neighbors. Fixing the starting blocks gives a network of $O(N+T/N)$ vertices in time $T$, with edge widths $O(N)$. The number of coarse traces is only $2^{O(1+T/N)}$. One trace therefore works on a substantial set of inputs if the computation is fast.
 
-For a successful input $W$ each bit $W_j$ appears at two terminals $a_j,t_j$. A source at $o$ can transmit local table choices $C_v(W)$. For total wire price $S$, the [paired terminal inequality](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/build/lower.tex#L120-L202) is
+For a successful input $W$ each bit $W_j$ appears at two terminals $a_j,t_j$. A source at $o$ can transmit local table choices $C_v(W)$. For total wire value $S$, the [paired terminal inequality](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/build/lower.tex#L120-L202) is
 
 $$
 \sum_j H(W_j\mid W_{<j})d(x_{a_j},x_{t_j})
 \le S+\sum_v H(C_v(W))d(o,x_v).
 $$
 
-Why can terminals charge conditional entropy without access to the conditioning prefix? Use $r$ repetitions of fixed joint type. Each prescribed prefix of the correct type has $M_j=2^{rH(W_j\mid W_{<j})+o(r)}$ possible next columns. Randomly color columns using about $M_j/r^2$ colors when the entropy is positive. The chance that a given prefix misses a given color is at most $e^{-r^2}$. This beats the exponential count of prefixes and colors. One can therefore realize any sequence of colors, while each terminal reads its color from its own column alone. Independent equality wires emerge after passing to types and dividing the price by $r$.
+How can terminals bound conditional entropy without access to the conditioning prefix? Use $r$ repetitions of fixed joint type. Each prescribed prefix of the correct type has $M_j=2^{rH(W_j\mid W_{<j})+o(r)}$ possible next columns. Randomly color columns using about $M_j/r^2$ colors when the entropy is positive. The chance that a given prefix misses a given color is at most $e^{-r^2}$. This beats the exponential count of prefixes and colors. One can therefore realize any sequence of colors, while each terminal reads its color from its own column alone. Independent equality wires emerge after passing to types and dividing the value by $r$.
 
 [Weak ETH excludes the expansion alternative](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/build/graphs.tex#L40-L85) of the [circuit argument](circuits.md). The resulting [placement](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/build/lower.tex#L64-L112) separates typical terminal pairs by about one, with mean squared edge length $O(1/\log P)$ for padded vertex count $P$. CAT(0) convexity gives a barycenter $o$ satisfying $2\mathbb E d(x_U,o)^2\le\mathbb E d(x_U,x_V)^2=1$ for independent uniform vertices. Together with scalar concentration, this lets the central source supply all rows for $n/\sqrt2+o(n)$. If the trace succeeds on a fraction at least $2^{-\rho n}$, the entropy chain rule gives demand $(1-\rho)n-o(n)$. For $\rho<1-1/\sqrt2$ a positive fraction remains, forcing
 
@@ -164,4 +164,4 @@ The [last reduction](https://github.com/openai/math/blob/main/preprints/The-loga
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 08 · Circuits and set systems](circuits.md)  ·  [10 · Two kinds of error →](arithmetic.md)
+[All chapters](../README.md#reading-order) · [← 42 · Depth-five circuits](depth-five.md) · [10 · Two kinds of error](arithmetic.md) →
