@@ -1,0 +1,58 @@
+id	title	path	section
+00	Definitions and normalizations	notes/notation.md	Source guide · Notation and comparison
+01	One common bit	notes/one-bit.md	Source guide · Notation and comparison
+02	Strassen comparison	notes/spectrum.md	Source guide · Notation and comparison
+03	Euclidean rigidity	notes/rigidity.md	Source guide · Notation and comparison
+04	Existence in every dimension	notes/flat-existence.md	Source guide · Notation and comparison
+05	Six earlier algorithms	notes/precursors.md	Source guide · Computation
+06	The matrix exponent	notes/matrix.md	Source guide · Computation
+07	Rectangular shapes	notes/rectangles.md	Source guide · Computation
+08	Circuits and set systems	notes/circuits.md	Source guide · Computation
+42	Depth-five circuits	notes/depth-five.md	Source guide · Computation
+09	Fourier transforms and tapes	notes/fourier.md	Source guide · Computation
+10	Two kinds of error	notes/arithmetic.md	Source guide · Arithmetic and approximation
+11	Modular flats	notes/modular-flats.md	Source guide · Arithmetic and approximation
+13	Code and basis formulas	notes/formulas.md	Source guide · Arithmetic and approximation
+14	Transfer across places	notes/transfer.md	Source guide · Arithmetic and approximation
+15	Periods and monodromy	notes/periods.md	Source guide · Arithmetic and approximation
+17	Heights and integral points	notes/heights.md	Source guide · Arithmetic and approximation
+18	Zeros, ranks and cycles	notes/arithmetic-applications.md	Source guide · Arithmetic and approximation
+19	Correlation with shared labels	notes/correlation.md	Source guide · Arithmetic and approximation
+22	From an area law to a PEPS	notes/peps.md	Source guide · Related proofs
+23	Packing and circuit bounds	notes/compression.md	Source guide · Related proofs
+24	Earlier arithmetic bounds	notes/precursor-bounds.md	Source guide · Related proofs
+25	What citations imply	notes/context.md	Source guide · Related proofs
+27	Arithmetic sections	notes/synthetic.md	Source guide · Cohomology and BSD
+28	Localization and volume	notes/comparison.md	Source guide · Cohomology and BSD
+29	The leading coefficient	notes/leading-term.md	Source guide · Cohomology and BSD
+30	Frobenius traces	notes/frobenius.md	Source guide · Cohomology and BSD
+31	Artin twists	notes/twists.md	Source guide · Cohomology and BSD
+32	One functional across all places	notes/prices.md	Source guide · The arithmetic tensor curve
+34	From sections to zeros	notes/returns.md	Source guide · The arithmetic tensor curve
+35	A common Hecke eigenfunction	notes/cuspidal.md	Source guide · The arithmetic tensor curve
+36	Recovering a point from a zero	notes/point-forms.md	Source guide · The arithmetic tensor curve
+37	Which extensions come from cycles?	notes/cycles.md	Source guide · The arithmetic tensor curve
+38	Trace identities and transfer	notes/packets.md	Source guide · The arithmetic tensor curve
+39	What survives reduction?	notes/integral.md	Source guide · The arithmetic tensor curve
+40	Changing the prescribed functional	notes/comparison-curves.md	Source guide · The arithmetic tensor curve
+L1	Spectral points and subset geometry	references/spectrum-literature.md	Literature · Comparisons
+L2	Matrix multiplication identities	references/multiplication.md	Literature · Comparisons
+D0	Assumptions and conclusions	derivations/README.md	Derivations · Overview
+D1	A bound from Gaussian partitions	derivations/width-bound.md	Derivations · Geometry and approximation
+D2	The tripod optimization	derivations/tripod-optimization.md	Derivations · Geometry and approximation
+12	A twelve-terminal example	derivations/two-error-example.md	Derivations · Geometry and approximation
+16	An elliptic period matrix	derivations/period-example.md	Derivations · Geometry and approximation
+D3	Sums of networks	derivations/branch-sums.md	Derivations · Geometry and approximation
+20	Two-stream learning and fidelity	derivations/learning.md	Derivations · Geometry and approximation
+21	Cuts and mixtures	derivations/cuts.md	Derivations · Geometry and approximation
+26	Two pairings and a missing third	derivations/pairings.md	Derivations · Geometry and approximation
+33	Rank and simultaneous accuracy	derivations/matrix-precision.md	Derivations · Local accuracy
+41	Shared labels of unequal weight	derivations/weighted-labels.md	Derivations · Local accuracy
+D4	Bounded denominators and mode ranks	derivations/denominators.md	Derivations · Local accuracy
+D5	One omitted direction	derivations/retained-block.md	Derivations · Local accuracy
+D6	Two omitted directions	derivations/two-directions.md	Derivations · Local accuracy
+Q0	Research map	research/README.md	Research · Open questions
+Q1	A single real functional	research/one-functional.md	Research · Open questions
+Q2	Rectangular maps and simultaneous approximation	research/retained-tensor.md	Research · Open questions
+Q3	Paths at fixed geometry	research/fibers.md	Research · Open questions
+L	Lean declarations	formal/README.md	Formal statements

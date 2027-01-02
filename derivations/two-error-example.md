@@ -1,5 +1,7 @@
 # Twelve short wires, arbitrarily large carries
 
+**Repository derivation** · [Overview](README.md)
+
 Put twelve terminals on a regular dodecagon of side one. Each must receive the same 64-bit word. A proposed construction adds twelve tensors, each obtained by local linear maps on a network of weighted wire length at most 64. A wire of dimension $d$ between sites distance $a$ apart costs $a\log_2 d$. The networks can use different edges and intermediate points. Only their outputs have to agree in format.
 
 Suppose the summed array $Z$ has entries in $\tfrac14\mathbb Z$. We allow arbitrary entrywise changes by multiples of $2^{126}$ before measuring the relative Frobenius error against the target. **Even with these changes the relative error must exceed $1/22$.** Every cut taken separately admits enough rank. The obstruction concerns how many different short constructions can serve the cuts collectively.
@@ -34,7 +36,7 @@ Every cut crosses an edge. If either side contains an edge we already have $r_U(
 
 ## A joint lower bound with two kinds of error
 
-The half-perimeter of the twelve sites is $\Delta=6$, and the shared label has log price $w=6\log_2 q=384$. Write $\mathcal P$ for the supremum of ordinary prices on the entire Euclidean plane. For a sum of $m$ networks of length at most $C$, the [direct-sum rule followed by folding the blocks](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L276-L303) gives
+The half-perimeter of the twelve sites is $\Delta=6$, and the shared label has logarithmic value $w=6\log_2 q=384$. Write $\mathcal P$ for the supremum of ordinary functionals on the entire Euclidean plane. For a sum of $m$ networks of length at most $C$, the [direct-sum rule followed by folding the blocks](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L276-L303) gives
 
 $$
 \mathcal P(Z)\le C+6\log_2m .
@@ -50,7 +52,7 @@ $$
 \theta=1-\alpha-\beta.
 $$
 
-The circumradius is $R=1/(2\sin(\pi/12))$. A center that prepares an arbitrary array and sends out twelve $q$-dimensional legs pays $12R\cdot64$. The excess over $w$ therefore obeys $K_L,K_G\le\chi=(12R-6)64$. No norm bound on $K$ enters this calculation. Using the base-two entropy $\mathsf h$ of a three-outcome distribution, obtain for $\theta>0$
+The circumradius is $R=1/(2\sin(\pi/12))$. A center that prepares an arbitrary array and sends out twelve $q$-dimensional legs contributes $12R\cdot64$. The excess over $w$ therefore obeys $K_L,K_G\le\chi=(12R-6)64$. No norm bound on $K$ enters this calculation. Using the base-two entropy $\mathsf h$ of a three-outcome distribution, obtain for $\theta>0$
 
 $$
 \mathcal P(Z)\ge
@@ -59,7 +61,7 @@ $$
 
 For $0\le\epsilon\le1/22$ the right side decreases as $\epsilon$ increases. Indeed $\theta>\alpha$ there, so the derivative of the entropy with respect to $\alpha$ is $\log_2(\theta/\alpha)>0$ in the interior. The numerator increases and the denominator decreases.
 
-| Allowed relative error | Lower bound on price, rounded down | Necessary largest length for twelve terms, rounded down |
+| Allowed relative error | Lower bound on the value, rounded down | Necessary largest length for twelve terms, rounded down |
 |---|---:|---:|
 | $1/128$ | 325.22 | 303.71 |
 | $1/64$ | 283.10 | 261.59 |
@@ -94,7 +96,7 @@ $$
 
 Then $Z$ lies on the quarter grid and $\|L\|_F/\sqrt q=1/128$. Meanwhile $\|G\|_F/\sqrt q=2^{126}M q^{11/2}$. Ignoring divisibility and using only the norm of $Y-Z$ would put the example far outside the small-error range.
 
-Here $G$ is simple and $L$ is a restricted diagonal. Both price excesses are zero. Keeping them separate in the theorem gives $\mathcal P(Z)\ge384-6\mathsf h(\theta,\alpha,\beta)/\theta>381.93$. Knowing the exact support gives a sharper calculation. A local invertible rescaling takes $Y-L$ to $Y$ since the diagonal weights are $1$ and $3/4$. Apply the sum rule in both directions to $Y-L=Z+G$ with $\mathcal P(G)=0$.
+Here $G$ is simple and $L$ is a restricted diagonal. Both excess terms are zero. Keeping them separate in the theorem gives $\mathcal P(Z)\ge384-6\mathsf h(\theta,\alpha,\beta)/\theta>381.93$. Knowing the exact support gives a sharper calculation. A local invertible rescaling takes $Y-L$ to $Y$ since the diagonal weights are $1$ and $3/4$. Apply the sum rule in both directions to $Y-L=Z+G$ with $\mathcal P(G)=0$.
 
 $$
 6\log_2(q-1)\le\mathcal P(Z)\le6\log_2(q+1).
@@ -102,8 +104,8 @@ $$
 
 The earlier table permits a dense correction of completely unknown rank and an error on arbitrary entries. The extra accuracy of this last estimate comes from knowing which part of the observed array produced the large carry.
 
-[Return to the proof of the two-error inequality](arithmetic.md) · [Use the inequality in a field trace](transfer.md)
+[Return to the proof of the two-error inequality](../notes/arithmetic.md) · [Use the inequality in a field trace](../notes/transfer.md)
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 11 · Modular flats](modular-flats.md)  ·  [13 · Code and basis formulas →](formulas.md)
+[All chapters](../README.md#reading-order) · [← D2 · The tripod optimization](tripod-optimization.md) · [16 · An elliptic period matrix](period-example.md) →

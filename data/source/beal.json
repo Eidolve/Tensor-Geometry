@@ -84,7 +84,7 @@
 ["subsection","The dihedral cover at two","main.tex",2179,2179,[],[]],
 ["lemma","","main.tex",2188,2213,["lem:Dtwo"],[]],
 ["proof","","main.tex",2215,2335,[],[48,54,59,65,80,64,51,72]],
-["subsection","The cover (X)X at two","main.tex",2336,2336,[],[]],
+["subsection","The cover X at two","main.tex",2336,2336,[],[]],
 ["lemma","","main.tex",2344,2358,["lem:Xtwo"],[49]],
 ["proof","","main.tex",2360,2445,[],[54,28,74,80,72]],
 ["subsection","Cube roots at three","main.tex",2446,2446,["sec:three"],[]],

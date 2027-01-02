@@ -199,7 +199,7 @@
 ["equation","","sections/07-theta.tex",531,533,["theta:position-coefficient"],[]],
 ["proposition","Integral theta sections","sections/07-theta.tex",615,628,["theta:integral-family"],[188]],
 ["proof","","sections/07-theta.tex",630,663,[],[188,194,189]],
-["subsection","Toric periods and Fourier cancellation at pp","sections/07-theta.tex",665,665,[],[]],
+["subsection","Toric periods and Fourier cancellation at p","sections/07-theta.tex",665,665,[],[]],
 ["equation","","sections/07-theta.tex",686,694,["eq:source-19"],[]],
 ["lemma","CM translations and bounded Fourier projection","sections/07-theta.tex",698,718,["theta:fourier-measure"],[]],
 ["equation","","sections/07-theta.tex",711,716,["theta:fourier-cancellation"],[]],

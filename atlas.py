@@ -20,7 +20,7 @@ def source(p):
 
 
 def src(p, name, start, end=None):
-    return f"{UPSTREAM}{p['path']}/build/{name}#L{start}" + (f"-L{end}" if end else "")
+    return f"{UPSTREAM}{p['tex']}/{name}#L{start}" + (f"-L{end}" if end else "")
 
 
 def identity(p):
@@ -86,7 +86,7 @@ def show(token, root):
     if i+1 < len(rows) and rows[i+1][0] == "proof" and rows[i+1][2] == name:
         print("  next proof environment", locator(p["key"], i+1, rows[i+1]))
     if root:
-        buf = (root / p["path"] / "build" / name).read_text().splitlines()
+        buf = (root / p["tex"] / name).read_text().splitlines()
         for k in range(lo-1, hi):
             print(f"{k+1:6d}  {buf[k]}")
 
@@ -100,7 +100,7 @@ def passages(root, phrase, scope, all_papers):
     papers = [resolve(scope)] if scope else CATALOG if all_papers else FOCUS.values()
     count = hits = 0
     for p in papers:
-        folder = root / p['path'] / 'build'
+        folder = root / p['tex']
         paths = sorted(folder.rglob('*.tex'))
         if not paths:
             continue
@@ -118,7 +118,7 @@ def passages(root, phrase, scope, all_papers):
                 print(p.get('key', p['id']), src(p, name, first, last))
                 print(" ", ' '.join(fragment.split()))
                 hits += 1
-    print(f"{hits} occurrences across {count} available build directories out of {len(papers)} selected.")
+    print(f"{hits} occurrences across {count} available source directories out of {len(papers)} selected.")
 
 
 def main():
@@ -134,7 +134,7 @@ def main():
     entry = sub.add_parser("show", help="Locate an entry and follow references in either direction")
     entry.add_argument("token", help="key@label or key@one-based-row")
     entry.add_argument("--root", type=Path, help="Read the TeX block from an openai/math checkout")
-    citations = sub.add_parser("cite", help="Trace actual citation locations in the selected manuscripts")
+    citations = sub.add_parser("cite", help="Look up citations to a paper or a specific numbered result")
     citations.add_argument("target", help="Paper key or catalogue ID")
     citations.add_argument("--from", dest="citing", metavar="PAPER")
     citations.add_argument("--lines", action="store_true")
@@ -161,13 +161,18 @@ def main():
     elif args.command == "show":
         show(args.token, args.root)
     elif args.command == "cite":
-        target = resolve(args.target)
+        key, sep, _ = args.target.partition('@')
+        target = resolve(key)
+        number = read_entry(args.target)[2] + 1 if sep else None
+        if number and target["family"] != 389:
+            raise SystemExit("Statement-level citation lookup covers family 389. Use the paper key alone.")
         for p in selected(args.citing):
-            hits = [r for r in source(p)["citations"] if r[0] == target["id"]]
+            hits = [r for r in source(p)["citations"] if r[0] == target["id"]
+                    and (not number or (len(r) == 5 and number in r[4]))]
             if hits:
                 print(f"{p['key']} -> {target.get('key',target['id'])}   {len(hits)} occurrences")
                 if args.lines:
-                    for _, file, i, note in hits:
+                    for _, file, i, note, *_ in hits:
                         print(" ", src(p, file, i), note)
     else:
         data = [source(p) for p in FOCUS.values()]

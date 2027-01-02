@@ -1,12 +1,12 @@
 key	family	paper	route	chapters
-euclidean	379	1	Euclidean geometry	spectrum rigidity flat-existence context compression pairings synthetic
+euclidean	379	1	Euclidean geometry	spectrum rigidity flat-existence context compression pairings synthetic notation tripod-optimization width-bound
 hierarchy	379	2	Circuits and sets	circuits
 permanent	379	3	Circuits and sets	circuits compression
 fourier	379	4	Computational cost	fourier
 tapes	379	5	Computational cost	fourier
-matrix	379	6	Computational cost	matrix rectangles
+matrix	379	6	Computational cost	matrix rectangles tripod-optimization
 sunflowers	379	7	Circuits and sets	circuits
-arithmetic	382	1	Arithmetic geometry	arithmetic modular-flats two-error-example correlation learning transfer formulas cuts pairings synthetic
+arithmetic	382	1	Arithmetic geometry	arithmetic modular-flats two-error-example correlation learning transfer formulas cuts pairings synthetic weighted-labels notation branch-sums
 adelic	382	2	Periods and filtrations	periods
 monodromy	382	3	Periods and filtrations	periods period-example
 schanuel	382	4	Periods and filtrations	periods
@@ -48,7 +48,7 @@ quaternion	16	3	Arithmetic precedents	precursor-bounds
 gauss	23	1	Arithmetic precedents	precursor-bounds
 games	102	1	Complexity precedents	compression
 mean-rank	6	2	Companion results	context precursor-bounds
-propeller	96	1	Companion results	context
+propeller	96	1	Companion results	context width-bound
 perfect	105	1	Companion results	context
 sparsest	117	1	Companion results	context
 independent	106	1	Companion results	context
@@ -62,3 +62,43 @@ number-bsd	387	7	Leading coefficients	leading-term frobenius twists
 twists	387	8	Artin twists	twists
 milne	1	1	Frobenius laws	frobenius
 cm-hodge	32	1	Frobenius laws	frobenius
+atc-i	389	1	Tensor curve · Foundations	prices matrix-precision returns cuspidal comparison-curves weighted-labels notation
+atc-ii	389	2	Tensor curve · Harmonics and local factors	returns point-forms
+atc-iii	389	3	Tensor curve · Harmonics and local factors	returns cuspidal
+atc-iv	389	4	Tensor curve · Harmonics and local factors	returns cuspidal point-forms
+atc-v	389	5	Tensor curve · Galois and automorphic systems	cuspidal
+atc-vi	389	6	Tensor curve · Galois and automorphic systems	cuspidal cycles
+atc-vii-a	389	7	Tensor curve · Galois and automorphic systems	cuspidal
+atc-vii-b	389	8	Tensor curve · Galois and automorphic systems	cuspidal
+atc-vii	389	9	Tensor curve · Galois and automorphic systems	cuspidal packets
+atc-viii	389	10	Tensor curve · Galois and automorphic systems	cuspidal packets comparison-curves
+atc-ix	389	11	Tensor curve · Motions and connections	cuspidal comparison-curves
+atc-x-a	389	12	Tensor curve · Motions and connections	cuspidal comparison-curves
+atc-x	389	13	Tensor curve · Motions and connections	cuspidal comparison-curves
+atc-xi	389	14	Tensor curve · Central orders	point-forms
+atc-xii	389	15	Tensor curve · Central orders	point-forms
+atc-xiii	389	16	Tensor curve · Central orders	point-forms comparison-curves cycles
+atc-xiv	389	17	Tensor curve · Heights and special values	point-forms comparison-curves
+atc-xv	389	18	Tensor curve · Heights and special values	point-forms comparison-curves
+atc-xv-a	389	19	Tensor curve · Heights and special values	point-forms comparison-curves
+atc-xv-b	389	20	Tensor curve · Heights and special values	point-forms comparison-curves
+atc-xvi	389	21	Tensor curve · Geometric origin	cycles
+atc-xvi-a	389	22	Tensor curve · Geometric origin	cycles
+atc-xvi-b	389	23	Tensor curve · Geometric origin	cycles
+atc-xvi-c	389	24	Tensor curve · Geometric origin	cycles
+atc-xvi-d	389	25	Tensor curve · Geometric origin	cycles
+atc-xvii	389	26	Tensor curve · Geometric origin	cycles
+atc-xviii	389	27	Tensor curve · Geometric origin	cycles point-forms
+atc-xix	389	28	Tensor curve · Transfer and multiplicity	packets
+atc-xx	389	29	Tensor curve · Transfer and multiplicity	packets
+atc-xxi	389	30	Tensor curve · Transfer and multiplicity	packets integral
+atc-xxii	389	31	Tensor curve · Transfer and multiplicity	packets integral
+atc-xxiii	389	32	Tensor curve · Transfer and multiplicity	packets
+atc-xxiv	389	33	Tensor curve · Transfer and multiplicity	packets
+atc-xxv	389	34	Tensor curve · Integral theory	integral
+atc-xxvi	389	35	Tensor curve · Integral theory	integral
+atc-xxvi-a	389	36	Tensor curve · Integral theory	integral packets
+atc-xxvii	389	37	Tensor curve · Integral theory	integral
+atc-xxviii	389	38	Tensor curve · Integral theory	integral
+atc-xxix	389	39	Tensor curve · Dependence on the functional	comparison-curves
+depth-five	135	1	Circuit complexity	depth-five

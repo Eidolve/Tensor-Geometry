@@ -17,19 +17,19 @@ $$
 Write $d_{ij}=a_i+a_j$ with nonnegative $a_i$ using the triangle inequalities. This identity alone does not supply a branch point. The [tripod principle](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/boundary.tex#L15-L38) over an algebraically closed field has two parts.
 
 - For every such triple of sites, $D\ge D_*=A-h$, with $A=\sum_i a_i$ and $h=(\sum_i a_i^{-1})^{-1}$. Set $h=0$ if an arm vanishes.
-- On three actual infinite rays forming a metric tripod with radially homogeneous prices, equality at one positive triple forces equality at all positive triples. So does vanishing **absolute** defect at infinity along one arm, the other two fixed and positive.
+- On three actual infinite rays forming a metric tripod with radially homogeneous functionals, equality at one positive triple forces equality at all positive triples. So does vanishing **absolute** defect at infinity along one arm, the other two fixed and positive.
 
 Since $h\le A/9$, the first part yields $2A/D\le9/4$. Maximizing the normalized spectral value thus gives an [upper bound](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/contact.tex#L683-L720) on asymptotic rank. To force a matching lower bound the argument needs a witness with $D$ sufficiently **small**. The necessary simultaneous equalities are $a_1=a_2=a_3$ and $D=D_*$. At unit arms they give $D=8/3$. At the same three pairwise distances, the rate on a Euclidean plane would be $3$.
 
 ## How the harmonic term enters
 
-The [continuous polynomial multiplication profile](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/contact.tex#L22-L119) measures the price of multiplying polynomials with input lengths $L_i/N\to t_i>0$, keeping every output coefficient. With natural logarithms and compatible price scaling,
+The [continuous polynomial multiplication profile](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/contact.tex#L22-L119) measures the logarithmic value of polynomial multiplication with input lengths $L_i/N\to t_i>0$, keeping every output coefficient. With natural logarithms and a common normalization,
 
 $$
 H(M(L))=D\ln N+P(t)+o(1),\qquad P(ct)=P(t)+D\ln c.
 $$
 
-Evaluation and interpolation bound the price from above. A convex piecewise affine weight on the degree axis with strict bends at interval boundaries keeps the equality cases of Jensen's inequality. This separates copies whose inputs all come from one interval. The resulting direct sums at larger degrees yield the complementary scaling comparison.
+Evaluation and interpolation bound the value from above. A convex piecewise affine weight on the degree axis with strict bends at interval boundaries keeps the equality cases of Jensen's inequality. This separates copies whose inputs all come from one interval. The resulting direct sums at larger degrees yield the complementary scaling comparison.
 
 Take two inputs at $i,j$ and output at $k$. Write $d_i=a_j+a_k$ and $F_{ik}(t)=\exp(P_k(1,t)/d_i)$ for positive arms. The [determinant filtration and shifted three-block degeneration](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/contact.tex#L120-L190) refine the [six-permutation argument](precursors.md) by retaining the geometry of each leg. They give concavity and
 
@@ -74,7 +74,7 @@ $$
 +\frac{D_{3\ell/2}-D_\ell}{\ell}.
 $$
 
-The two extra directions balance the four depth slopes. Contracting the outer ray radially gives $\limsup D_\ell^-/(2\ell)\le p$. Thus $0\le3(1-p)+p$, or $p\le3/2$. Along a collision the two internal pair distances fall to $s$ while cross distances remain $L$. Convexity gives a four-tip price at most $L+(1/2+o(1))s$.
+The two extra directions balance the four depth slopes. Contracting the outer ray radially gives $\limsup D_\ell^-/(2\ell)\le p$. Thus $0\le3(1-p)+p$, or $p\le3/2$. Along a collision the two internal pair distances fall to $s$ while cross distances remain $L$. Convexity gives a four-tip value at most $L+(1/2+o(1))s$.
 
 The paper now [decodes a rectangular product](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/boundary.tex#L40-L136) with outer dimensions $N^{1/2}$ and inner dimension $N^{1/4}$. For three arms $c,a,b$ the normalized wire cost is $c+3(a+b)/4\le D_*(c,a,b)$ because $ab/(a+b)\le(a+b)/4$. This uses only the universal inequality. The decoder splits each output into a sum of at most $N^\epsilon$ simple products and a correction in a common subspace of dimension at most $N^{1-\delta}$. Truncating the shear paths to typical letter counts limits the number of coordinates that can change. Exceptional paths go into the common low-dimensional correction.
 
@@ -96,9 +96,9 @@ Sending $b$ to infinity before taking $\epsilon$ to zero makes the absolute diff
 
 ### From a boundary value to equal arms
 
-Use reciprocal lengths $v_i=1/a_i$ and write the defect as $\Delta(v)$. Then $0\le\Delta(v)\le1/\sum v_i$ and $\Delta(rv)=r^{-1}\Delta(v)$. An infinite arm is a coordinate face. The [radial contraction comparison](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/contact.tex#L245-L317) uses the price of polynomial multiplication optimized over input degrees with linear penalties. Adding an input and transferring degrees by a change of polynomial variables bounds its response to raising all penalties together.
+Use reciprocal lengths $v_i=1/a_i$ and write the defect as $\Delta(v)$. Then $0\le\Delta(v)\le1/\sum v_i$ and $\Delta(rv)=r^{-1}\Delta(v)$. An infinite arm is a coordinate face. The [radial contraction comparison](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/contact.tex#L245-L317) uses the logarithmic value of polynomial multiplication optimized over input degrees with linear penalties. Adding an input and transferring degrees by a change of polynomial variables bounds its response to raising all penalties together.
 
-Integrating the [directional derivative of this optimized price](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/contact.tex#L480-L587) and using the linear intercept estimates produces
+Integrating the [directional derivative of this optimized value](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/contact.tex#L480-L587) and using the linear intercept estimates produces
 
 $$
 J_i(v)=\int_0^\infty
@@ -118,9 +118,9 @@ Each tangential ray has zero defect. At an open face one more argument is necess
 
 Suppose $\omega_F<9/4$ over an algebraically closed field. The preceding argument forbids the relevant motion. This is the branch on which the proof derives an impossible compression.
 
-**Synchronization.** Let $\beta_H$ maximize price per copy after taking powers and applying a joint functional at each new site. Under the strict saving, [the generic optimum](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/sync.tex#L12-L45) for a product of polynomial families is unchanged if all parameters are constrained to be the same. Independent choices always include the diagonal. The difficult direction allows a single compatible set of extension sites to support all the Laurent coefficients used next.
+**Synchronization.** Let $\beta_H$ maximize the value per copy after taking powers and applying a joint functional at each new site. Under the strict saving, [the generic optimum](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/sync.tex#L12-L45) for a product of polynomial families is unchanged if all parameters are constrained to be the same. Independent choices always include the diagonal. The difficult direction allows a single compatible set of extension sites to support all the Laurent coefficients used next.
 
-**Sphere tensors.** The [fermionic construction](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/fermions.tex#L27-L108) uses distinct marks $z_i$ to determine coefficients, while sites $x_i$ determine prices. An exterior generator $\psi_m$ has energy $m+1/2$. Contract generators on different marks by the kernel
+**Sphere tensors.** The [fermionic construction](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/fermions.tex#L27-L108) uses distinct marks $z_i$ to determine coefficients, while sites $x_i$ determine the values. An exterior generator $\psi_m$ has energy $m+1/2$. Contract generators on different marks by the kernel
 
 $$
 [x^m y^n]\frac1{z_j+y-z_i-x}
@@ -129,14 +129,14 @@ $$
 
 Sum signed perfect matchings. As marks coalesce, the expansion factors through intermediate exterior spaces $V_h$. The logarithm of their dimensions grows with leading term $c\sqrt h$, $c=\pi/\sqrt3$ in natural units. [Fusion spans the full matrix space](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/fermions.tex#L140-L201) between two levels with input square-root energy at most the sum of theirs plus $O(1)$.
 
-For $u_i=c\sqrt{h_i}/N$ and positive $\lambda_i$, the [penalized price](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/sphere.tex#L26-L64) satisfies
+For $u_i=c\sqrt{h_i}/N$ and positive $\lambda_i$, the [penalized functional](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/sphere.tex#L26-L64) satisfies
 
 $$
 B_N=\max_{\mathbf h}\left(\frac{H(C)}N-\sum_i\lambda_i u_i^2\right)
 \le E=\min_o\sum_i\frac{d(o,x_i)^2}{4\lambda_i}.
 $$
 
-Make the tensor at $o$, send the legs, then complete the square. For the reverse limit, [insert an extra leg](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/sphere.tex#L160-L231) at energy $g\sim N\log(2N)$ with normalized width $v=c\sqrt g/N$. Fusion isolates a rank-one map, yielding the original tensor times an independent wire. Subtract the original price. One common site $y_N$ must obey
+Make the tensor at $o$, send the legs, then complete the square. For the reverse limit, [insert an extra leg](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/sphere.tex#L160-L231) at energy $g\sim N\log(2N)$ with normalized width $v=c\sqrt g/N$. Fusion isolates a rank-one map, yielding the original tensor times an independent wire. Subtract the original value. One common site $y_N$ must obey
 
 $$
 d(x_i,y_N)\frac{\log\dim V_g}{N}
@@ -171,4 +171,4 @@ Only $p<2$ permits a positive $\delta$ with strict savings here.
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 05 · Six earlier algorithms](precursors.md)  ·  [07 · Rectangular shapes →](rectangles.md)
+[All chapters](../README.md#reading-order) · [← 05 · Six earlier algorithms](precursors.md) · [07 · Rectangular shapes](rectangles.md) →

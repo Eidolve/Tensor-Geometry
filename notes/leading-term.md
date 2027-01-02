@@ -113,4 +113,4 @@ This local conclusion is compatible with a much subtler continuation problem awa
 
 ---
 
-[All chapters](../README.md#reading-order) · [← 28 · Localization and volume](comparison.md) · [30 · Frobenius traces →](frobenius.md)
+[All chapters](../README.md#reading-order) · [← 28 · Localization and volume](comparison.md) · [30 · Frobenius traces](frobenius.md) →

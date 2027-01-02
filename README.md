@@ -1,151 +1,122 @@
 # Tensor Geometry
 
-An independent guide to tensor geometry in [OpenAI Math](https://github.com/openai/math), maintained by [Shuxing Yang](https://github.com/Eidolve). Trace a proof across papers, open the original TeX where each result is used, or compute a bound for a network of your own.
+A guide to the asymptotic spectrum of tensors, Euclidean geometry and arithmetic comparisons, maintained by [Shuxing Yang](https://github.com/Eidolve). The [notation guide](notes/notation.md) connects the formulas to the original terminology in English and Chinese.
 
-[Read online](https://eidolve.github.io/Tensor-Geometry/) · [Chapters](#reading-order) · [63 manuscripts](PAPERS.md) · [Proof routes](PROOFS.md) · [Lean](formal/README.md) · [Code and queries](clients/README.md)
+| Collection | What it contains | First question |
+|---|---|---|
+| [Manuscripts](PAPERS.md) · [Proofs](PROOFS.md) · [Lean](formal/README.md) | Original statements, hypotheses and the passages where they are used | [How does a local restriction define a geometry?](notes/spectrum.md) |
+| [Literature comparisons](#literature-comparisons) | Results from separate works, compared under explicit assumptions | [What changes with the coefficient field?](references/multiplication.md) |
+| [Repository derivations](derivations/README.md) | Calculations and proofs developed here, with their inputs stated | [Which directions must survive approximation?](derivations/weighted-labels.md) |
+| [Open research questions](research/README.md) | Proposed problems and the first mathematical distinction to resolve | [Does one real functional suffice?](research/one-functional.md) |
 
-**Download** · [Offline reader](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/web/Tensor-Geometry-Reader.html) · [SQLite edition](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/data/research.sqlite)
+[Offline reader](web/Tensor-Geometry-Reader.html) · [SQLite](data/research.sqlite) · [Code and queries](clients/README.md) · [Published main edition](https://eidolve.github.io/Tensor-Geometry/)
 
-| Start with a question | Work through it |
-|---|---|
-| How does a tensor estimate enter the Birch and Swinnerton-Dyer formula? | [Arithmetic sections](notes/synthetic.md) → [Selmer maps](notes/comparison.md) → [Two proofs of the coefficient](notes/leading-term.md) |
-| Which facts about the spectrum force a Euclidean price? | [Comparison](notes/spectrum.md) → [Rigidity](notes/rigidity.md) → [Existence](notes/flat-existence.md) |
-| Can an accurate approximation violate a congruence bound? | [Two errors](notes/arithmetic.md) → [Common frame](notes/modular-flats.md) → [Twelve terminals](notes/two-error-example.md) |
-| How do local constraints reach a period orbit? | [Transfer](notes/transfer.md) → [Monodromy](notes/periods.md) → [An elliptic example](notes/period-example.md) |
-| When does optimizing a triangle improve on every cut? | [Single network and mixtures](notes/cuts.md) → [C, C++ and Rust calculations](compute/README.md) |
-| How tight is the best geometric bound? | [Four-terminal theorem](notes/pairings.md) → [Exact projection](compute/pairings.cpp) |
-| How does a gap give one set of local tensors on a square grid? | [Area law and PEPS](notes/peps.md) → [Family 265](PAPERS.md#quantum-many-body-systems) |
+## The mathematical distinction
 
-## Same distances, different comparisons
+For fixed parties a spectral point $F$ is multiplicative under tensor product, additive on full direct sums, normalized, and monotone under local linear maps. Its logarithm converts products into sums. Compatibility when new sites are inserted imposes further conditions. Even two configurations with identical pairwise distances can impose different restrictions.
 
-Place three terminals at pairwise distance two. Compare a common symbol of size $r$ with an independent $q$-symbol wire on each of the three edges. A local conversion from the former into the latter must pay for six units of wire per bit.
+Place three sites at distance two from each other. A common index of size $r$ can produce three independent pairwise indices of size $q$ only if their logarithmic spectral values are in the required order. In the base-two convention the three pairwise contributions sum to $6\log_2 q$.
 
-| Geometry to which the price must extend | Price of one common bit | Necessary rank bound from that price |
+| Extension of the same three sites | Value for one shared bit | Bound on $r$ |
 |---|---:|---:|
-| Euclidean plane | Half the perimeter, $3$ | $r\ge q^2$ |
-| Homogeneous tripod at its extremal price | Sum of the unit arms less their parallel sum, $8/3$ | $r\ge q^{9/4}$ |
+| [Euclidean plane](notes/rigidity.md) | Half the perimeter, $3$ | $r\ge q^2$ |
+| [Homogeneous tripod at equality](notes/matrix.md) | Sum of unit arms less their parallel sum, $8/3$ | $r\ge q^{9/4}$ |
 
-The finite distance table agrees. The difference is what other sites can be added while retaining **one compatible price system**. [Rigidity](notes/rigidity.md) explains why changing the Euclidean triangle never improves the exponent two. [The matrix argument](notes/matrix.md) explains why the inequality on the price of a tripod is only the beginning of the proof.
+The distinction between the two domains is explained in [the comparison with spectral semidiversities](references/spectrum-literature.md). The arithmetic construction also specifies how one functional behaves upon reduction at a prime.
 
 ## How the arguments connect
 
-Arrows track inputs to arguments. A reference in a bibliography can have a different purpose. For the full branching proofs see [the missing dimension](notes/flat-existence.md) and [the period arguments](notes/periods.md).
+The arrows below describe selected uses within the manuscripts. [Individual passages](data/README.md) give the hypotheses. An arrow alone does not supply all inputs to a proof.
 
 ```mermaid
 flowchart TD
-  A["Local restrictions and direct sums"] --> B["Spectral comparison"]
-  B --> C["Geodesics and convex prices"]
-  C --> D["Price on an existing flat"]
-  B --> E["Compression if a dimension is missing"]
-  E --> F["Existence of ordinary flats"]
-  D --> G["Euclidean wire and label costs"]
-  F --> G
-  C --> H["Tripod prices and matrix multiplication"]
-  G --> I["Circuit and Fourier obstructions"]
-  G --> J["Ordinary prices in two-error comparison"]
-  K["Modular flats in a common frame"] --> J
-  J --> L["Stable overlap bounds"]
-  J --> M["Transfer across places"]
-  M --> N["Adelic comparison and periods"]
-  M --> O["Height and read inequalities"]
-  C --> P["Joint arithmetic sections"]
-  Q["Positive interpolation"] --> R["Arithmetic cohomology"]
-  P --> R
-  R --> S["Marked volumes"]
-  S --> T["BSD leading coefficient"]
-  U["Frobenius cancellation"] --> T
+  A["Restriction and direct sum"] --> B["Spectral comparison"]
+  B --> C["Joint convexity"]
+  B --> D["Existence of Euclidean flats"]
+  C --> E["Gaussian width on a flat"]
+  D --> E
+  E --> F["Circuit bounds"]
+  E --> G["Two-error comparison"]
+  H["Modular flats"] --> G
+  G --> I["Correlation with shared labels"]
+  G --> J["Adelic comparison"]
+  J --> K["Periods and heights"]
+```
+
+The curve construction uses additional arithmetic input. The last equality of volumes in Paper XV invokes the earlier numerical BSD formula. This dependence matters when counting independent arguments.
+
+```mermaid
+flowchart TD
+  A["Earlier arithmetic product formula"] --> B["Existence of admissible systems"]
+  B --> C["A prescribed admissible functional"]
+  D["Euclidean projection and congruence"] --> E["Extension and local laws"]
+  C --> E
+  E --> F["Sections on a marked curve"]
+  F --> G["Energy and multiplicities"]
+  G --> H["Harmonic time and completed divisors"]
+  I["Local actions and Hecke equations"] --> J["Automorphic applications"]
+  H --> J
+  H --> K["Regularized determinant"]
+  K --> L["Volume comparison in XV"]
+  M["Earlier numerical BSD formula"] --> L
 ```
 
 ## Reading order
 
-The chapters reconstruct arguments and work examples. The original manuscripts supply the theorems. Parts V and VI distinguish deductions for particular models from the results invoked in their proofs.
+The original chapter numbers remain useful locators. The order below separates source expositions, cross-paper comparisons and deductions. Claims in the source guide are attributed to the linked manuscripts. For verification status start with [OpenAI's release notes](https://github.com/openai/math) and the [scope of the formal statements](formal/README.md).
 
-### I · From local maps to a metric
+### Source guide · Notation and comparison
 
-| Chapter | Question |
-|---|---|
-| [01 · One common bit](notes/one-bit.md) | What survives a change of basis at each site? |
-| [02 · Strassen comparison](notes/spectrum.md) | How does strict separation on the whole spectrum produce a restriction? |
-| [03 · Euclidean rigidity](notes/rigidity.md) | What forces the squared-distance inequality and then the mean width? |
-| [04 · Existence in every dimension](notes/flat-existence.md) | How can a missing cube lead to a program cheaper than its own identity map? |
+[00 · Definitions and normalizations](notes/notation.md) · [01 · One common bit](notes/one-bit.md) · [02 · Strassen comparison](notes/spectrum.md) · [03 · Euclidean rigidity](notes/rigidity.md) · [04 · Existence in every dimension](notes/flat-existence.md)
 
-### II · Models of computation
+### Source guide · Computation
 
-| Chapter | Question |
-|---|---|
-| [05 · Six earlier algorithms](notes/precursors.md) | How do extraction and uniformization turn a saving into an algorithm? |
-| [06 · The matrix exponent](notes/matrix.md) | Why does a tripod force a proof by alternatives? |
-| [07 · Rectangular shapes](notes/rectangles.md) | Why does the penalty above the critical dimension start quadratically? |
-| [08 · Circuits and set systems](notes/circuits.md) | Can incompatible decompositions be compared at the same terminals? |
-| [09 · Fourier transforms and tapes](notes/fourier.md) | What is the extra price of storing and moving addresses? |
+[05 · Six earlier algorithms](notes/precursors.md) · [06 · The matrix exponent](notes/matrix.md) · [07 · Rectangular shapes](notes/rectangles.md) · [08 · Circuits and set systems](notes/circuits.md) · [42 · Depth-five circuits](notes/depth-five.md) · [09 · Fourier transforms and tapes](notes/fourier.md)
 
-### III · Norm, divisibility and arithmetic
+### Source guide · Arithmetic and approximation
 
-| Chapter | Question |
-|---|---|
-| [10 · Two kinds of error](notes/arithmetic.md) | How can a real approximation be constrained by a congruence? |
-| [11 · Modular flats](notes/modular-flats.md) | Why must all replacements share a coordinate frame? |
-| [12 · A twelve-terminal example](notes/two-error-example.md) | What if every cut has enough rank and carries can be arbitrarily large? |
-| [13 · Code and basis formulas](notes/formulas.md) | When can a spectral price be calculated from ranks or a maximum-weight basis? |
-| [14 · Transfer across places](notes/transfer.md) | How does the field trace preserve a strict saving? |
+[10 · Two kinds of error](notes/arithmetic.md) · [11 · Modular flats](notes/modular-flats.md) · [13 · Code and basis formulas](notes/formulas.md) · [14 · Transfer across places](notes/transfer.md) · [15 · Periods and monodromy](notes/periods.md) · [17 · Heights and integral points](notes/heights.md) · [18 · Zeros, ranks and cycles](notes/arithmetic-applications.md) · [19 · Correlation with shared labels](notes/correlation.md)
 
-### IV · What the arithmetic arguments use
+### Source guide · Related proofs
 
-| Chapter | Question |
-|---|---|
-| [15 · Periods and monodromy](notes/periods.md) | How do translated relations constrain a period orbit? |
-| [16 · An elliptic period matrix](notes/period-example.md) | Which relation survives adjoining an exterior coordinate? |
-| [17 · Heights and integral points](notes/heights.md) | Where does a prime of high multiplicity get charged just once? |
-| [18 · Zeros, ranks and cycles](notes/arithmetic-applications.md) | What changes when one knows the pairwise laws but lacks a joint law? |
+[22 · From an area law to a PEPS](notes/peps.md) · [23 · Packing and circuit bounds](notes/compression.md) · [24 · Earlier arithmetic bounds](notes/precursor-bounds.md) · [25 · What citations imply](notes/context.md)
 
-### V · Using the results
+### Source guide · Cohomology and BSD
 
-| Chapter | Question |
-|---|---|
-| [19 · Approximation by a sum of networks](notes/correlation.md) | How do different budgets combine when the target is a product of shared labels? |
-| [20 · Two-stream learning and fidelity](notes/learning.md) | Can arbitrary local nonlinear encoders overcome a constraint on interaction? |
-| [21 · Cuts and mixtures](notes/cuts.md) | Why does a placement that adds nothing for a single network give an exponentially stronger estimate for a sum? |
+[27 · Arithmetic sections](notes/synthetic.md) · [28 · Localization and volume](notes/comparison.md) · [29 · The leading coefficient](notes/leading-term.md) · [30 · Frobenius traces](notes/frobenius.md) · [31 · Artin twists](notes/twists.md)
 
-### VI · Proofs in context
+### Source guide · The arithmetic tensor curve
 
-| Chapter | Question |
-|---|---|
-| [22 · From an area law to a PEPS](notes/peps.md) | How can one control every boundary without paying for the rank of the intermediate pairs? |
-| [23 · Packing and circuit bounds](notes/compression.md) | Which parts of a proof survive a change of computation model? |
-| [24 · Earlier arithmetic bounds](notes/precursor-bounds.md) | Which converse, uniformity or orbit estimate closes the next argument? |
-| [25 · What citations imply](notes/context.md) | When does one result imply another, and when is an extra hypothesis decisive? |
+[32 · One functional across all places](notes/prices.md) · [34 · From sections to zeros](notes/returns.md) · [35 · A common Hecke eigenfunction](notes/cuspidal.md) · [36 · Recovering a point from a zero](notes/point-forms.md) · [37 · Which extensions come from cycles?](notes/cycles.md) · [38 · Trace identities and transfer](notes/packets.md) · [39 · What survives reduction?](notes/integral.md) · [40 · Changing the prescribed functional](notes/comparison-curves.md)
 
-### VII · Exact expressivity
+## Literature comparisons
 
-| Chapter | Question |
-|---|---|
-| [26 · Two pairings and a missing third](notes/pairings.md) | What is the exact population loss when two branches must emulate a third wiring? |
+[L1 · Spectral points and subset geometry](references/spectrum-literature.md) · [L2 · Matrix multiplication identities](references/multiplication.md)
 
-### VIII · From tensor prices to the BSD formula
+## Repository derivations
 
-[OpenAI Math, family 387](https://github.com/openai/math/blob/main/CONTENTS.md#family-387) extends the [rank and finiteness arguments](notes/arithmetic-applications.md). For the shortest route to the arithmetic formula go to **29**. For the use of convexity on Euclidean tensor placements start at **27**.
+[Derivations and assumptions](derivations/README.md) · [Numerical calculations](compute/README.md)
 
-| Chapter | Question |
-|---|---|
-| [27 · Arithmetic sections](notes/synthetic.md) | How can positive interpolation and weighted basis ranks supply one system of sections? |
-| [28 · Localization and volume](notes/comparison.md) | Why can a discrepancy persist after comparison at every place? |
-| [29 · The leading coefficient](notes/leading-term.md) | How do the two proofs fix the scale and sign that the order of vanishing leaves open? |
-| [30 · Frobenius traces](notes/frobenius.md) | Can every local spectrum contain one while the global fixed space is zero? |
-| [31 · Artin twists](notes/twists.md) | [What forces a fourth-order zero to split into four simple ones?](https://eidolve.github.io/Tensor-Geometry/#c/twists) |
+### Derivations · Geometry and approximation
 
-## A calculation at the boundary of learning and geometry
+[D1 · A bound from Gaussian partitions](derivations/width-bound.md) · [D2 · The tripod optimization](derivations/tripod-optimization.md) · [12 · A twelve-terminal example](derivations/two-error-example.md) · [16 · An elliptic period matrix](derivations/period-example.md) · [D3 · Sums of networks](derivations/branch-sums.md) · [20 · Two-stream learning and fidelity](derivations/learning.md) · [21 · Cuts and mixtures](derivations/cuts.md) · [26 · Two pairings and a missing third](derivations/pairings.md)
 
-On three terminals take a target with 15 independent bits per edge. Each branch has 27 bits on one edge and three on each of the other two. Add 512 branches of one orientation and one of each remaining orientation. Every bipartition admits enough capacity, yet the **squared overlap with the target is at most $3/32$**. In the [independent two-stream model](notes/learning.md) this forces relative population loss of at least $29/32$.
+### Derivations · Local accuracy
 
-[Chapter 21](notes/cuts.md) derives the result by decomposing a Gaussian projection into thresholds. For one branch the normalized deficit is an average of cut deficits. For a sum the placement must be shared across branches, and the exponential is applied before summing. The [native implementations](compute/README.md) evaluate the exact choice and find it again by convex optimization.
+[33 · Rank and simultaneous accuracy](derivations/matrix-precision.md) · [41 · Shared labels of unequal weight](derivations/weighted-labels.md) · [D4 · Bounded denominators and mode ranks](derivations/denominators.md) · [D5 · One omitted direction](derivations/retained-block.md) · [D6 · Two omitted directions](derivations/two-directions.md)
 
-For **four terminals**, [two pairings and a missing third](notes/pairings.md) compares the strongest geometric estimate with the true optimum. A bilinear layer tries to produce $yx^\top$ using a scalar interaction times a template plus the product of separate maps in the opposite order. With independent whitened inputs of dimension $q\ge 2$, the exact relative loss is $1-4/q^2$. The [C++ solver](compute/README.md#exact-projection-for-two-pairings) works over the rationals even when two branch spaces intersect.
+## Research questions
+
+The [research map](research/README.md) distinguishes proposed questions from statements with proofs. It is separate from the manuscript index.
 
 ## Work with an argument
 
 For example, the correlation theorem uses a random projection. Its proof also invokes an arithmetic estimate. The following commands jump to the statement, show the proof's outgoing references, and locate the use of adelic comparison in the abc paper.
 
 ```sh
+python3 atlas.py show atc-i@theorem:2.2
+python3 atlas.py cite atc-i@thm:price --from atc-vii --lines
+node clients/atlas.mts atc-i@level:kernel atc-vii@thm:cusps
 python3 atlas.py show arithmetic@modular:thm:hyperedge
 python3 atlas.py show arithmetic@79
 python3 atlas.py cite adelic --from abc --lines
@@ -160,18 +131,20 @@ A worked example follows [joint convexity](notes/synthetic.md#where-the-old-tens
 
 ## Read offline
 
-Download [Tensor-Geometry-Reader.html](https://github.com/Eidolve/Tensor-Geometry/raw/refs/heads/main/web/Tensor-Geometry-Reader.html) and open it in a browser with native MathML support. It contains the chapters, diagrams, source maps, paper catalogue and Lean guide. To rebuild it from the Markdown and data files, run the [builder](tools/reader.py) with Python 3.10+, Pandoc and Graphviz installed.
+Download [Tensor-Geometry-Reader.html](web/Tensor-Geometry-Reader.html) and open it in a browser with native MathML support. It contains the chapters, diagrams, source maps, paper catalogue and Lean guide. To rebuild it from the Markdown and data files, run the [builder](tools/reader.py) with Python 3.10+, Pandoc and Graphviz installed.
 
 ```sh
 python3 tools/reader.py
 ```
 
-Choose **Proof paths** to follow an argument step by step. Search for **arithmetic@79** to walk from the projection proof to the estimate on two errors. Select **Papers** to follow references in both directions. Chapter 31 lets you vary the four orders while keeping their sum fixed. The opening plot computes the exact exponent as the contracted dimension changes. The online edition serves the same file as `index.html` on the `gh-pages` branch. The reader runs locally. Links to the original manuscripts and Lean source require a connection.
+Choose **Proof paths** to follow an argument step by step. Search for **arithmetic@79** to walk from the projection proof to the estimate on two errors. Select **Papers** to follow references in both directions. Chapter 33 varies the required 5-adic precision and computes the two ranks exactly. Chapter 31 lets you vary the four orders while keeping their sum fixed. Choose **Interactive calculations** to vary the contracted dimension in the rectangular formula. The online edition follows the published branch and can differ from this file. The reader runs locally. Links to the original manuscripts and Lean source require a connection.
 
 ## Scope and attribution
 
-The [catalogue](data/catalog.json) indexes 764 titles in 382 families from the [December 25 OpenAI collection](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/CONTENTS.md). The 63 source maps cover 35 manuscripts in families 379 and 382–387, six earlier computational papers, 20 further related works and two papers on gapped quantum systems. The remaining 701 records provide titles and links. The [paper index](PAPERS.md) explains where each mapped manuscript enters the guide.
+The [catalogue](data/catalog.json) indexes 821 titles in 386 families from the [December 31 OpenAI collection](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/CONTENTS.md). The 103 source maps cover 27 families, including the 39 manuscripts on the arithmetic tensor curve. The remaining 718 records provide titles and links. The [paper index](PAPERS.md) explains how the guide selects from the 55 manuscripts in the December 31 release.
 
-The maps locate **21,685 blocks**, including **3,807 proofs** and **229 figures**. The [proof graph](data/README.md) describes 325 particular uses of results, 69 of them across manuscripts. Its arrows record selected steps. The 7,048 citation occurrences are searchable separately.
+The maps locate **71,099 blocks**, including **16,461 proofs** and **276 figures**. The [proof graph](data/README.md) describes 428 particular uses of results, 109 of them across manuscripts. The 23,370 citation occurrences are searchable separately. Within family 389, 8,135 of those occurrences identify 9,201 individual statement references by kind and printed number.
+
+OpenAI describes the [source collection](https://github.com/openai/math) as research material at different stages of verification. Some results lack formal proofs. This guide reports the manuscripts’ claims under their stated assumptions. Following a proof path or locating a formal target does not independently establish all its inputs.
 
 This is an independent guide. Its mathematical source material comes from OpenAI's original manuscripts, formalization files and accompanying scope notes. The [formal guide](formal/README.md) distinguishes statements in the manuscripts from the corresponding Lean results. Worked consequences and examples are identified in the chapters.

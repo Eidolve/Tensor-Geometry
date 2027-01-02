@@ -1,8 +1,10 @@
 # When can geometry beat every cut?
 
+**Repository derivation** · [Overview](README.md)
+
 There is a tempting explanation for a successful geometric lower bound. Perhaps Euclidean distances simply encode stronger cuts. Here we can settle that question for one precise class. For a single network of ordinary wires and a target made of shared labels, optimizing the Euclidean overlap estimate recovers exactly the strongest cut estimate. **For a sum, the same statement fails exponentially.**
 
-This is a derivation within the guide. The mathematical inputs are [mean width](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L25-L58), the [correlation inequality](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2418) and the [sum of branches calculation](correlation.md). The identities below concern the best value of that estimate. They do not assert that networks can always attain it.
+This is a derivation within the guide. The mathematical inputs are [mean width](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L25-L58), the [correlation inequality](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2418) and the [sum of branches calculation](branch-sums.md). The identities below concern the best value of that estimate. They do not assert that networks can always attain it.
 
 ## What a cut measures
 
@@ -45,7 +47,7 @@ $$
 a_{C_u}-t_{C_u}\ \ge\ d_*\,\mathbf 1\{C_u\text{ separates }S\}.
 $$
 
-Integration gives $B-w\ge d_* W(S)$. Placing **all** vertices at opposite ends of a unit segment according to a minimizing cut gives equality in the limit. This proves the extension without assigning probability mass to thresholds that separate only hidden vertices. Fixing the positions of the hidden vertices in advance can prevent the converse construction. The [elimination of internal sites](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L674-L691) is why branch identity is paid for on the terminal set.
+Integration gives $B-w\ge d_* W(S)$. Placing **all** vertices at opposite ends of a unit segment according to a minimizing cut gives equality in the limit. This proves the extension without assigning probability mass to thresholds that separate only hidden vertices. Fixing the positions of the hidden vertices in advance can prevent the converse construction. The [elimination of internal sites](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L674-L691) is why the branch index contributes a term on the terminal set.
 
 ## The order of averaging and summation
 
@@ -104,8 +106,8 @@ $$
 
 This gives a check on optimization accuracy independent of the search procedure. The [Rust program](../compute/triangle.rs) minimizes the convex expression including boundary placements. The [C++ calculation](../compute/example.cpp) evaluates the analytic optimizer through the [C interface](../compute/geometry.h). See [build commands and input format](../compute/README.md). The network description occupies four rows of data.
 
-For the [independent two-stream regression model](learning.md), the same bound implies a relative population loss of at least $1-3\cdot2^{-5h}$. For pure-state approximation, it constrains fidelity to a specific product of shared labels. The argument requires that target structure. The [ground-state construction](peps.md) addresses a different, Hamiltonian-defined class.
+For the [independent two-stream regression model](learning.md), the same bound implies a relative population loss of at least $1-3\cdot2^{-5h}$. For pure-state approximation, it constrains fidelity to a specific product of shared labels. The argument requires that target structure. The [ground-state construction](../notes/peps.md) addresses a different, Hamiltonian-defined class.
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 20 · Two-stream learning and fidelity](learning.md)  ·  [22 · From an area law to a PEPS →](peps.md)
+[All chapters](../README.md#reading-order) · [← 20 · Two-stream learning and fidelity](learning.md) · [26 · Two pairings and a missing third](pairings.md) →

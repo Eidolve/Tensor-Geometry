@@ -19,7 +19,7 @@
 ["equation","","sections/02-reduction.tex",189,191,["eq:torsion-assumption"],[]],
 ["subsection","Coefficient, character, and measure conventions","sections/02-reduction.tex",199,199,["sec:conventions"],[]],
 ["section","A tame deformation and its Selmer length","sections/03-tame-deformation.tex",1,1,["sec:tame"],[]],
-["subsection","The undeformed Selmer spaces at the two places above pp","sections/03-tame-deformation.tex",29,29,[],[]],
+["subsection","The undeformed Selmer spaces at the two places above p","sections/03-tame-deformation.tex",29,29,[],[]],
 ["equation","","sections/03-tame-deformation.tex",44,46,["eq:away-p-vanishing"],[]],
 ["lemma","","sections/03-tame-deformation.tex",63,77,["lem:base-green"],[]],
 ["equation","","sections/03-tame-deformation.tex",70,74,["eq:base-green-bases"],[]],

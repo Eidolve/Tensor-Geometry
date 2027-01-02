@@ -1,16 +1,16 @@
-# Why a spectral flat is Euclidean, and why its diagonals cost mean width
+# Why a spectral flat is Euclidean, and how mean width determines its diagonals
 
-Two independent wires can be decomposed into a sum of two tensors, each easy across a different cut. The tradeoff between the two ranks imposes a parallelogram identity on every normed plane that could support a spectral system. The direction of reasoning will eventually reverse. Once a Euclidean plane is known to exist, its prices give the sharp lower bound on those same ranks.
+Two independent wires can be decomposed into a sum of two tensors, each easy across a different cut. The tradeoff between the two ranks imposes a parallelogram identity on every normed plane that could support a spectral system. The direction of reasoning will eventually reverse. Once a Euclidean plane is known to exist, its evaluations give the sharp lower bound on those same ranks.
 
 This chapter uses the [placement and sum laws](spectrum.md). It separates three conclusions of the [Euclidean geometry manuscript](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L39-L107).
 
 - Every complete geodesic spectral space has nonpositive curvature in the CAT(0) sense.
-- Every spectral system on a **whole Euclidean flat** charges the same amount for sharing a given label among finitely many sites there.
-- Given flats of unbounded dimension, one can choose a price system invariant under all Hilbert-space isometries for every tensor. This is an existence assertion for general tensors. The preceding uniqueness statement applies to shared labels.
+- Every spectral system on a **whole Euclidean flat** assigns the same value to a given shared label among finitely many sites there.
+- Given flats of unbounded dimension, one can choose a system of functionals invariant under all Hilbert-space isometries for every tensor. This is an existence assertion for general tensors. The preceding uniqueness statement applies to shared labels.
 
 The [existence of the flats](flat-existence.md) requires a separate dimension argument.
 
-## Two cheap crossings
+## Two crossing estimates
 
 Write $E_{ab}(d)$ for a wire of dimension $d$. The [shifted crossing theorem](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L14-L46) takes $t,u>0$, $S=t^2+u^2$, and $-S<\delta<S$. For a sequence of dimensions satisfying $\log_2 d_X=nt+o(n)$ and $\log_2 d_Y=nu+o(n)$ it constructs
 
@@ -84,7 +84,7 @@ $$
 
 Both $A_\pm$ are positive in this case, and $A_\pm^2\le(t+u)^2\le 2S$. The interval gives a legal shift. Choose unit vectors $z_\pm$ maximizing $tf\pm ug$. Place the terminals at $x,-x,y,-y$. Each cut can use separate centers at $\pm\epsilon z_\pm$. All terminals and centers must be realized together, with the same scale $\sigma$.
 
-Dividing the price of each summand by $2n\sigma$ gives the bound
+Dividing the value of each summand by $2n\sigma$ gives the bound
 
 $$
 t\|x-\epsilon z_\pm\|+u\|\pm y-\epsilon z_\pm\|
@@ -137,7 +137,7 @@ $$
 
 This leaves a common independent $v$. Closure gives $H(T')+\delta(I)\log_2 q\le H(T)+\delta(I\cup\{z\})\log_2 L$. Use alphabet size $q^m$ on the $m$th tensor power and divide by $m$. The fixed factor in $L$ disappears. For a singleton $I$ the direct wire suffices. Applying the result successively to diagonals gives submodularity for intersecting sets.
 
-## Why the whole convex hull is priced by one Gaussian maximum
+## Why one Gaussian maximum determines the whole convex hull
 
 Let $K$ be the convex hull of a finite collection of sites in a Euclidean flat. Write $s_K(g)=\max_{x\in K}\langle g,x\rangle$. The [flat law](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex#L140-L173) states
 
@@ -148,7 +148,7 @@ $$
 
 The normalization follows from $\sqrt{2\pi}\mathbb E(G_1)_+=1$. Here are the steps that force this formula.
 
-**Convexification and dilation.** Inserting another copy at a vertex costs zero. Convexity in the new position gives the same upper bound throughout the hull, and discarding a copy gives the reverse bound. A common translation along a line yields a convex function bounded above by the cost of sending all legs from one site, hence constant. For every nonzero tensor $H(T;tx)/t$ is nondecreasing in $t>0$ by convexity and vanishing at zero. The limits at zero and infinity give homogeneous systems after normalization and compactness. It suffices to identify the diagonal price at both endpoints. See [homogenization](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex#L12-L36) and the [return to the original scale](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex#L232-L245).
+**Convexification and dilation.** Inserting another copy at a vertex costs zero. Convexity in the new position gives the same upper bound throughout the hull, and discarding a copy gives the reverse bound. A common translation along a line yields a convex function bounded above by the cost of sending all legs from one site, hence constant. For every nonzero tensor $H(T;tx)/t$ is nondecreasing in $t>0$ by convexity and vanishing at zero. The limits at zero and infinity give homogeneous systems after normalization and compactness. It suffices to identify the diagonal value at both endpoints. See [homogenization](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex#L12-L36) and the [return to the original scale](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/ew.tex#L232-L245).
 
 **Minkowski sums.** For each pair of vertices $x_i,y_j$ of $K,L$, place a leg first at $x_i$, then at $y_j$. Midpoint placement and homogeneity give subadditivity for $K+L$. Monotonicity and containment in translates enlarged by a small fixed cube now give Lipschitz dependence on Hausdorff distance. Add $m$ overlapping translates of the vertex set of $K$ in direction $v$. Submodularity gives
 
@@ -172,16 +172,16 @@ All inequalities are equalities. This proves [additivity along triangles](https:
 
 Write a uniform approximation of $s_K$ as $s_{P_+}-s_{P_-}$ by grouping positive and negative coefficients into Minkowski sums of scaled triangles. Then $K+P_-$ is close to $P_+$. Triangle additivity and continuity give $\delta(K)=W(K)$. Both endpoint systems therefore agree on diagonals, forcing the value at every intermediate dilation.
 
-The extra price of copying a bit from $K$ to $z$ is bounded by $\sqrt{2\pi}\,\mathbb E(\langle G,z\rangle-s_K(G))_+$. On the hull this vanishes. For a diagonal it is the exact increase. On a planar polygon the projected length equals half the sum of absolute edge projections, giving half the perimeter.
+The additional contribution of copying a bit from $K$ to $z$ is bounded by $\sqrt{2\pi}\,\mathbb E(\langle G,z\rangle-s_K(G))_+$. On the hull this vanishes. For a diagonal it is the exact increase. On a planar polygon the projected length equals half the sum of absolute edge projections, giving half the perimeter.
 
 ## One invariant system and a sharp rank exponent
 
-Assume now the [existence of arbitrarily large flats](flat-existence.md). For general tensors there is no reason that a chosen flat already has rotationally invariant prices. The [Hilbert-space construction](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L12-L104) enforces approximate equality simultaneously on any finite family of congruent placements. Map their common finite-dimensional span by $A=G/\sqrt N$ with independent standard Gaussian entries. Congruent placements have equal expected prices by rotation invariance of $G$ and translation invariance of the prices. The movement bound gives a Lipschitz constant at most $N^{-1/2}\sum_i(\log_2 q_i)\|x_i\|$. Each variance is $O(1/N)$ by rotating a Gaussian toward an independent copy and integrating the squared directional derivative. A single draw realizes all comparisons to the desired precision. Since $A^*A\to I$ in fixed input dimension, polar correction produces an isometry with vanishing change to those prices.
+Assume now the [existence of arbitrarily large flats](flat-existence.md). For general tensors there is no reason that a chosen flat already has rotationally invariant functionals. The [Hilbert-space construction](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L12-L104) enforces approximate equality simultaneously on any finite family of congruent placements. Map their common finite-dimensional span by $A=G/\sqrt N$ with independent standard Gaussian entries. Congruent placements have equal expected values by rotation invariance of $G$ and translation invariance of the values. The movement bound gives a Lipschitz constant at most $N^{-1/2}\sum_i(\log_2 q_i)\|x_i\|$. Each variance is $O(1/N)$ by rotating a Gaussian toward an independent copy and integrating the squared directional derivative. A single draw realizes all comparisons to the desired precision. Since $A^*A\to I$ in fixed input dimension, polar correction produces an isometry with vanishing change to those values.
 
 Compactness over finite families and tolerances gives one limiting system. This avoids averaging logarithms directly, which can destroy the direct-sum law. For each fixed tensor the resulting placement function is a seminorm modulo common translation. Every linear contraction on a finite span is a convex combination of orthogonal transformations by singular value decomposition and random diagonal signs. Hence [bounded linear maps satisfy](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L117-L137) $H(T;Lx)\le\|L\| H(T;x)$.
 
-Return to the crossing at zero shift. Place the terminals at $\pm e_1,\pm e_2$. If both ranks had exponent $\rho< a=\sqrt{t^2+u^2}$, place the centers for the two cuts in directions $(te_1\pm ue_2)/a$ at displacement $\epsilon$. Each normalized price would be at most $t+u-\epsilon(a-\rho)+O(\epsilon^2)+o(1)$. The sum cannot pay for the original wires. The same obstruction holds in fixed-format Zariski closure at each $n$. Thus the [optimal common exponent](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L138-L183) for the constructed dimensions equals $\sqrt{t^2+u^2}$. The algebra that forced a Euclidean plane is optimal by the geometry it forced.
+Return to the crossing at zero shift. Place the terminals at $\pm e_1,\pm e_2$. If both ranks had exponent $\rho< a=\sqrt{t^2+u^2}$, place the centers for the two cuts in directions $(te_1\pm ue_2)/a$ at displacement $\epsilon$. Each normalized value would be at most $t+u-\epsilon(a-\rho)+O(\epsilon^2)+o(1)$. The resulting upper bound is smaller than the value of the original wires. The same obstruction holds in fixed-format Zariski closure at each $n$. Thus the [optimal common exponent](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/hilbert.tex#L138-L183) for the constructed dimensions equals $\sqrt{t^2+u^2}$. The algebra that forced a Euclidean plane is optimal by the geometry it forced.
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 02 · Strassen comparison](spectrum.md)  ·  [04 · Existence in every dimension →](flat-existence.md)
+[All chapters](../README.md#reading-order) · [← 02 · Strassen comparison](spectrum.md) · [04 · Existence in every dimension](flat-existence.md) →

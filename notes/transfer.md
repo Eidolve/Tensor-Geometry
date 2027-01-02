@@ -1,12 +1,12 @@
 # Transferring a spectral deficit across places
 
-[Arithmetic tensor geometry, Part IV](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5558-L5593) asks how cheaply the same algebraic tensor can be represented at different places. At a distinguished complex embedding it almost copies labels. Elsewhere it admits an unusually accurate approximation with a lower geometric price. A field trace brings these two statements into a single vector space. Divisibility controls one error of the [two-error inequality](arithmetic.md), ordinary norm controls the other.
+[Arithmetic tensor geometry, Part IV](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5558-L5593) asks how small a representation of the same algebraic tensor can be at different places. At a distinguished complex embedding it almost copies labels. Elsewhere it admits an unusually accurate approximation with a smaller logarithmic value. A field trace brings these two statements into a single vector space. Divisibility controls one error of the [two-error inequality](arithmetic.md), ordinary norm controls the other.
 
-The order of the proof matters. We first isolate the contradiction needed over the rationals. We then construct the relevant rational tensor in two different ways. Finally we derive a price deficit from a restriction on memory access. That last calculation can be read independently.
+The order of the proof matters. We first isolate the contradiction needed over the rationals. We then construct the relevant rational tensor in two different ways. Finally we derive a deficit in the logarithmic value from a restriction on memory access. That last calculation can be read independently.
 
 ## A uniform bound that survives a change of radix
 
-All logarithms here are binary. Let $J$ grow, use $\mathrm{poly}$ for fixed polynomial bounds in $J$, and take $P$ superpolynomial with $\log P\le\mathrm{poly}$. The target $X$ is a nonempty product of shared labels $D_{R_j}(d_j)$ on sites $S$, with $1\le\Delta(S)\le3$ and polynomial log entry count. Write $\mathcal P$ for the supremum of log prices over the compatible whole-plane functionals. Three [rules of calculation](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5611-L5675) will do most of the work.
+All logarithms here are binary. Let $J$ grow, use $\mathrm{poly}$ for fixed polynomial bounds in $J$, and take $P$ superpolynomial with $\log P\le\mathrm{poly}$. The target $X$ is a nonempty product of shared labels $D_{R_j}(d_j)$ on sites $S$, with $1\le\Delta(S)\le3$ and polynomial log entry count. Write $\mathcal P$ for the supremum of logarithmic values over the compatible whole-plane functionals. Three [rules of calculation](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5611-L5675) will do most of the work.
 
 $$
 \begin{aligned}
@@ -19,7 +19,7 @@ $$
 
 The first equality holds because every functional gives the same answer on those factors. The second uses the same maximization problem at every copy. For unequal factors only subadditivity is needed. For the last inequality take a block direct sum and fold its blocks onto the common sites.
 
-A convenient consequence concerns a Laurent family whose lowest nonzero coefficient is $V_0$. Suppose all nonzero parameter values have price at most $u$, and the exponent range has length $D$. In the $k$th power the lowest coefficient is $V_0^{\otimes k}$. Shift to a polynomial and interpolate from $kD+1$ nonzero points. The last two rules give
+A convenient consequence concerns a Laurent family whose lowest nonzero coefficient is $V_0$. Suppose all nonzero parameter values have value at most $u$, and the exponent range has length $D$. In the $k$th power the lowest coefficient is $V_0^{\otimes k}$. Shift to a polynomial and interpolate from $kD+1$ nonzero points. The last two rules give
 
 $$
 \mathcal P(V_0)\le u+\frac{\Delta(S)\log(kD+1)}{k}.
@@ -33,7 +33,7 @@ $$
 \mathcal P(\Phi(z'))\le u\qquad\text{for every complex parameter tuple }z'.
 $$
 
-An individual evaluation could owe its price to accidental cancellation. The proof will replace the radix in *all* binary expansions by an indeterminate. This explains why a circuit's shared parameters have to encode its dependence restrictions across the whole family.
+An individual evaluation could have a small value because of accidental cancellation. The proof will replace the radix in *all* binary expansions by an indeterminate. This explains why a circuit's shared parameters have to encode its dependence restrictions across the whole family.
 
 ### The forbidden rational decomposition
 
@@ -66,7 +66,7 @@ Choose $B$ large enough that $tg$ dominates the fixed losses. This order of choi
 
 ## One multiplier for all places
 
-Let $r=[K:\mathbb Q]$ and $d_v=[K_v:\mathbb Q_{v_0}]/r$. Assume the logarithms of the degree and root discriminant are polynomially bounded. Put $h_v(A)=\log\max(1,\max_i |A_i|_v)$. Joint size adds the maximum archimedean $h_v$ to the weighted sum at finite places. Entries with a common denominator ideal pay for it once.
+Let $r=[K:\mathbb Q]$ and $d_v=[K_v:\mathbb Q_{v_0}]/r$. Assume the logarithms of the degree and root discriminant are polynomially bounded. Put $h_v(A)=\log\max(1,\max_i |A_i|_v)$. Joint size adds the maximum archimedean $h_v$ to the weighted sum at finite places. Entries with a common denominator ideal contribute only one denominator term.
 
 The [covering lemma](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5826-L5919) gives a field element in prescribed local balls of radii $2^{r_v}$ when
 
@@ -128,9 +128,9 @@ G=\operatorname{Tr}_{K/\mathbb Q}\left(\xi U-\sum_{v\in\Sigma}M_v\right)
 \in 2^q\mathbb Z^{D_X^t}.
 $$
 
-To price $M_v$ at infinity, [interpolate the coefficients](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6344-L6399) first in $b$ using the distinct roots over fixed $a$, then on the positive-measure set of base points. For $b^2=a\ne0$ the remainder $A(a)+bB(a)$ gives $A$ by averaging the two values and $B$ by dividing their difference by $2b$. A single sheet lacks that second equation. In general compact root separation controls the Vandermonde inverse. [Positive-measure interpolation](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6173-L6201) keeps the log multipliers at $O(Pt\log(Pt))$ with $(Pt)^{O(1)}$ terms. Each product costs at most $t(w-g)$. For fixed $B$ choose $C$ so the total error bound $2^{-QJ^C+Q\,\mathrm{poly}\,(1+t)^{O(1)}}$ is negligible. This finishes the same contradiction.
+To bound the value of $M_v$ at infinity, [interpolate the coefficients](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6344-L6399) first in $b$ using the distinct roots over fixed $a$, then on the positive-measure set of base points. For $b^2=a\ne0$ the remainder $A(a)+bB(a)$ gives $A$ by averaging the two values and $B$ by dividing their difference by $2b$. A single sheet lacks that second equation. In general compact root separation controls the Vandermonde inverse. [Positive-measure interpolation](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6173-L6201) keeps the log multipliers at $O(Pt\log(Pt))$ with $(Pt)^{O(1)}$ terms. Each product costs at most $t(w-g)$. For fixed $B$ choose $C$ so the total error bound $2^{-QJ^C+Q\,\mathrm{poly}\,(1+t)^{O(1)}}$ is negligible. This finishes the same contradiction.
 
-A single flattening can replace plane prices in the [archimedean](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6073-L6115) and [finite](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6400-L6446) arguments if one cut already separates the two families. The plane becomes useful when different labels benefit from different routes.
+A single flattening can replace planar functionals in the [archimedean](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6073-L6115) and [finite](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6400-L6446) arguments if one cut already separates the two families. The plane becomes useful when different labels benefit from different routes.
 
 ## Where the strict saving comes from
 
@@ -172,7 +172,7 @@ $$
 =1+2\eta^2h(x)+O(\eta^4),\qquad h(x)=\frac{1-x}{4x}.
 $$
 
-The three-site price averages this with the unit chord. Thus [the target](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6666-L6693) costs $w=N+\eta^2(h_A b_A+h_B b_B)+o(\eta^2n_D)$ with $h_A=1/2,h_B=1/8$.
+The three-site value averages this with the unit chord. Thus [the target](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6666-L6693) costs $w=N+\eta^2(h_A b_A+h_B b_B)+o(\eta^2n_D)$ with $h_A=1/2,h_B=1/8$.
 
 Route half of each label along the chord. The remaining halves visit the points where needed. Undo the translation of $F$ at $R=(b-\delta,\eta(b-\delta)/2)$ on the segment from the origin to the start of B. Undo that of $E$ at the start of B. These resets act as identities in the original basis. The [detours](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6593-L6665) are A then B for $E$, A then $R$ for $F$, $R$ then B for $C$, and $R$ alone for $D$. The auxiliary space visits all three.
 
@@ -234,4 +234,4 @@ Over $O(s^5)$ strips this is $O(s^{-306})$, far below the geometric gain. Boundi
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 13 · Code and basis formulas](formulas.md)  ·  [15 · Periods and monodromy →](periods.md)
+[All chapters](../README.md#reading-order) · [← 13 · Code and basis formulas](formulas.md) · [15 · Periods and monodromy](periods.md) →

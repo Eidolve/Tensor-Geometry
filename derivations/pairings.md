@@ -1,8 +1,10 @@
 # Two pairings and a missing third
 
+**Repository derivation** · [Overview](README.md)
+
 How much can two independent matrix products recover of a third pairing? There are three answers worth computing. They measure the information available to a single cut, to all Euclidean placements in the shared-label bound, and to the actual network. Already on four terminals the three answers have different asymptotics.
 
-The geometric input is the [correlation estimate](correlation.md) with [one placement shared across branches](cuts.md). The optimization over placements, the projection argument and the regression application below are deductions in this guide. The geometric calculation uses the [shared-label theorem](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2418) in finite-dimensional Euclidean flats. The projection proof is independent of that theorem.
+The geometric input is the [correlation estimate](../notes/correlation.md) with [one placement shared across branches](cuts.md). The optimization over placements, the projection argument and the regression application below are deductions in this guide. The geometric calculation uses the [shared-label theorem](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2418) in finite-dimensional Euclidean flats. The projection proof is independent of that theorem.
 
 ## A bilinear layer with a fixed output order
 
@@ -39,7 +41,7 @@ $$
 A=d_{12}+d_{34},\qquad B=d_{13}+d_{24},\qquad D_0=d_{14}+d_{23}.
 $$
 
-The two branch budgets are $A\log_2 q$ and $B\log_2 q$. The target price is $D_0\log_2 q$. From the [direct sum calculation](correlation.md) the squared cosine is bounded above by the following quantity, clipped at one,
+The two branch budgets are $A\log_2 q$ and $B\log_2 q$. The target value is $D_0\log_2 q$. From the [direct sum calculation](branch-sums.md) the squared cosine is bounded above by the following quantity, clipped at one,
 
 $$
 U=q^{(A-D_0)/W}+q^{(B-D_0)/W},\qquad W>0.
@@ -174,4 +176,4 @@ A useful extension is immediate. Allow a separate square-integrable function of 
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 25 · What citations imply](context.md) · [27 · Arithmetic sections →](synthetic.md)
+[All chapters](../README.md#reading-order) · [← 21 · Cuts and mixtures](cuts.md) · [33 · Rank and simultaneous accuracy](matrix-precision.md) →

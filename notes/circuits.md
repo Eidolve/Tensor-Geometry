@@ -1,6 +1,6 @@
-# How one price can compare incompatible decompositions
+# How one functional can compare incompatible decompositions
 
-A flattening is a rank test after a specific split of the tensor legs. A sum of circuit outputs need not respect any common split. The first two papers let each summand choose its own cheap placement of **intermediate** indices while forcing all summands to deliver to the same terminals. A third paper uses the difference between the price of independent labels and a single common label to bound a family of sets.
+A flattening is a rank test after a specific split of the tensor legs. A sum of circuit outputs need not respect any common split. The first two papers let each summand choose its own minimizing placement of **intermediate** indices while forcing all summands to deliver to the same terminals. A third paper uses the difference between the value of independent labels and a single common label to bound a family of sets.
 
 ## One state sum and three computation models
 
@@ -32,7 +32,7 @@ $$
 H(\text{summand})\le2ew-\lambda(w\sqrt b-\log_2R)+ew\lambda^2.
 $$
 
-If $\log_2R<w\sqrt b/2$, choosing $\lambda=\sqrt b/(4e)$ saves at least $wb/(16e)$ for **every** summand. An ordinary sum of at most $2^d$ terms adds at most $O(d\sqrt{\log(2d)})$, from the mean width of the fixed terminal set. For $1\le e\le2d$ and $2\le d\le w^{1/3}$ this overhead is eventually smaller. Closed price sublevels carry the contradiction to border limits. The drop from $|\partial C|$ to $\sqrt{|\partial C|}$ pays for compatibility across many cuts.
+If $\log_2R<w\sqrt b/2$, choosing $\lambda=\sqrt b/(4e)$ saves at least $wb/(16e)$ for **every** summand. An ordinary sum of at most $2^d$ terms adds at most $O(d\sqrt{\log(2d)})$, from the mean width of the fixed terminal set. For $1\le e\le2d$ and $2\le d\le w^{1/3}$ this overhead is eventually smaller. Closed sublevel sets of the functional carry the contradiction to border limits. The drop from $|\partial C|$ to $\sqrt{|\partial C|}$ enforces compatibility across many cuts.
 
 ### Why the three separations require different cuts
 
@@ -49,7 +49,7 @@ $$
 
 Boundary at most $u$ yields at most $2\binom{2(h-1)+u}{u}$ sizes by counting positive and negative changes. For $u$ a sufficiently small constant times $h$, this misses a size $k$. Every cut of that size crosses $\Omega(h)$ edges. A subtree with $h$ of order $\log\log n$ suffices.
 
-**Path.** Every cardinality occurs as a prefix. The [formula decomposition](https://github.com/openai/math/blob/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/build/path.tex#L35-L108) records the first product that splits a nonempty slot set into two nonempty parts. Recursing gives an ordered tree of slots. For a split $s$, leaves in its descendant set $B_s$ share a gate address of length $\ell_s$. Each leaf path pays $\sum_{s:v\in B_s}\ell_s\le h$ at formula depth $h$. Shapes, orders and length lists cost at most $4^dd!(h+1)^{d-1}$ terms. Actual address choices are sent as shared labels within a term.
+**Path.** Every cardinality occurs as a prefix. The [formula decomposition](https://github.com/openai/math/blob/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/build/path.tex#L35-L108) records the first product that splits a nonempty slot set into two nonempty parts. Recursing gives an ordered tree of slots. For a split $s$, leaves in its descendant set $B_s$ share a gate address of length $\ell_s$. Each leaf path contributes $\sum_{s:v\in B_s}\ell_s\le h$ at formula depth $h$. Shapes, orders and length lists cost at most $4^dd!(h+1)^{d-1}$ terms. Actual address choices are sent as shared labels within a term.
 
 For each dyadic $k\le d/2$, [group maximal subtrees](https://github.com/openai/math/blob/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/build/path.tex#L120-L181) of size at most $k$ in leaf order into clusters of sizes $[k,2k)$ except possibly the last. Move each supplier by $\lambda z_v$, where
 
@@ -63,7 +63,7 @@ $$
 C\sum_{k<b}\frac{k}{d}\sqrt{\log(2+b/k)}=O(b/d).
 $$
 
-All address labels together cost $O(\lambda h)$ by summing the leaf budgets. Against this, the wires save $\Omega(w\lambda\log d)-ew\lambda^2$. Choosing $\lambda$ a small multiple of $(\log d)/d$ rules out small depth $h\ll w\log d$ after paying for summation. [Balancing and projection](https://github.com/openai/math/blob/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/build/path.tex#L184-L246) transfer the result to formula size on the long path.
+All address labels together cost $O(\lambda h)$ by summing the leaf budgets. Against this, the wires save $\Omega(w\lambda\log d)-ew\lambda^2$. Choosing $\lambda$ a small multiple of $(\log d)/d$ rules out small depth $h\ll w\log d$ after including the summation term. [Balancing and projection](https://github.com/openai/math/blob/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/build/path.tex#L184-L246) transfer the result to formula size on the long path.
 
 ## A dichotomy for Hamiltonian cycle and the permanent
 
@@ -104,7 +104,7 @@ $$
 
 In a one-dimensional supply problem complementary exterior powers pair in dimension $\binom{\ell}{p}$. At $u=p/\ell$ the maximum of $r h(u)-a u$ with entropy in nats occurs at $u=(1+\exp(a/r))^{-1}$. This links a rank threshold to the logistic tail. A [fixed binary tensor](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/packing.tex#L100-L167) admits row restrictions after placement, allowing the proof to select suitable minors without changing the original hard instance.
 
-For row cost scale $w$, moving the suppliers to $\tau Z$ saves at first order $\tau(cwd/\sqrt{\log d}-\log R)$ and costs $O(wd\tau^2(\log d+\log L))$ at second order. The [diagonal price bound](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/prices.tex#L199-L274) charges $O(\sqrt{\log d})$ per shared summation bit even though the whole placement need not be flat. With all balanced layouts $\log L=O(d)$, take $\tau$ a small multiple of $1/(d\sqrt{\log d})$. Then $w$ a sufficiently large multiple of $d(\log d)^{3/2}$ covers summation. [Grouping powers by rows](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/comparison.tex#L1-L27) multiplies the exponent while keeping degree $d$.
+For row cost scale $w$, moving the suppliers to $\tau Z$ saves at first order $\tau(cwd/\sqrt{\log d}-\log R)$ and costs $O(wd\tau^2(\log d+\log L))$ at second order. The [diagonal bound](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/prices.tex#L199-L274) contributes $O(\sqrt{\log d})$ per shared summation bit even though the whole placement need not be flat. With all balanced layouts $\log L=O(d)$, take $\tau$ a small multiple of $1/(d\sqrt{\log d})$. Then $w$ a sufficiently large multiple of $d(\log d)^{3/2}$ covers summation. [Grouping powers by rows](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/comparison.tex#L1-L27) multiplies the exponent while keeping degree $d$.
 
 ### With ports
 
@@ -134,7 +134,7 @@ $$
 
 a contradiction. Characteristic zero is handled by prime specialization of finite data. The two branches return to the same polynomials via [sparse projections](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/build/gadgets.tex#L1-L54) from weighted Boolean verifiers, with unique extensions of accepted guesses. The resulting complexity statement concerns formal arithmetic circuits.
 
-## Sunflowers and the price of agreement
+## Sunflowers and agreement across coordinates
 
 [An exponential bound for sunflowers](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/intro.tex#L1-L65) bounds any family of distinct sets of size at most $k$ containing no $r$ distinct members with a common pairwise intersection, for $r\ge3$. Writing $H=\log_2(2r)$ and $L=\log_2(2H)$, its size is at most
 
@@ -146,21 +146,21 @@ Private padding makes every set have size $k$. A random $k$-coloring retains an 
 
 For $N$ words give each group $P_i$ an independent word label. Normalize diagonal rates by $w(P)=\delta(P)/\delta(S)$. If $\rho=w(\bigcup_iP_i)-\sum_i w(P_i)>0$, the [diagonal comparison](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/words.tex#L134-L164) gives $\rho\log_2N\le kf$ for net cost at most $f$ per column. The hard part is keeping $f$ bounded as the alphabet grows.
 
-### Why the cost of voting can be almost returned
+### Why the voting step has small net contribution
 
-A [degree tensor](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/vote.tex#L19-L90) $W_m(C)$ keeps total degree $m-1$. In positive characteristic $p$ take $m$ a power of $p$. Extract the coefficient of $t^{m-1}$ from the product modulo $t^m=zt$. At nonzero $z$ interpolation at $m$ distinct roots bounds the price of $V(z)$ by $w(C)\log_2m$. Each reduction by $m-1$ degrees contributes one factor $z$, hence $V(0)=W_m$ and $V'(0)=W_{2m-1}$ in the corresponding local ranges.
+A [degree tensor](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/vote.tex#L19-L90) $W_m(C)$ keeps total degree $m-1$. In positive characteristic $p$ take $m$ a power of $p$. Extract the coefficient of $t^{m-1}$ from the product modulo $t^m=zt$. At nonzero $z$ interpolation at $m$ distinct roots bounds the value of $V(z)$ by $w(C)\log_2m$. Each reduction by $m-1$ degrees contributes one factor $z$, hence $V(0)=W_m$ and $V'(0)=W_{2m-1}$ in the corresponding local ranges.
 
-To recover the cost one needs equality for the ordinary slot. The [intersecting-set degeneration](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/degree.tex#L29-L110) uses $t^m=u^m=0$ and replaces one local variable by $t+zu$. Frobenius makes this change compatible with the quotient. At zero the two factors belong to the union and intersection. Thus the unnormalized price divided by $\log_2m$, denoted $f$, is submodular on intersecting sets. Repeated translation gives
+To recover the cost one needs equality for the ordinary slot. The [intersecting-set degeneration](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/degree.tex#L29-L110) uses $t^m=u^m=0$ and replaces one local variable by $t+zu$. Frobenius makes this change compatible with the quotient. At zero the two factors belong to the union and intersection. Thus the unnormalized value divided by $\log_2m$, denoted $f$, is submodular on intersecting sets. Repeated translation gives
 
 $$
 N\|v\|\le f(K+[0,Nv])\le f(K)+N[f(K+[0,v])-f(K)] .
 $$
 
-Dividing by $N$ and using the subadditive upper bound makes addition of a segment increase the price by exactly its length. Rotation averaging converts a convex body to a ball, itself a limit of segment sums. Convexity and the original upper bound then pin the rate to mean width.
+Dividing by $N$ and using the subadditive upper bound makes addition of a segment increase the value by exactly its length. Rotation averaging converts a convex body to a ball, itself a limit of segment sums. Convexity and the original upper bound then pin the rate to mean width.
 
 For [majority voting](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/vote.tex#L95-L153) allocate one slot per symbol. Sum over terms with one differentiated slot and report that symbol's projection. For $z\ne0$ the derivative multiplies an entry by $(\sum_i e_i-(m-1))/((m-1)z)$, a sum of local operators. Each summand needs one wire to the destination. Summing over voters costs another $\log_2|C|$, and specialization preserves the bound.
 
-For $n$ active voters take $a=\lfloor n/2\rfloor+1$, $m\ge100(n+1)^2$ and $d=\lfloor(m-1)/a\rfloor+1$. Each voter lowers the degree in its chosen slot by $d$. A majority consumes $ad>m-1$, so only differentiation of the winning slot survives. Yet $nd\le2(m-1)$, allowing the derivative slot to support unanimity. Unused slots return their original price. This estimates a **net tensor price**, with no claim of an ordinary one-wire communication protocol.
+For $n$ active voters take $a=\lfloor n/2\rfloor+1$, $m\ge100(n+1)^2$ and $d=\lfloor(m-1)/a\rfloor+1$. Each voter lowers the degree in its chosen slot by $d$. A majority consumes $ad>m-1$, so only differentiation of the winning slot survives. Yet $nd\le2(m-1)$, allowing the derivative slot to support unanimity. Unused slots return their original value. This estimates a **net change in the tensor functional**, with no claim of an ordinary one-wire communication protocol.
 
 ### Removing dependence on alphabet size
 
@@ -172,4 +172,4 @@ Finally [the quantitative bound](https://github.com/openai/math/blob/main/prepri
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 07 · Rectangular shapes](rectangles.md)  ·  [09 · Fourier transforms and tapes →](fourier.md)
+[All chapters](../README.md#reading-order) · [← 07 · Rectangular shapes](rectangles.md) · [42 · Depth-five circuits](depth-five.md) →

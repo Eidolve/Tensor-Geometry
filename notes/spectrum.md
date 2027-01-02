@@ -1,6 +1,6 @@
 # From tensor restrictions to geodesics
 
-How much can a family of legal local transformations tell us about distance? Start with a finite set of laboratories. Give each a vector space over a field $k$ and allow it to perform any linear map on all the indices it owns. A binary wire lets the laboratories at its ends share one bit. The price of this wire defines a distance. Recovering a point halfway between two laboratories will require preserving the prices of **every old tensor**, including tensors with arbitrarily many indices at the original laboratories.
+How much can a family of legal local transformations tell us about distance? Start with a finite set of laboratories. Give each a vector space over a field $k$ and allow it to perform any linear map on all the indices it owns. A binary wire lets the laboratories at its ends share one bit. The logarithmic value of this wire defines a distance. Recovering a point halfway between two laboratories will require preserving the values of **every old tensor**, including tensors with arbitrarily many indices at the original laboratories.
 
 These notes follow [OpenAI's Euclidean geometry manuscript](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex#L1-L58). Logs in this chapter are base two. The first half develops an algebraic converse. The second uses that converse to insert sites and move indices jointly. The [next chapter](rigidity.md) obtains the much stronger squared-distance law.
 
@@ -17,7 +17,7 @@ H(X\otimes Y)=H(X)+H(Y),\qquad
 2^{H(X+Y)}\le 2^{H(X\oplus Y)}=2^{H(X)}+2^{H(Y)}.
 $$
 
-The same tensor can be **placed** differently by reassigning its indices to sites. The coefficient array remains fixed. Invertible local basis changes preserve the price since both directions are restrictions. A global change of coordinates that mixes distinct sites need not be local.
+The same tensor can be **placed** differently by reassigning its indices to sites. The coefficient array remains fixed. Invertible local basis changes preserve the value since both directions are restrictions. A global change of coordinates that mixes distinct sites need not be local.
 
 ## Wires and the scale of a subset
 
@@ -59,7 +59,7 @@ e\log\sum_{i=1}^m 2^{H(T_i)/e}
 \le \max_i H(T_i)+e\log m .
 $$
 
-Only the **output** width is paid on the sum. The same spectral system must value every term. Different cut ranks, chosen separately to make each term look small, do not justify such a bound.
+The sum contributes a term involving only the **output** width. The same spectral system must value every term. Different cut ranks, chosen separately to make each term look small, do not justify such a bound.
 
 ## The converse for strict inequalities
 
@@ -104,7 +104,7 @@ $$
 
 Take $n\to\infty$ before $m\to\infty$ since $[L:k]$ may depend on $m$. This contradicts separation. Changing characteristic requires additional work.
 
-[Zariski closure](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L133-L150) preserves a uniform price upper bound at fixed placement and format. If the ambient dimension is $D$, the image of $T\mapsto T^n$ spans at most $\binom{n+D-1}{D-1}$ dimensions by counting monomials. Linear relations on these powers extend to the closure. Any power of a point in the closure is therefore an ordinary sum of at most this many scaled powers of points in the original set. Divide the logarithmic cost by $n$. The error vanishes for fixed $D$. A growing format needs its own estimate.
+[Zariski closure](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L133-L150) preserves a uniform upper bound on the functional at fixed placement and format. If the ambient dimension is $D$, the image of $T\mapsto T^n$ spans at most $\binom{n+D-1}{D-1}$ dimensions by counting monomials. Linear relations on these powers extend to the closure. Any power of a point in the closure is therefore an ordinary sum of at most this many scaled powers of points in the original set. Divide the logarithmic cost by $n$. The error vanishes for fixed $D$. A growing format needs its own estimate.
 
 ## Where a new site can go
 
@@ -132,7 +132,7 @@ $$
 D_jL_i+L_iD_j=\delta_{ij}I
 $$
 
-survives in characteristic two. With $Q=q^n$, $R=\binom Qb$, $R_\pm=\binom Q{b\pm1}$, run the two operator orders on level $b$ and add. The new index $i$ sits at $C$. In one order the old index is at $B$, in the other at $A$. The sum recovers $T_C^n E_{AB}(R)$. Cancelling its auxiliary wire price gives the [one-index estimate](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L407-L493)
+survives in characteristic two. With $Q=q^n$, $R=\binom Qb$, $R_\pm=\binom Q{b\pm1}$, run the two operator orders on level $b$ and add. The new index $i$ sits at $C$. In one order the old index is at $B$, in the other at $A$. The sum recovers $T_C^n E_{AB}(R)$. Cancelling its auxiliary wire term gives the [one-index estimate](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/prices.tex#L407-L493)
 
 $$
 F(T_C)^n\le F(T_B)^n(R_+/R)^{(1-t)d}
@@ -150,7 +150,7 @@ $$
 (N_0,\min(N_1,N_0-c)).
 $$
 
-The difference $N_0-N_1$ is clipped from above or below at $c$. Choose $c$ midway between its extremes. Each child halves the range of that difference without increasing the variation bounds on other coordinates. Iterate until each leaf table has coordinate differences varying by at most $\epsilon$. By telescoping, each leaf table is within $r\epsilon$ of a constant plus $r$ one-coordinate functions. All couplings with the prescribed marginals have the same expectation for such functions. Apply independent relocation on the leaves and pay $2r\epsilon$ for comparison with the desired coupling. For fixed $\epsilon$ the depth is fixed, so the logarithmic overhead of adding branches disappears per copy as $n$ grows. Now send $\epsilon$ to zero.
+The difference $N_0-N_1$ is clipped from above or below at $c$. Choose $c$ midway between its extremes. Each child halves the range of that difference without increasing the variation bounds on other coordinates. Iterate until each leaf table has coordinate differences varying by at most $\epsilon$. By telescoping, each leaf table is within $r\epsilon$ of a constant plus $r$ one-coordinate functions. All couplings with the prescribed marginals have the same expectation for such functions. Apply independent relocation on the leaves and add $2r\epsilon$ for comparison with the desired coupling. For fixed $\epsilon$ the depth is fixed, so the logarithmic overhead of adding branches disappears per copy as $n$ grows. Now send $\epsilon$ to zero.
 
 Choosing a common endpoint coin gives
 
@@ -162,4 +162,4 @@ In particular the interval point between given endpoints is unique. Repeated mid
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 01 · One common bit](one-bit.md)  ·  [03 · Euclidean rigidity →](rigidity.md)
+[All chapters](../README.md#reading-order) · [← 01 · One common bit](one-bit.md) · [03 · Euclidean rigidity](rigidity.md) →

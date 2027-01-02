@@ -6,9 +6,9 @@
 python3 examples/overlap.py 15
 ```
 
-The input is the number of bits per target edge. Three branches on the unit triangle with at most twice that many units of wire cost each have squared overlap at most $3/1024$. For the particular full-cut-rank construction the exact squared cosine is $1/12592977311108635295744$. [Derivation](../notes/correlation.md) · [Translation into risk](../notes/learning.md)
+The input is the number of bits per target edge. Three branches on the unit triangle with at most twice that many units of wire cost each have squared overlap at most $3/1024$. For the particular full-cut-rank construction the exact squared cosine is $1/12592977311108635295744$. [Derivation](../derivations/branch-sums.md) · [Translation into risk](../derivations/learning.md)
 
-The function `log_squared_overlap(width, target, budgets)` takes the diagonal width of the output set, the target log price and a nonempty list of upper bounds on branch log prices. Compute all three on the same flat. The return value is the base-two logarithm of an upper bound on squared overlap.
+The function `log_squared_overlap(width, target, budgets)` takes the diagonal width of the output set, the target logarithmic value and a nonempty list of upper bounds on branch logarithmic values. Compute all three on the same flat. The return value is the base-two logarithm of an upper bound on squared overlap.
 
 ## A finite case in the Beal manuscript
 

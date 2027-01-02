@@ -38,7 +38,7 @@ int main() {
     const tg_label word{polygon.data(), polygon.size(), 64};
     std::cout << std::setprecision(12)
               << "Unit-edge dodecagon width  " << tg_planar_width(word.sites, word.count)
-              << "\nPrice of one 64-bit word   " << tg_product_price(&word, 1) << '\n';
+              << "\nLog value of 64-bit label  " << tg_product_price(&word, 1) << '\n';
 
     // Equalize the three contributions to the overlap bound at fixed perimeter.
     double mean_log = 0;

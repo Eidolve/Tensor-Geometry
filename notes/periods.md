@@ -1,8 +1,8 @@
-# From prices at different places to periods and transcendence
+# From local functionals to periods and transcendence
 
 A single algebraic relation can constrain an entire family of evaluations. The difficult step is producing the family. An algebraic conjugation acts on matrix entries defined over a number field. It gives no rule for transporting a chosen branch of a complex logarithm. These eight manuscripts get around this obstacle by first representing relations as linear conditions on objects with arithmetic definitions. The information recovered after transport depends on which operations survive the representation.
 
-This chapter follows the December 11 manuscripts. The theorem statements below are those of the indicated sources. Two running prerequisites are [the price of a shared label](rigidity.md) and [arithmetic tensor comparison](arithmetic.md). The arrows name the particular mathematical input carried forward.
+This chapter follows the December 11 manuscripts. The theorem statements below are those of the indicated sources. Two running prerequisites are [the value of a shared label](rigidity.md) and [arithmetic tensor comparison](arithmetic.md). The arrows name the particular mathematical input carried forward.
 
 ```mermaid
 flowchart TD
@@ -21,9 +21,9 @@ The diagram selects proof dependencies. A shared argument can have different end
 
 ## Adelic comparison for tensors and Hodge filtrations
 
-### A height pays for several local discrepancies
+### One height bounds the sum of local discrepancies
 
-Use the [number field and norm conventions](https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L325-L369) of the manuscript. Let $K$ be totally imaginary, $n_v=[K_v:\mathbb Q_{v_0}]/[K:\mathbb Q]$, and use natural logarithms. Coefficient norm $F_v$ is Euclidean at infinity and the maximum norm at a finite place. Legs at the same planar site may be manipulated together. For a nonzero tensor $T$, the [adelic comparison theorem](https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L386-L445) supplies a geometric price $H$ and, at fixed $\lambda>0$, probability distributions of local prices $P_v$ such that
+Use the [number field and norm conventions](https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L325-L369) of the manuscript. Let $K$ be totally imaginary, $n_v=[K_v:\mathbb Q_{v_0}]/[K:\mathbb Q]$, and use natural logarithms. Coefficient norm $F_v$ is Euclidean at infinity and the maximum norm at a finite place. Legs at the same planar site may be manipulated together. For a nonzero tensor $T$, the [adelic comparison theorem](https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L386-L445) supplies a geometric functional $H$ and, at fixed $\lambda>0$, probability distributions of local functionals $P_v$ such that
 
 $$
 G_v(T)=H(T)+\lambda\log F_v(T)-P_v(T)\ge0,
@@ -33,7 +33,7 @@ $$
 
 Indeed $h(T)=\sum_v n_v\log F_v(T)$ and the comparison supplies a nonnegative sum of $\mathbb E P_v(T)-H(T)$ with the same weights. A scalar contributes exactly $\lambda\log |c|_v$ to $P_v$ and zero to $H$. The scalar case is the product formula.
 
-The coefficient contribution is visible on a shared label of size $q$. The $q$ nonzero coordinates are orthogonal at infinity, giving Euclidean norm $\sqrt q$, and have maximum norm one at finite places. The direct sum parameter is therefore $W(S)+\lambda/2$ at infinity and $W(S)$ elsewhere. Moving a $q$-dimensional leg costs at most its displacement times $\log q$ in either price. Dilating a placement rescales $H$. A nonunit scalar already shows why that homogeneity cannot be imposed on $P_v$.
+The coefficient contribution is visible on a shared label of size $q$. The $q$ nonzero coordinates are orthogonal at infinity, giving Euclidean norm $\sqrt q$, and have maximum norm one at finite places. The direct sum parameter is therefore $W(S)+\lambda/2$ at infinity and $W(S)$ elsewhere. Moving a $q$-dimensional leg costs at most its displacement times $\log q$ under either functional. Dilating a placement rescales $H$. A nonunit scalar already shows why that homogeneity cannot be imposed on $P_v$.
 
 One can sum the gap bounds of several measurements under the *same* local distribution. A separate optimizer at each test could select mutually inconsistent local frames. Later applications need a single embedding that works on a whole list of rows.
 
@@ -193,7 +193,7 @@ For a function vanishing at comparison point $P_N$ on its torsor $T_N$, multiply
 
 Fix an embedding $\iota_p$ of the algebraic numbers into $\mathbb C_p$ and normalize $L(a)=\log_p\iota_p(a)$ by $\log_p p=0$. The [logarithm theorem](https://github.com/openai/math/blob/main/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/build/main.tex#L205-L241) states that all polynomial relations over the algebraic numbers among a finite list of such logarithms are generated by their rational linear relations. The distinction between linear and polynomial relations becomes concrete when a regulator minor contains products of several logarithms.
 
-### A triangular price for copying a bit
+### Copying a bit on a triangle
 
 A [matrix product](https://github.com/openai/math/blob/main/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/build/main.tex#L1782-L1818) has an $n$-bit word and an auxiliary index of size $d_0$ at each endpoint. Each intervening station $i$ must see bit $i$. The desired tensor factors into an endpoint wire and $n$ three-site shared bits. Place the endpoints at $x,y$ and one station at $z$. In the plane the [normalized mean width](https://github.com/openai/math/blob/main/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/build/main.tex#L2033-L2096) equals half the convex hull perimeter. For each direction, total projection variation around a convex polygon is twice its projection range. Taking Gaussian expectation and normalizing a segment to its length proves the formula. The extra cost per bit visible at the third site is
 
@@ -203,7 +203,7 @@ $$
 
 strictly positive off the segment. At $x=(-1/2,0), y=(1/2,0), z=(0,\rho)$ it is $\sqrt{1/4+\rho^2}-1/2$. To second order the saving vanishes as $\rho^2$ when the station approaches the midpoint.
 
-In the manuscript's [repeated-block arrangement](https://github.com/openai/math/blob/main/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/build/main.tex#L1862-L1898), $A_0$ labels remain active, each matrix of order $H_0$ repeating $I_0$ times. The inactive index is shared at the endpoints only. The auxiliary coordinate travels down the chain. The price bound for the main part is
+In the manuscript's [repeated-block arrangement](https://github.com/openai/math/blob/main/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/build/main.tex#L1862-L1898), $A_0$ labels remain active, each matrix of order $H_0$ repeating $I_0$ times. The inactive index is shared at the endpoints only. The auxiliary coordinate travels down the chain. The logarithmic bound for the main part is
 
 $$
 \log_2(A_0 I_0 H_0)+\gamma(\log_2 A_0+2\log_2 H_0).
@@ -230,7 +230,7 @@ $$
 =(\tau,e_*-\gamma)^{\otimes k}-A(\gamma)b_0/u\in\ker\mathcal L_A.
 $$
 
-At $\ell$ the disturbance is at most $|A(\ell)|_p$. At *every* complex sample the direction lies exactly in the same rational hyperplane. The [field trace](https://github.com/openai/math/blob/main/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/build/main.tex#L2580-L2608) combines local models into $T_{\mathrm{id}}^{\otimes t}=A'+Z+E$, with divisible integral $A'$, dyadic $Z$ and small relative Frobenius error $E$. Arithmetic comparison bounds the price deficit of $Z$ by a constant. The triangular surplus on repeated copies forces it to diverge. This is a direct application of the Euclidean shared-label law within a number-theoretic proof.
+At $\ell$ the disturbance is at most $|A(\ell)|_p$. At *every* complex sample the direction lies exactly in the same rational hyperplane. The [field trace](https://github.com/openai/math/blob/main/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/build/main.tex#L2580-L2608) combines local models into $T_{\mathrm{id}}^{\otimes t}=A'+Z+E$, with divisible integral $A'$, dyadic $Z$ and small relative Frobenius error $E$. Arithmetic comparison bounds the deficit in the logarithmic value of $Z$ by a constant. The triangular surplus on repeated copies forces it to diverge. This is a direct application of the Euclidean shared-label law within a number-theoretic proof.
 
 ### Extracting the two regulator ranks
 
@@ -309,7 +309,7 @@ $$
 
 For $n=A d_0$ the lower bound is $A d_0-O_A(1)$. Evaluation at the identity kills every positive step. Transport its small image to enough translates to separate the polynomial space. An upper bound $\mu\le C'd_0$ independent of $A$ contradicts the lower bound.
 
-Compared with complex Schanuel, [two new costs](https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L11907-L11937) appear. The translates span only a finite-index lattice, and the locus carrying Taylor conditions changes with arithmetic scale. Parallel jets in a fixed ambient space keep the required templates fixed. The [embedding selection estimate](https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L6531-L6552) charges distinct calls through
+Compared with complex Schanuel, [two new costs](https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L11907-L11937) appear. The translates span only a finite-index lattice, and the locus carrying Taylor conditions changes with arithmetic scale. Parallel jets in a fixed ambient space keep the required templates fixed. The [embedding selection estimate](https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L6531-L6552) bounds distinct calls through
 
 $$
 1+\log k+\sum_{(V,x)}(1+\log k+h(x))\le\delta k^\alpha ,
@@ -330,8 +330,8 @@ This is $\delta(Y)\le\delta(Z)$, forcing $Y=Z$. The equations now bound the degr
 
 ## How the mechanisms differ
 
-The most direct geometric intervention in these eight texts is the off-segment station. Removing its extra price eliminates the deficit separating two matrix products of the same ambient dimension. The other recurrent intervention is a dimension count on jets. Losing one independent local variable saves an entire power in the number of Taylor constraints. That power becomes decisive only if translated evaluations still separate the space with uniform weight. These arguments identify distinct prerequisites for using the mathematics elsewhere. A proposed computational application would need explicit local maps and compulsory shared labels for the first argument, or a finite jet model with independently accessible translates for the second.
+The most direct geometric intervention in these eight texts is the off-segment station. Removing its additional contribution eliminates the deficit separating two matrix products of the same ambient dimension. The other recurrent intervention is a dimension count on jets. Losing one independent local variable saves an entire power in the number of Taylor constraints. That power becomes decisive only if translated evaluations still separate the space with uniform weight. These arguments identify distinct prerequisites for using the mathematics elsewhere. A proposed computational application would need explicit local maps and compulsory shared labels for the first argument, or a finite jet model with independently accessible translates for the second.
 
 ---
 
-[All chapters](../README.md#reading-order)  ·  [← 14 · Transfer across places](transfer.md)  ·  [16 · An elliptic period matrix →](period-example.md)
+[All chapters](../README.md#reading-order) · [← 14 · Transfer across places](transfer.md) · [17 · Heights and integral points](heights.md) →

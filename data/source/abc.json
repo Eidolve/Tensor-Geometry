@@ -188,7 +188,7 @@
 ["subsection","Counting the ranges","main.tex",4908,4908,[],[]],
 ["proof","Proof of Theorem refthm:scales","main.tex",4921,4954,[],[8,43,255,254]],
 ["equation","","main.tex",4939,4942,["effective:count"],[]],
-["subsection","Effective abcabc on the three-marked line","main.tex",4962,4962,["sec:constant"],[]],
+["subsection","Effective abc on the three-marked line","main.tex",4962,4962,["sec:constant"],[]],
 ["proof","Proof of Theorem refthm:abc","main.tex",4996,5073,[],[1,2,28,25]],
 ["section","Moving linear factors and integer parameters","main.tex",5075,5075,["sec:moving"],[]],
 ["equation","","main.tex",5094,5098,["moving:failure"],[]],

@@ -107,4 +107,4 @@ For two lists of equal total rank the torus terms cancel. Geometric isogeny then
 
 ---
 
-[All chapters](../README.md#reading-order) · [← 27 · Arithmetic sections](synthetic.md) · [29 · The leading coefficient →](leading-term.md)
+[All chapters](../README.md#reading-order) · [← 27 · Arithmetic sections](synthetic.md) · [29 · The leading coefficient](leading-term.md) →
